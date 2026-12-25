@@ -42,6 +42,7 @@ user explicitly asks.
 | `template/` | Contest skeleton `.cpp` files | [.ai/modules/template.md](.ai/modules/template.md) |
 | `tests/` | Catch2 unit + stress + benchmark sources | — (mirrors source layout) |
 | `debug.hpp` | Pretty-printers used inside tests | — |
+| `site/` | Web page on GitHub Pages, built from the headers by `python3 site/build.py`. A new header needs one line in `site/meta.py` | — |
 
 When you need to edit a file under any folder above, **first open the
 matching doc in [.ai/modules/](.ai/modules/)**. It lists every file in
