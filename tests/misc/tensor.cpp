@@ -14,7 +14,7 @@ TEST_CASE("tensor: 1D construction & indexing", "[tensor]") {
 	std::tensor<int, 1> t(A1{5}, 7);
 	REQUIRE(t.len == 5);
 	REQUIRE(t.shape[0] == 5);
-	for (int i = 0; i < 5; ++ i) REQUIRE(t[A1{i}] == 7);
+	for (int i = 0; i < 5; ++i) REQUIRE(t[A1{i}] == 7);
 	t[A1{2}] = 42;
 	REQUIRE(t[A1{2}] == 42);
 	REQUIRE(t.at(A1{0}) == 7);
@@ -29,13 +29,13 @@ TEST_CASE("tensor: 2D row-major and chained indexing", "[tensor]") {
 	REQUIRE(t.strides[0] == 4);
 	REQUIRE(t.strides[1] == 1);
 
-	for (int i = 0; i < 3; ++ i) {
-		for (int j = 0; j < 4; ++ j) {
+	for (int i = 0; i < 3; ++i) {
+		for (int j = 0; j < 4; ++j) {
 			t[A2{i, j}] = i * 10 + j;
 		}
 	}
-	for (int i = 0; i < 3; ++ i) {
-		for (int j = 0; j < 4; ++ j) {
+	for (int i = 0; i < 3; ++i) {
+		for (int j = 0; j < 4; ++j) {
 			REQUIRE(t[A2{i, j}] == i * 10 + j);
 			REQUIRE(t[i][A1{j}] == i * 10 + j);
 		}
@@ -46,11 +46,11 @@ TEST_CASE("tensor: 3D and view", "[tensor]") {
 	std::tensor<int, 3> t(A3{2, 3, 4}, 1);
 	REQUIRE(t.len == 24);
 	int cnt = 0;
-	for (int i = 0; i < 2; ++ i) for (int j = 0; j < 3; ++ j) for (int k = 0; k < 4; ++ k) {
-		t[A3{i, j, k}] = cnt ++;
+	for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) for (int k = 0; k < 4; ++k) {
+		t[A3{i, j, k}] = cnt++;
 	}
 	auto v = t.view();
-	for (int i = 0; i < 2; ++ i) for (int j = 0; j < 3; ++ j) for (int k = 0; k < 4; ++ k) {
+	for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) for (int k = 0; k < 4; ++k) {
 		REQUIRE(v[A3{i, j, k}] == t[A3{i, j, k}]);
 	}
 	const auto& ct = t;
@@ -94,8 +94,8 @@ TEST_CASE("tensor: assign reshapes", "[tensor]") {
 TEST_CASE("tensor: 1D large stress", "[tensor][stress]") {
 	int N = 500;
 	std::tensor<int, 1> t(A1{N}, 0);
-	for (int i = 0; i < N; ++ i) t[A1{i}] = i * i;
-	for (int i = 0; i < N; ++ i) REQUIRE(t[A1{i}] == i * i);
+	for (int i = 0; i < N; ++i) t[A1{i}] = i * i;
+	for (int i = 0; i < N; ++i) REQUIRE(t[A1{i}] == i * i);
 }
 
 TEST_CASE("tensor: 2D stress vs naive 2D vector", "[tensor][stress]") {
@@ -103,14 +103,14 @@ TEST_CASE("tensor: 2D stress vs naive 2D vector", "[tensor][stress]") {
 	int R = 25, C = 30;
 	std::tensor<int, 2> t(A2{R, C}, 0);
 	std::vector<std::vector<int>> ref(R, std::vector<int>(C, 0));
-	for (int op = 0; op < 1000; ++ op) {
+	for (int op = 0; op < 1000; ++op) {
 		int i = int(rng() % unsigned(R));
 		int j = int(rng() % unsigned(C));
 		int v = int(rng() % 1000u);
 		t[A2{i, j}] = v;
 		ref[i][j] = v;
 	}
-	for (int i = 0; i < R; ++ i) for (int j = 0; j < C; ++ j) REQUIRE(t[A2{i, j}] == ref[i][j]);
+	for (int i = 0; i < R; ++i) for (int j = 0; j < C; ++j) REQUIRE(t[A2{i, j}] == ref[i][j]);
 }
 
 TEST_CASE("tensor: 4D shape & strides", "[tensor]") {
@@ -144,11 +144,11 @@ TEST_CASE("tensor: self-assignment via copy", "[tensor]") {
 
 TEST_CASE("tensor: 2D fill with view", "[tensor]") {
 	std::tensor<int, 2> t(A2{4, 4}, 0);
-	for (int i = 0; i < 4; ++ i) {
+	for (int i = 0; i < 4; ++i) {
 		auto row = t[i];
-		for (int j = 0; j < 4; ++ j) row[A1{j}] = i * 4 + j;
+		for (int j = 0; j < 4; ++j) row[A1{j}] = i * 4 + j;
 	}
-	for (int i = 0; i < 4; ++ i) for (int j = 0; j < 4; ++ j) {
+	for (int i = 0; i < 4; ++i) for (int j = 0; j < 4; ++j) {
 		REQUIRE(t[A2{i, j}] == i * 4 + j);
 	}
 }

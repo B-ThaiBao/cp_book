@@ -26,7 +26,7 @@ TEST_CASE("ceil_sqrt: small values", "[sqrt]") {
 }
 
 TEST_CASE("floor_sqrt: dense small range", "[sqrt][stress]") {
-	for (int64_t n = 0; n <= 1000; ++ n) {
+	for (int64_t n = 0; n <= 1000; ++n) {
 		int64_t f = floor_sqrt<int64_t>(n);
 		REQUIRE(f * f <= n);
 		REQUIRE((f + 1) * (f + 1) > n);
@@ -34,7 +34,7 @@ TEST_CASE("floor_sqrt: dense small range", "[sqrt][stress]") {
 }
 
 TEST_CASE("ceil_sqrt: dense small range", "[sqrt][stress]") {
-	for (int64_t n = 0; n <= 1000; ++ n) {
+	for (int64_t n = 0; n <= 1000; ++n) {
 		int64_t c = ceil_sqrt<int64_t>(n);
 		REQUIRE(c * c >= n);
 		if (c > 0) REQUIRE((c - 1) * (c - 1) < n);
@@ -43,7 +43,7 @@ TEST_CASE("ceil_sqrt: dense small range", "[sqrt][stress]") {
 
 TEST_CASE("floor_sqrt: large random stress", "[sqrt][stress]") {
 	std::mt19937_64 rng(1);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int64_t n = int64_t(rng() % uint64_t(1000000000000LL));
 		int64_t f = floor_sqrt<int64_t>(n);
 		REQUIRE(f * f <= n);
@@ -53,7 +53,7 @@ TEST_CASE("floor_sqrt: large random stress", "[sqrt][stress]") {
 
 TEST_CASE("ceil_sqrt: large random stress", "[sqrt][stress]") {
 	std::mt19937_64 rng(2);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int64_t n = int64_t(rng() % uint64_t(1000000000000LL));
 		int64_t c = ceil_sqrt<int64_t>(n);
 		REQUIRE(c * c >= n);

@@ -8,10 +8,10 @@
 namespace {
 static std::vector<std::pair<uint64_t, int>> trial_factor(uint64_t x) {
 	std::vector<std::pair<uint64_t, int>> out;
-	for (uint64_t p = 2; p * p <= x; ++ p) {
+	for (uint64_t p = 2; p * p <= x; ++p) {
 		if (x % p == 0) {
 			int c = 0;
-			while (x % p == 0) { x /= p; ++ c; }
+			while (x % p == 0) { x /= p; ++c; }
 			out.push_back({p, c});
 		}
 	}
@@ -44,7 +44,7 @@ TEST_CASE("factorizer: factorize small numbers", "[factorizer]") {
 
 TEST_CASE("factorizer: factorize stress small", "[factorizer][stress]") {
 	std::mt19937 rng(7);
-	for (int t = 0; t < 300; ++ t) {
+	for (int t = 0; t < 300; ++t) {
 		uint64_t x = 1 + uint64_t(rng() % 9999u);
 		REQUIRE(factorizer::factorize<uint64_t>(x) == trial_factor(x));
 	}
@@ -62,7 +62,7 @@ TEST_CASE("factorizer: pollard_rho for large semiprimes", "[factorizer][pollard]
 		uint64_t prod = 1;
 		for (auto [p, e] : got) {
 			REQUIRE(miller_rabin::is_prime<uint64_t>(p));
-			for (int i = 0; i < e; ++ i) prod *= p;
+			for (int i = 0; i < e; ++i) prod *= p;
 		}
 		REQUIRE(prod == x);
 	}
@@ -73,17 +73,17 @@ TEST_CASE("factorizer: find_divisor enumerates all", "[factorizer]") {
 		auto fact = factorizer::factorize<uint64_t>(uint64_t(n));
 		auto divs = factorizer::find_divisor(fact, true);
 		std::vector<uint64_t> ref;
-		for (int d = 1; d <= n; ++ d) if (n % d == 0) ref.push_back(uint64_t(d));
+		for (int d = 1; d <= n; ++d) if (n % d == 0) ref.push_back(uint64_t(d));
 		REQUIRE(divs == ref);
 	}
 }
 
 TEST_CASE("factorizer: prime factorization unique", "[factorizer][stress]") {
 	std::mt19937 rng(99);
-	for (int t = 0; t < 100; ++ t) {
+	for (int t = 0; t < 100; ++t) {
 		uint64_t x = 2 + uint64_t(rng() % 9998u);
 		auto fact = factorizer::factorize<uint64_t>(x);
 		for (auto [p, e] : fact) REQUIRE(miller_rabin::is_prime<uint64_t>(p));
-		for (size_t i = 1; i < fact.size(); ++ i) REQUIRE(fact[i - 1].first < fact[i].first);
+		for (size_t i = 1; i < fact.size(); ++i) REQUIRE(fact[i - 1].first < fact[i].first);
 	}
 }

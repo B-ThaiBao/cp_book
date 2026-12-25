@@ -11,7 +11,7 @@
  *     * cross > 0 if turning from a to b is ccw, cross < 0 if it's cw
  *  * a.perp_ccw(), a.perp_cw(): rotate a by 90 degrees
  *  * a.rotate(p), a.unrotate(p): rotate a by angle t in ccw (cw) with p = (cos(t), sin(t))
- *  * a.arg(): angle of a, a.arg(b): angle when turning from a to b, both of them are in [- pi, pi]
+ *  * a.arg(): angle of a, a.arg(b): angle when turning from a to b, both of them are in [-pi, pi]
  *  * a.cmul(b), a.cdiv(b): multiply (divide) as complex numbers
  *  * std::sort(pts.begin(), pts.end(), base.cmp_angle()): sort by angle in ccw order, starting from
  *    the direction of base (base must be alive while sorting)

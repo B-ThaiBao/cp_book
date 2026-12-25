@@ -34,14 +34,14 @@ TEST_CASE("order_statistic_set: stress vs sorted vector", "[order_statistic][str
 	std::mt19937 rng(33);
 	order_statistic_set<int> s;
 	std::vector<int> ref;
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int v = int(rng() % 1000);
 		if (s.find(v) == s.end()) {
 			s.insert(v);
 			ref.insert(std::lower_bound(ref.begin(), ref.end(), v), v);
 		}
 	}
-	for (int k = 0; k < (int)ref.size(); ++ k)
+	for (int k = 0; k < (int)ref.size(); ++k)
 		REQUIRE(*s.find_by_order(k) == ref[k]);
 	for (int v : {0, 50, 500, 999}) {
 		int expect = int(std::lower_bound(ref.begin(), ref.end(), v) - ref.begin());

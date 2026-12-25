@@ -63,7 +63,7 @@ template <typename T> struct barrett_multiplier {
 	constexpr static typename std::enable_if<sizeof(K) == 4, T>::type multiply(const P& a, const Q& b, U md) {
 		if (md != MOD) {
 			MOD = md;
-			BARRETT_M = uint64_t(- 1) / md;
+			BARRETT_M = uint64_t(-1) / md;
 		}
 		auto p = uint64_t(a) * b;
 		uint64_t q = uint64_t((__uint128_t(BARRETT_M) * p) >> 64);
@@ -75,7 +75,7 @@ template <typename T> struct barrett_multiplier {
 	constexpr static typename std::enable_if<sizeof(K) == 8, P>::type multiply(const P& A, const Q& B, U md) {
 		if (md != MOD) {
 			MOD = md;
-			BARRETT_M = __uint128_t(- 1) / md;
+			BARRETT_M = __uint128_t(-1) / md;
 		}
 		__uint128_t p = __uint128_t(A) * B;
 		auto q = [](const __uint128_t& x, const __uint128_t& y) -> __uint128_t {

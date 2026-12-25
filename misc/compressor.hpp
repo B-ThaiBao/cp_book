@@ -27,7 +27,7 @@ template <typename Vector> std::vector<int> compress(const Vector &A, int nxt = 
 	std::vector<std::pair<typename std::decay<decltype(A[0])>::type, int>> pairs(N);
 	for (int i = 0; i < N; ++i) pairs[i] = {A[i], i};
 	std::sort(pairs.begin(), pairs.end());
-	for (int i = 0; i < N; ++ i) {
+	for (int i = 0; i < N; ++i) {
 		if (i > 0 && pairs[i - 1].first != pairs[i].first) ++nxt;
 		res[pairs[i].second] = nxt;
 	}

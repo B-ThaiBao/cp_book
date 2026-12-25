@@ -8,7 +8,7 @@ static std::vector<bool> trial_sieve(const int& N) {
 	std::vector<bool> p(N, true);
 	if (N > 0) p[0] = false;
 	if (N > 1) p[1] = false;
-	for (int i = 2; i < N; ++ i) {
+	for (int i = 2; i < N; ++i) {
 		if (!p[i]) continue;
 		for (int j = 2 * i; j < N; j += i) p[j] = false;
 	}
@@ -31,7 +31,7 @@ TEST_CASE("block_sieve: prime list", "[sieve]") {
 	auto primes = block_sieve(K);
 	auto ref = trial_sieve(K);
 	std::vector<int> ref_list;
-	for (int i = 2; i < K; ++ i) if (ref[i]) ref_list.push_back(i);
+	for (int i = 2; i < K; ++i) if (ref[i]) ref_list.push_back(i);
 	REQUIRE(primes == ref_list);
 }
 
@@ -43,10 +43,10 @@ TEST_CASE("block_sieve: small K", "[sieve]") {
 TEST_CASE("linear_sieve: smallest prime factor", "[sieve][linear]") {
 	int N = 500;
 	linear_sieve ls(N);
-	for (int x = 2; x < N; ++ x) {
-		int spf = - 1;
-		for (int p = 2; p * p <= x; ++ p) if (x % p == 0) { spf = p; break; }
-		if (spf == - 1) spf = x;
+	for (int x = 2; x < N; ++x) {
+		int spf = -1;
+		for (int p = 2; p * p <= x; ++p) if (x % p == 0) { spf = p; break; }
+		if (spf == -1) spf = x;
 		REQUIRE(ls[x] == spf);
 	}
 }
@@ -56,7 +56,7 @@ TEST_CASE("linear_sieve: primes list matches eratos", "[sieve][linear]") {
 	linear_sieve ls(N);
 	std::set<int> got(ls.primes.begin(), ls.primes.end());
 	auto ref = trial_sieve(N);
-	for (int i = 2; i < N; ++ i)
+	for (int i = 2; i < N; ++i)
 		REQUIRE(got.count(i) == size_t(ref[i] ? 1 : 0));
 }
 

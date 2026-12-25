@@ -66,7 +66,7 @@ TEST_CASE("find_eulerian_path: infeasible too many odd", "[eulerian]") {
 	g.add_edge(0, 2);
 	g.add_edge(0, 3);
 	auto [rt, path] = find_eulerian_path(g);
-	REQUIRE(rt == - 1);
+	REQUIRE(rt == -1);
 }
 
 TEST_CASE("find_eulerian_path: single self-loop", "[eulerian]") {

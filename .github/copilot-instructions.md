@@ -27,8 +27,8 @@ Copilot's context window.
   structures (`struct foo : public std::vector<T> { using std::vector<T>::vector; ... };`).
 - Doc-block at the top of every header opens with `/**` and closes
   with `**/` (two stars). Title is `STRUCT_NAME !!!`.
-- Spaces inside unary `++`/`--`/`~`, around `operator <`, and in
-  literals like `- 1`. Don't tighten them.
+- No space inside `++i`, `i++`, `v->par` and a lone `-1`; binary
+  operators are spaced (`i - 1`). `~ v` and `operator <` stay spaced.
 - Asserts wrapped in `#ifdef _GLIBCXX_DEBUG`.
 - Always write `std::` — never `using namespace std;` in headers.
 - Use `typename std::enable_if<…>::type` for SFINAE. **Do not** use

@@ -28,20 +28,20 @@ template <typename flow_t> struct dinic_max_flow {
 
 	template <typename Network>
 	bool bfs(const Network& g, const int& s, const int& t) {
-		std::fill(depth.begin(), depth.end(), - 1); q[0] = t;
+		std::fill(depth.begin(), depth.end(), -1); q[0] = t;
 		depth[t] = 0;
-		for (int beg = 0, end = 1; beg < end; ++ beg) {
+		for (int beg = 0, end = 1; beg < end; ++beg) {
 			int i = q[beg];
 			for (const int& id : g.adj[i]) {
 				const auto& e = g.edges[id];
 				const auto& back = g.edges[id ^ 1];
-				if (back.cap - back.flow > g.eps && depth[e.to] == - 1) {
+				if (back.cap - back.flow > g.eps && depth[e.to] == -1) {
 					depth[e.to] = depth[i] + 1;
 					if (e.to == s) {
 						// We have the path from s to t
 						return true;
 					}
-					q[end ++] = e.to;
+					q[end++] = e.to;
 				}
 			}
 		}
@@ -51,7 +51,7 @@ template <typename flow_t> struct dinic_max_flow {
 	template <typename Network>
 	flow_t dfs(Network& g, const int& v, const int& t, const flow_t& w) {
 		if (v == t) return w;
-		for (; ptr[v] >= 0; -- ptr[v]) {
+		for (; ptr[v] >= 0; --ptr[v]) {
 			const int id = g.adj[v][ptr[v]];
 			const auto& e = g.edges[id];
 			if (e.cap - e.flow > g.eps && depth[e.to] == depth[v] - 1) {
@@ -70,7 +70,7 @@ template <typename flow_t> struct dinic_max_flow {
 	flow_t max_flow(Network& g, const int& s, const int& t) {
 		flow_t tot_flow = 0;
 		while (bfs(g, s, t)) {
-			for (int i = 0; i < g.V; ++ i) {
+			for (int i = 0; i < g.V; ++i) {
 				ptr[i] = int(g.adj[i].size()) - 1;
 			}
 			flow_t cur_flow = 0;
@@ -90,8 +90,8 @@ template <typename flow_t> struct dinic_max_flow {
 	template <typename Network>
 	std::vector<bool> min_cut(const Network& g) {
 		std::vector<bool> res(g.V);
-		for (int i = 0; i < g.V; ++ i) {
-			res[i] = (depth[i] != - 1);
+		for (int i = 0; i < g.V; ++i) {
+			res[i] = (depth[i] != -1);
 		}
 		return res;
 		// Return a side of each node
@@ -281,7 +281,7 @@ template <typename flow_t> struct hlpp_max_flow {
 	template <typename Network>
 	std::vector<bool> min_cut(const Network& g) {
 		std::vector<bool> res(g.V);
-		for (int i = 0; i < g.V; ++ i) {
+		for (int i = 0; i < g.V; ++i) {
 			res[i] = (depth[i] < g.V);
 		}
 		return res;

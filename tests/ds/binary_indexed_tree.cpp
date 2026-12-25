@@ -20,7 +20,7 @@ TEST_CASE("BIT: prefix tree point update + prefix query", "[bit]") {
 	};
 	std::vector<long long> ref(N, 0);
 	std::mt19937 rng(7);
-	for (int t = 0; t < 400; ++ t) {
+	for (int t = 0; t < 400; ++t) {
 		int op = rng() % 2;
 		if (op == 0) {
 			int i = rng() % N;
@@ -30,7 +30,7 @@ TEST_CASE("BIT: prefix tree point update + prefix query", "[bit]") {
 		} else {
 			int r = rng() % (N + 1);
 			long long expect = 0;
-			for (int j = 0; j < r; ++ j) expect += ref[j];
+			for (int j = 0; j < r; ++j) expect += ref[j];
 			REQUIRE(prefix_query(r) == expect);
 		}
 	}
@@ -42,10 +42,10 @@ TEST_CASE("BIT: build_prefix matches incremental", "[bit]") {
 	std::vector<long long> A(N);
 	for (auto& x : A) x = (long long)(rng() % 50);
 	binary_indexed_tree<long long> bit1(N, 0);
-	for (int i = 0; i < N; ++ i) for (auto& x : bit1.suffix(i)) x += A[i];
+	for (int i = 0; i < N; ++i) for (auto& x : bit1.suffix(i)) x += A[i];
 	binary_indexed_tree<long long> bit2;
 	bit2.build_prefix(A, add_fn);
-	for (int r = 0; r <= N; ++ r) {
+	for (int r = 0; r <= N; ++r) {
 		long long s1 = 0, s2 = 0;
 		for (auto& x : bit1.prefix(r)) s1 += x;
 		for (auto& x : bit2.prefix(r)) s2 += x;
@@ -66,7 +66,7 @@ TEST_CASE("BIT: suffix tree point + suffix query", "[bit]") {
 	};
 	std::vector<long long> ref(N, 0);
 	std::mt19937 rng(17);
-	for (int t = 0; t < 400; ++ t) {
+	for (int t = 0; t < 400; ++t) {
 		int op = rng() % 2;
 		if (op == 0) {
 			int i = rng() % N;
@@ -76,7 +76,7 @@ TEST_CASE("BIT: suffix tree point + suffix query", "[bit]") {
 		} else {
 			int l = rng() % (N + 1);
 			long long expect = 0;
-			for (int j = l; j < N; ++ j) expect += ref[j];
+			for (int j = l; j < N; ++j) expect += ref[j];
 			REQUIRE(suffix_query(l) == expect);
 		}
 	}
@@ -88,8 +88,8 @@ TEST_CASE("BIT: lower_bound / upper_bound", "[bit]") {
 	std::vector<long long> A = {1, 0, 2, 0, 3, 0, 1, 4, 0, 0, 5, 0, 1, 1, 1, 1};
 	bit.build_prefix(A, add_fn);
 	std::vector<long long> pref(N + 1, 0);
-	for (int i = 0; i < N; ++ i) pref[i + 1] = pref[i] + A[i];
-	for (long long v = - 1; v <= pref[N] + 2; ++ v) {
+	for (int i = 0; i < N; ++i) pref[i + 1] = pref[i] + A[i];
+	for (long long v = -1; v <= pref[N] + 2; ++v) {
 		int got_lb = bit.lower_bound(v);
 		int expect_lb = int(std::lower_bound(pref.begin() + 1, pref.end(), v) - pref.begin());
 		if (expect_lb > N) expect_lb = N + 1;
@@ -121,19 +121,19 @@ TEST_CASE("range_update_sum_query: range update + range query", "[bit][rusq]") {
 	range_update_sum_query<long long> rusq(N);
 	std::vector<long long> ref(N, 0);
 	std::mt19937 rng(31);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int op = rng() % 2;
 		if (op == 0) {
 			int l = int(rng() % unsigned(N + 1)), r = int(rng() % unsigned(N + 1));
 			if (l > r) std::swap(l, r);
 			long long v = (long long)(rng() % 50) - 25;
 			rusq.range_update(l, r, v);
-			for (int i = l; i < r; ++ i) ref[i] += v;
+			for (int i = l; i < r; ++i) ref[i] += v;
 		} else {
 			int l = int(rng() % unsigned(N + 1)), r = int(rng() % unsigned(N + 1));
 			if (l > r) std::swap(l, r);
 			long long expect = 0;
-			for (int i = l; i < r; ++ i) expect += ref[i];
+			for (int i = l; i < r; ++i) expect += ref[i];
 			REQUIRE(rusq.range_query(l, r) == expect);
 		}
 	}
@@ -143,7 +143,7 @@ TEST_CASE("range_update_sum_query: build from vector", "[bit][rusq]") {
 	std::vector<long long> A = {3, 1, 4, 1, 5, 9, 2, 6};
 	range_update_sum_query<long long> rusq(A);
 	long long sum = 0;
-	for (int i = 0; i < (int)A.size(); ++ i) {
+	for (int i = 0; i < (int)A.size(); ++i) {
 		sum += A[i];
 		REQUIRE(rusq.prefix_sum(i + 1) == sum);
 	}

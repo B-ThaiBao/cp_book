@@ -69,12 +69,12 @@ TEST_CASE("twosat_graph: no clauses trivially satisfiable", "[twosat]") {
 
 TEST_CASE("twosat_graph: stress vs brute", "[twosat][stress]") {
 	std::mt19937 rng(1234);
-	for (int t = 0; t < 60; ++ t) {
+	for (int t = 0; t < 60; ++t) {
 		int N = 2 + int(rng() % 5u);
 		int M = 1 + int(rng() % 8u);
 		std::vector<std::pair<int, int>> clauses;
 		twosat_graph sat(N);
-		for (int i = 0; i < M; ++ i) {
+		for (int i = 0; i < M; ++i) {
 			int a = int(rng() % unsigned(N)); if (rng() & 1) a = ~ a;
 			int b = int(rng() % unsigned(N)); if (rng() & 1) b = ~ b;
 			clauses.push_back({a, b});
@@ -83,8 +83,8 @@ TEST_CASE("twosat_graph: stress vs brute", "[twosat][stress]") {
 		auto res = sat.solve();
 		bool brute_sat = false;
 		std::vector<bool> assign(N, false);
-		for (int mask = 0; mask < (1 << N); ++ mask) {
-			for (int i = 0; i < N; ++ i) assign[i] = (mask >> i) & 1;
+		for (int mask = 0; mask < (1 << N); ++mask) {
+			for (int i = 0; i < N; ++i) assign[i] = (mask >> i) & 1;
 			bool ok = true;
 			for (const auto& cl : clauses) {
 				auto val = [&](const int& x) -> bool {

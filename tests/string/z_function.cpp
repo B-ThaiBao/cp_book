@@ -7,8 +7,8 @@ namespace {
 static std::vector<int> naive_z(const std::string& s) {
 	int N = int(s.size());
 	std::vector<int> z(N, 0);
-	for (int i = 1; i < N; ++ i) {
-		while (i + z[i] < N && s[z[i]] == s[i + z[i]]) ++ z[i];
+	for (int i = 1; i < N; ++i) {
+		while (i + z[i] < N && s[z[i]] == s[i + z[i]]) ++z[i];
 	}
 	return z;
 }
@@ -36,10 +36,10 @@ TEST_CASE("z_function: distinct chars", "[z_function]") {
 
 TEST_CASE("z_function: stress vs naive (binary)", "[z_function][stress]") {
 	std::mt19937 rng(3);
-	for (int t = 0; t < 60; ++ t) {
+	for (int t = 0; t < 60; ++t) {
 		int N = 1 + int(rng() % 40u);
 		std::string s;
-		for (int i = 0; i < N; ++ i) s += char('a' + int(rng() % 2u));
+		for (int i = 0; i < N; ++i) s += char('a' + int(rng() % 2u));
 		z_function z(s);
 		REQUIRE(std::vector<int>(z.begin(), z.end()) == naive_z(s));
 	}
@@ -47,10 +47,10 @@ TEST_CASE("z_function: stress vs naive (binary)", "[z_function][stress]") {
 
 TEST_CASE("z_function: stress vs naive (alpha 4)", "[z_function][stress]") {
 	std::mt19937 rng(13);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 1 + int(rng() % 50u);
 		std::string s;
-		for (int i = 0; i < N; ++ i) s += char('a' + int(rng() % 4u));
+		for (int i = 0; i < N; ++i) s += char('a' + int(rng() % 4u));
 		z_function z(s);
 		REQUIRE(std::vector<int>(z.begin(), z.end()) == naive_z(s));
 	}

@@ -35,13 +35,13 @@ struct matrix : public std::array<T, row_t * col_t> {
 
 	template <typename U>
 	friend U& operator >> (U& in, matrix& mat) {
-		for (size_t i = 0; i < mat.size(); ++ i) in >> mat[i];
+		for (size_t i = 0; i < mat.size(); ++i) in >> mat[i];
 		return in;
 	}
 	template <typename U>
 	friend U& operator << (U& out, const matrix& mat) {
-		for (int i = 0; i < int(mat.row()); ++ i) {
-			for (int j = 0; j < int(mat.col()); ++ j) {
+		for (int i = 0; i < int(mat.row()); ++i) {
+			for (int j = 0; j < int(mat.col()); ++j) {
 				out << mat(i, j) << ' ';
 			}
 			if (i + 1 != int(mat.row())) out << '\n';
@@ -51,21 +51,21 @@ struct matrix : public std::array<T, row_t * col_t> {
 
 	matrix operator - () const {
 		matrix res;
-		for (size_t i = 0; i < (*this).size(); ++ i) res[i] = - (*this)[i];
+		for (size_t i = 0; i < (*this).size(); ++i) res[i] = -(*this)[i];
 		return res;
 	}
 	matrix operator + () const { return matrix(*this); }
 
 	matrix& operator += (const matrix& o) {
-		for (size_t i = 0; i < (*this).size(); ++ i) (*this)[i] += o[i];
+		for (size_t i = 0; i < (*this).size(); ++i) (*this)[i] += o[i];
 		return *this;
 	}
 	matrix& operator -= (const matrix& o) {
-		for (size_t i = 0; i < (*this).size(); ++ i) (*this)[i] -= o[i];
+		for (size_t i = 0; i < (*this).size(); ++i) (*this)[i] -= o[i];
 		return *this;
 	}
 	matrix& operator /= (const matrix& o) {
-		for (size_t i = 0; i < (*this).size(); ++ i) (*this)[i] /= o[i];
+		for (size_t i = 0; i < (*this).size(); ++i) (*this)[i] /= o[i];
 		return *this;
 	}
 	matrix& operator *= (const matrix& o) { return *this = (*this) * o; }
@@ -77,7 +77,7 @@ struct matrix : public std::array<T, row_t * col_t> {
 	template <typename U> friend matrix bin_pow(const matrix& a, const U& b) {
 		// assert(b >= 0);
 		matrix x = a, res(0);
-		for (int i = 0; i < res.row(); ++ i) res(i, i) = 1;
+		for (int i = 0; i < res.row(); ++i) res(i, i) = 1;
 		U p = b;
 		while (p > 0) {
 			if (p & 1) res *= x;
@@ -89,19 +89,19 @@ struct matrix : public std::array<T, row_t * col_t> {
 
 	// NOTE: Below functions support for square matrix only
 	matrix& operator += (const T& o) {
-		for (size_t i = 0; i < (*this).row(); ++ i) (*this)(i, i) += o;
+		for (size_t i = 0; i < (*this).row(); ++i) (*this)(i, i) += o;
 		return *this;
 	}
 	matrix& operator -= (const T& o) {
-		for (size_t i = 0; i < (*this).row(); ++ i) (*this)(i, i) -= o;
+		for (size_t i = 0; i < (*this).row(); ++i) (*this)(i, i) -= o;
 		return *this;
 	}
 	matrix& operator /= (const T& o) {
-		for (size_t i = 0; i < (*this).size(); ++ i) (*this)[i] /= o;
+		for (size_t i = 0; i < (*this).size(); ++i) (*this)[i] /= o;
 		return *this;
 	}
 	matrix& operator *= (const T& o) {
-		for (size_t i = 0; i < (*this).size(); ++ i) (*this)[i] *= o;
+		for (size_t i = 0; i < (*this).size(); ++i) (*this)[i] *= o;
 		return *this;
 	}
 
@@ -112,18 +112,18 @@ struct matrix : public std::array<T, row_t * col_t> {
 
 	matrix& operator ++ () { return (*this) += 1; }
 	matrix& operator -- () { return (*this) -= 1; }
-	matrix operator ++ (int) { matrix res(*this); ++ (*this); return res; }
-	matrix operator -- (int) { matrix res(*this); -- (*this); return res; }
+	matrix operator ++ (int) { matrix res(*this); ++(*this); return res; }
+	matrix operator -- (int) { matrix res(*this); --(*this); return res; }
 };
 
 template <typename T, typename P, size_t A, size_t B, size_t C, size_t D>
 inline matrix<T, A, D> operator * (const matrix<T, A, B>& a, const matrix<P, C, D>& b) {
 	static_assert(B == C, "The col size of first must equal row size of second");
 	matrix<T, A, D> res;
-	for (int i = 0; i < int(A); ++ i) {
-		for (int j = 0; j < int(D); ++ j) {
+	for (int i = 0; i < int(A); ++i) {
+		for (int j = 0; j < int(D); ++j) {
 			res(i, j) =  0;
-			for (int k = 0; k < int(B); ++ k) {
+			for (int k = 0; k < int(B); ++k) {
 				res(i, j) += a(i, k) * b(k, j);
 			}
 		}
@@ -134,8 +134,8 @@ inline matrix<T, A, D> operator * (const matrix<T, A, B>& a, const matrix<P, C, 
 template <typename T, size_t A, size_t B>
 inline matrix<T, B, A> tranpose(const matrix<T, A, B>& a) {
 	matrix<T, B, A> res;
-	for (int i = 0; i < int(A); ++ i) {
-		for (int j = 0; j < int(B); ++ j) {
+	for (int i = 0; i < int(A); ++i) {
+		for (int j = 0; j < int(B); ++j) {
 			res(i, j) = a(j, i);
 		}
 	}

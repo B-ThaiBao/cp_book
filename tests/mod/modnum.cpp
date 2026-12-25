@@ -42,10 +42,10 @@ TEST_CASE("modnum: normalize negatives and large", "[modnum]") {
 	REQUIRE(int(mint(-MOD_PRIME)) == 0);
 	REQUIRE(int(mint(MOD_PRIME)) == 0);
 	REQUIRE(int(mint(i64(MOD_PRIME) * 5 + 3)) == 3);
-	REQUIRE(int(mint(i64(- MOD_PRIME) * 5 - 3)) == MOD_PRIME - 3);
+	REQUIRE(int(mint(i64(-MOD_PRIME) * 5 - 3)) == MOD_PRIME - 3);
 	REQUIRE(int(mint(0)) == 0);
 	REQUIRE(int(mint(MOD_PRIME - 1)) == MOD_PRIME - 1);
-	REQUIRE(int(mint(i64(- 1) * MOD_PRIME * 1000)) == 0);
+	REQUIRE(int(mint(i64(-1) * MOD_PRIME * 1000)) == 0);
 }
 
 TEST_CASE("modnum: basic arithmetic", "[modnum]") {
@@ -54,9 +54,9 @@ TEST_CASE("modnum: basic arithmetic", "[modnum]") {
 	REQUIRE(int(a - b) == 3);
 	REQUIRE(int(b - a) == MOD_PRIME - 3);
 	REQUIRE(int(a * b) == 70);
-	REQUIRE(int(- a) == MOD_PRIME - 10);
-	REQUIRE(int(+ a) == 10);
-	REQUIRE(int(- mint(0)) == 0);
+	REQUIRE(int(-a) == MOD_PRIME - 10);
+	REQUIRE(int(+a) == 10);
+	REQUIRE(int(-mint(0)) == 0);
 	REQUIRE(int(mint(0) - mint(0)) == 0);
 	REQUIRE(int(mint(MOD_PRIME - 1) + mint(1)) == 0);
 	REQUIRE(int(mint(0) - mint(1)) == MOD_PRIME - 1);
@@ -76,28 +76,28 @@ TEST_CASE("modnum: comparison operators", "[modnum]") {
 
 TEST_CASE("modnum: increment / decrement", "[modnum]") {
 	mint a = MOD_PRIME - 1;
-	REQUIRE(int(++ a) == 0);
-	REQUIRE(int(a ++) == 0);
+	REQUIRE(int(++a) == 0);
+	REQUIRE(int(a++) == 0);
 	REQUIRE(int(a) == 1);
-	REQUIRE(int(-- a) == 0);
-	REQUIRE(int(a --) == 0);
+	REQUIRE(int(--a) == 0);
+	REQUIRE(int(a--) == 0);
 	REQUIRE(int(a) == MOD_PRIME - 1);
 
 	mint b = 0;
-	REQUIRE(int(-- b) == MOD_PRIME - 1);
-	REQUIRE(int(++ b) == 0);
+	REQUIRE(int(--b) == MOD_PRIME - 1);
+	REQUIRE(int(++b) == 0);
 }
 
 TEST_CASE("modnum: division and inverse", "[modnum]") {
 	std::mt19937 rng(42);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int av = int(rng() % unsigned(MOD_PRIME - 1)) + 1;
 		int bv = int(rng() % unsigned(MOD_PRIME - 1)) + 1;
 		mint a = av, b = bv;
 		mint q = a / b;
 		REQUIRE(int(q * b) == av);
 	}
-	for (int b = 1; b <= 200; ++ b) {
+	for (int b = 1; b <= 200; ++b) {
 		mint inv = mint(1) / mint(b);
 		REQUIRE(int(mint(b) * inv) == 1);
 	}
@@ -105,7 +105,7 @@ TEST_CASE("modnum: division and inverse", "[modnum]") {
 
 TEST_CASE("modnum: bin_pow vs naive", "[modnum]") {
 	std::mt19937_64 rng(123);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		i64 a = i64(rng() % unsigned(MOD_PRIME));
 		i64 b = i64(rng() % 1000u);
 		REQUIRE(int(bin_pow(mint(a), b)) == int(ref_pow(a, b, MOD_PRIME)));
@@ -118,15 +118,15 @@ TEST_CASE("modnum: bin_pow vs naive", "[modnum]") {
 }
 
 TEST_CASE("modnum: small modulus exhaustive", "[modnum]") {
-	for (int a = 0; a < MOD_SMALL; ++ a) {
-		for (int b = 0; b < MOD_SMALL; ++ b) {
+	for (int a = 0; a < MOD_SMALL; ++a) {
+		for (int b = 0; b < MOD_SMALL; ++b) {
 			REQUIRE(int(msm(a) + msm(b)) == (a + b) % MOD_SMALL);
 			REQUIRE(int(msm(a) * msm(b)) == (a * b) % MOD_SMALL);
 			int diff = ((a - b) % MOD_SMALL + MOD_SMALL) % MOD_SMALL;
 			REQUIRE(int(msm(a) - msm(b)) == diff);
 		}
 	}
-	for (int a = 1; a < MOD_SMALL; ++ a) {
+	for (int a = 1; a < MOD_SMALL; ++a) {
 		msm inv = msm(1) / msm(a);
 		REQUIRE(int(msm(a) * inv) == 1);
 	}
@@ -134,7 +134,7 @@ TEST_CASE("modnum: small modulus exhaustive", "[modnum]") {
 
 TEST_CASE("modnum: barrett multiplier agrees with naive", "[modnum]") {
 	std::mt19937 rng(7);
-	for (int t = 0; t < 1000; ++ t) {
+	for (int t = 0; t < 1000; ++t) {
 		int a = int(rng() % unsigned(MOD_PRIME));
 		int b = int(rng() % unsigned(MOD_PRIME));
 		REQUIRE(int(mint_b(a) * mint_b(b)) == int(mint(a) * mint(b)));
@@ -143,8 +143,8 @@ TEST_CASE("modnum: barrett multiplier agrees with naive", "[modnum]") {
 }
 
 TEST_CASE("modnum: barrett exhaustive small range", "[modnum]") {
-	for (int a = 0; a < 100; ++ a) {
-		for (int b = 0; b < 100; ++ b) {
+	for (int a = 0; a < 100; ++a) {
+		for (int b = 0; b < 100; ++b) {
 			REQUIRE(int(mint_b(a) * mint_b(b)) == int(mint(a) * mint(b)));
 		}
 	}
@@ -153,8 +153,8 @@ TEST_CASE("modnum: barrett exhaustive small range", "[modnum]") {
 TEST_CASE("modnum: dynamic modulus (inconstant)", "[modnum]") {
 	inconstant<int>::set_value(13);
 	REQUIRE(mint_dyn::mod() == 13);
-	for (int a = 0; a < 13; ++ a) {
-		for (int b = 0; b < 13; ++ b) {
+	for (int a = 0; a < 13; ++a) {
+		for (int b = 0; b < 13; ++b) {
 			REQUIRE(int(mint_dyn(a) + mint_dyn(b)) == (a + b) % 13);
 			REQUIRE(int(mint_dyn(a) * mint_dyn(b)) == (a * b) % 13);
 		}
@@ -180,7 +180,7 @@ TEST_CASE("modnum: compound assignments", "[modnum]") {
 	a -= mint(5);  REQUIRE(int(a) == 25);
 	a *= mint(4);  REQUIRE(int(a) == 100);
 	a /= mint(4);  REQUIRE(int(a) == 25);
-	a += mint(- 100); REQUIRE(int(a) == (MOD_PRIME - 75) % MOD_PRIME);
+	a += mint(-100); REQUIRE(int(a) == (MOD_PRIME - 75) % MOD_PRIME);
 }
 
 TEST_CASE("modnum: 64-bit modulus arithmetic", "[modnum]") {
@@ -188,7 +188,7 @@ TEST_CASE("modnum: 64-bit modulus arithmetic", "[modnum]") {
 	// mod * mod fitting comfortably. Keep operands below 2^30 for safety.
 	constexpr int64_t M = (int64_t(1) << 61) - 1;
 	std::mt19937_64 rng(2024);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int64_t a = int64_t(rng() % (uint64_t(1) << 30));
 		int64_t b = int64_t(rng() % (uint64_t(1) << 30));
 		int64_t got = int64_t(mint64(a) * mint64(b));
@@ -199,7 +199,7 @@ TEST_CASE("modnum: 64-bit modulus arithmetic", "[modnum]") {
 
 TEST_CASE("modnum: distributive and identity laws (stress)", "[modnum][stress]") {
 	std::mt19937 rng(2025);
-	for (int t = 0; t < 1000; ++ t) {
+	for (int t = 0; t < 1000; ++t) {
 		int av = int(rng() % unsigned(MOD_PRIME));
 		int bv = int(rng() % unsigned(MOD_PRIME));
 		int cv = int(rng() % unsigned(MOD_PRIME));
@@ -233,7 +233,7 @@ TEST_CASE("modnum: copy and assign", "[modnum]") {
 
 TEST_CASE("modnum: division by inverse path", "[modnum]") {
 	std::mt19937 rng(31415);
-	for (int t = 0; t < 200; ++ t) {
+	for (int t = 0; t < 200; ++t) {
 		int b = int(rng() % unsigned(MOD_PRIME - 1)) + 1;
 		mint inv = mint(1) / mint(b);
 		i64 expected = ref_pow(b, MOD_PRIME - 2, MOD_PRIME);
@@ -242,9 +242,9 @@ TEST_CASE("modnum: division by inverse path", "[modnum]") {
 }
 
 TEST_CASE("modnum: barrett + naive mixed via constants", "[modnum]") {
-	for (int a = 0; a < 50; ++ a) {
+	for (int a = 0; a < 50; ++a) {
 		REQUIRE(int(mint(a)) == int(mint_b(a)));
-		REQUIRE(int(- mint(a)) == int(- mint_b(a)));
+		REQUIRE(int(-mint(a)) == int(-mint_b(a)));
 		REQUIRE(int(mint(a) + mint(a)) == int(mint_b(a) + mint_b(a)));
 	}
 }

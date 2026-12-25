@@ -2,7 +2,7 @@
  * SPARSE ANCESTOR !!!
  *
  * Usage:
- *  * Init from vector of parents (- 1 if root): sparse_ancestor sa(par)
+ *  * Init from vector of parents (-1 if root): sparse_ancestor sa(par)
  *  * Find kth ancestor: sa.find_ancestor(u, k)
  *  * Find lca: sa.find_lca(u, v, depth)
  *  * Path aggregate: build your own table agg by nested loops (lg and N), agg[i][u] is merged from

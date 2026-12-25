@@ -4,7 +4,7 @@
  * Finds the shortest linear recurrence for a given sequence A.
  *
  * Returns a vector C of length L such that:
- *  * A[i] = C[0]*A[i-1] + C[1]*A[i-2] + ... + C[L-1]*A[i-L]
+ *  * A[i] = C[0] * A[i - 1] + C[1] * A[i - 2] + ... + C[L - 1] * A[i - L]
  *
  * Usage: auto C = berlekamp_massey(A);
  *

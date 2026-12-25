@@ -49,7 +49,7 @@ TEST_CASE("link_cut_tree: stress vs DSU connectivity", "[lct][stress]") {
 	std::vector<int> par(N); std::iota(par.begin(), par.end(), 0);
 	std::function<int(int)> rp = [&](int x) { return par[x] == x ? x : par[x] = rp(par[x]); };
 	std::set<std::pair<int, int>> edges;
-	for (int t = 0; t < 400; ++ t) {
+	for (int t = 0; t < 400; ++t) {
 		int u = int(rng() % unsigned(N));
 		int v = int(rng() % unsigned(N));
 		if (u == v) continue;

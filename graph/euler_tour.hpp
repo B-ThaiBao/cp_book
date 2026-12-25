@@ -19,7 +19,7 @@ struct euler_tour_edge {
 		for (const auto& id : g.adj[u]) {
 			if (g.is_ignore(id)) continue;
 			auto nxt = g(u, id);
-			if (loc[nxt] != - 1) continue;
+			if (loc[nxt] != -1) continue;
 			do_dfs(g, nxt);
 			euler.push_back(u);
 		}

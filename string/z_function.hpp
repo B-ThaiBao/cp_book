@@ -31,7 +31,7 @@ struct z_function : public std::vector<int> {
 	template <typename String> z_function(const String &S) { this->build(S); }
 
 	constexpr int compress(int N = -1) const {
-		if (N == - 1) N = int(this->size());
+		if (N == -1) N = int(this->size());
 		for (int i = 1; i < N; i++) {
 			if (N % i == 0 && i + this->at(i) == N) return i;
 		}

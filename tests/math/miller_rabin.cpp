@@ -9,7 +9,7 @@ static std::vector<bool> trial_sieve(const int& N) {
 	std::vector<bool> p(N, true);
 	if (N > 0) p[0] = false;
 	if (N > 1) p[1] = false;
-	for (int i = 2; i < N; ++ i)
+	for (int i = 2; i < N; ++i)
 		if (p[i]) for (long long j = (long long)i * i; j < N; j += i) p[j] = false;
 	return p;
 }
@@ -18,7 +18,7 @@ static std::vector<bool> trial_sieve(const int& N) {
 TEST_CASE("miller_rabin: small range vs sieve", "[miller_rabin]") {
 	int N = 5000;
 	auto ref = trial_sieve(N);
-	for (int x = 0; x < N; ++ x)
+	for (int x = 0; x < N; ++x)
 		REQUIRE(miller_rabin::is_prime<uint64_t>(uint64_t(x)) == ref[x]);
 }
 

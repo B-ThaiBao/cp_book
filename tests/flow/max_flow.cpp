@@ -13,19 +13,19 @@ struct brute_flow {
 	long long max_flow(const int& s, const int& t) {
 		long long ans = 0;
 		while (true) {
-			std::vector<int> par(N, - 1); par[s] = s;
+			std::vector<int> par(N, -1); par[s] = s;
 			std::vector<long long> fbn(N, 0); fbn[s] = LLONG_MAX;
 			std::queue<int> q; q.push(s);
-			while (!q.empty() && par[t] == - 1) {
+			while (!q.empty() && par[t] == -1) {
 				int u = q.front(); q.pop();
-				for (int v = 0; v < N; ++ v) {
-					if (par[v] == - 1 && cap[u][v] > 0) {
+				for (int v = 0; v < N; ++v) {
+					if (par[v] == -1 && cap[u][v] > 0) {
 						par[v] = u; fbn[v] = std::min(fbn[u], cap[u][v]);
 						q.push(v);
 					}
 				}
 			}
-			if (par[t] == - 1) break;
+			if (par[t] == -1) break;
 			long long f = fbn[t];
 			for (int v = t; v != s; v = par[v]) {
 				cap[par[v]][v] -= f;
@@ -84,12 +84,12 @@ TEST_CASE("hlpp_max_flow: direct path", "[maxflow][hlpp]") {
 
 TEST_CASE("max_flow: dinic vs hlpp vs brute stress", "[maxflow][stress]") {
 	std::mt19937 rng(31);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 3 + int(rng() % 5u);
 		flow_graph<long long> g1(N), g2(N);
 		brute_flow ref(N);
 		int M = int(rng() % 10u) + 1;
-		for (int i = 0; i < M; ++ i) {
+		for (int i = 0; i < M; ++i) {
 			int u = int(rng() % unsigned(N)), v = int(rng() % unsigned(N));
 			if (u == v) continue;
 			long long c = (long long)(rng() % 10u) + 1;

@@ -28,13 +28,13 @@ TEST_CASE("indexed_set: find_next / find_prev", "[indexed_set]") {
 	REQUIRE(s.find_prev(999) == 500);
 	REQUIRE(s.find_prev(150) == 100);
 	REQUIRE(s.find_prev(5) == 5);
-	REQUIRE(s.find_prev(0) == - 1);
+	REQUIRE(s.find_prev(0) == -1);
 }
 
 TEST_CASE("indexed_set: empty boundary", "[indexed_set]") {
 	indexed_set s(10);
 	REQUIRE(s.find_next(0) == 10);
-	REQUIRE(s.find_prev(9) == - 1);
+	REQUIRE(s.find_prev(9) == -1);
 }
 
 TEST_CASE("indexed_set: for_each in range", "[indexed_set]") {
@@ -48,7 +48,7 @@ TEST_CASE("indexed_set: for_each in range", "[indexed_set]") {
 TEST_CASE("indexed_set: build from predicate", "[indexed_set]") {
 	std::vector<int> vals = {1, 0, 1, 1, 0, 0, 1, 0, 0, 1};
 	indexed_set s(int(vals.size()), [&](int i) { return vals[i]; });
-	for (int i = 0; i < (int)vals.size(); ++ i) REQUIRE(s.find(i) == bool(vals[i]));
+	for (int i = 0; i < (int)vals.size(); ++i) REQUIRE(s.find(i) == bool(vals[i]));
 }
 
 TEST_CASE("indexed_set: stress vs std::set", "[indexed_set][stress]") {
@@ -56,7 +56,7 @@ TEST_CASE("indexed_set: stress vs std::set", "[indexed_set][stress]") {
 	int N = 2000;
 	indexed_set is(N);
 	std::set<int> ref;
-	for (int t = 0; t < 8000; ++ t) {
+	for (int t = 0; t < 8000; ++t) {
 		int op = int(rng() % 4);
 		int x = int(rng() % N);
 		if (op == 0) { is.insert(x); ref.insert(x); }
@@ -67,7 +67,7 @@ TEST_CASE("indexed_set: stress vs std::set", "[indexed_set][stress]") {
 			REQUIRE(is.find_next(x) == expect);
 		} else {
 			auto it = ref.upper_bound(x);
-			int expect = (it == ref.begin()) ? - 1 : *std::prev(it);
+			int expect = (it == ref.begin()) ? -1 : *std::prev(it);
 			REQUIRE(is.find_prev(x) == expect);
 		}
 	}

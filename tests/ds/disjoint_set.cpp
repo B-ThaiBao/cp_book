@@ -21,12 +21,12 @@ TEST_CASE("disjoint_set_size: basic", "[dsu]") {
 TEST_CASE("disjoint_set_size: all singletons", "[dsu]") {
 	disjoint_set_size dsu(5);
 	REQUIRE(dsu.size() == 5);
-	for (int i = 0; i < 5; ++ i) REQUIRE(dsu.size(i) == 1);
+	for (int i = 0; i < 5; ++i) REQUIRE(dsu.size(i) == 1);
 }
 
 TEST_CASE("disjoint_set_size: chain merges into one", "[dsu]") {
 	disjoint_set_size dsu(10);
-	for (int i = 0; i < 9; ++ i) dsu.merge(i, i + 1);
+	for (int i = 0; i < 9; ++i) dsu.merge(i, i + 1);
 	REQUIRE(dsu.size() == 1);
 	REQUIRE(dsu.size(0) == 10);
 }
@@ -37,7 +37,7 @@ TEST_CASE("disjoint_set_size: stress vs naive", "[dsu][stress]") {
 	disjoint_set_size dsu(N);
 	std::vector<int> par(N); std::iota(par.begin(), par.end(), 0);
 	std::function<int(int)> rp = [&](int x) { return par[x] == x ? x : par[x] = rp(par[x]); };
-	for (int t = 0; t < 1000; ++ t) {
+	for (int t = 0; t < 1000; ++t) {
 		int op = rng() % 2;
 		int a = rng() % N, b = rng() % N;
 		if (op == 0) {

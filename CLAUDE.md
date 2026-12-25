@@ -38,8 +38,8 @@
 - All inputs by `const T&` — *including primitives*.
 - Vector-shaped types inherit from `std::vector`.
 - Doc-block opens `/**` and closes `**/` (two stars).
-- Keep deliberate spaces inside `++ i`, `-- i`, `~ v`, `- 1`,
-  `operator <`.
+- No space inside `++i`, `i++`, `v->par` and a lone `-1`; binary
+  operators are spaced (`i - 1`). `~ v` and `operator <` stay spaced.
 - Asserts wrapped in `#ifdef _GLIBCXX_DEBUG`.
 - Always write `std::`. No `using namespace std;` in headers. No
   C++20 `concepts` / `requires`.

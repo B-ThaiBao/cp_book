@@ -66,14 +66,14 @@ TEST_CASE("hopcroft_karp_matching: empty graph", "[matching][hk]") {
 TEST_CASE("dfs_matching: perfect bipartite", "[matching]") {
 	int N = 5;
 	digraph<edge_t> g(N);
-	for (int i = 0; i < N; ++ i) g.add_edge(i, i);
+	for (int i = 0; i < N; ++i) g.add_edge(i, i);
 	dfs_matching mat(N, N);
 	REQUIRE(mat.max_match(g) == N);
 }
 
 TEST_CASE("matching: stress dfs vs hopcroft vs brute", "[matching][stress]") {
 	std::mt19937 rng(73);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 1 + int(rng() % 6u);
 		int M = 1 + int(rng() % 6u);
 		int EE = int(rng() % unsigned(N * M + 1));

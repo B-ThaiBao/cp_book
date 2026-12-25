@@ -15,7 +15,7 @@ TEST_CASE("van_emde_boas_tree: insert/find_next/find_prev", "[vEB]") {
 	REQUIRE(s.find_prev(255) == 100);
 	REQUIRE(s.find_prev(50) == 50);
 	REQUIRE(s.find_prev(49) == 10);
-	REQUIRE(s.find_prev(9) == - 1);
+	REQUIRE(s.find_prev(9) == -1);
 }
 
 TEST_CASE("van_emde_boas_tree: erase", "[vEB]") {
@@ -45,7 +45,7 @@ TEST_CASE("van_emde_boas_tree: stress vs std::set", "[vEB][stress]") {
 	van_emde_boas_tree<10> s;
 	std::set<int> ref;
 	int LIM = 1 << 10;
-	for (int t = 0; t < 5000; ++ t) {
+	for (int t = 0; t < 5000; ++t) {
 		int op = int(rng() % 4);
 		int x = int(rng() % unsigned(LIM));
 		if (op == 0) { s.insert(x); ref.insert(x); }
@@ -56,7 +56,7 @@ TEST_CASE("van_emde_boas_tree: stress vs std::set", "[vEB][stress]") {
 			REQUIRE(s.find_next(x) == expect);
 		} else {
 			auto it = ref.upper_bound(x);
-			int expect = (it == ref.begin()) ? - 1 : *std::prev(it);
+			int expect = (it == ref.begin()) ? -1 : *std::prev(it);
 			REQUIRE(s.find_prev(x) == expect);
 		}
 	}

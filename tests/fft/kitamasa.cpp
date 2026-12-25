@@ -11,9 +11,9 @@ static num naive_kth(const std::vector<num>& A0, const std::vector<num>& C, long
 	int n = int(A0.size());
 	if (k < n) return A0[k];
 	std::vector<num> A = A0;
-	for (long long i = n; i <= k; ++ i) {
+	for (long long i = n; i <= k; ++i) {
 		num s(0);
-		for (int j = 0; j < n; ++ j) s += C[j] * A[A.size() - 1 - j];
+		for (int j = 0; j < n; ++j) s += C[j] * A[A.size() - 1 - j];
 		A.push_back(s);
 	}
 	return A[k];
@@ -50,19 +50,19 @@ TEST_CASE("kitamasa: tribonacci first few", "[kitamasa]") {
 	std::vector<num> A = {num(1), num(1), num(2)};
 	std::vector<num> C = {num(1), num(1), num(1)};
 	std::vector<long long> expected = {1, 1, 2, 4, 7, 13, 24, 44, 81};
-	for (int k = 0; k < int(expected.size()); ++ k) {
+	for (int k = 0; k < int(expected.size()); ++k) {
 		REQUIRE(kitamasa(A, C, k) == num(expected[k]));
 	}
 }
 
 TEST_CASE("kitamasa: matches naive for small k (stress)", "[kitamasa][stress]") {
 	std::mt19937 rng(2024);
-	for (int t = 0; t < 8; ++ t) {
+	for (int t = 0; t < 8; ++t) {
 		int order = 1 + int(rng() % 5u);
 		std::vector<num> C(order), A(order);
 		for (auto& c : C) c = num(int(rng() % 100u));
 		for (auto& a : A) a = num(int(rng() % 100u));
-		for (long long k = 0; k < 15; ++ k) {
+		for (long long k = 0; k < 15; ++k) {
 			REQUIRE(kitamasa(A, C, k) == naive_kth(A, C, k));
 		}
 	}
@@ -81,11 +81,11 @@ TEST_CASE("kitamasa: a[i]=a[i-1] (identity)", "[kitamasa]") {
 }
 
 TEST_CASE("kitamasa: alternating sign recurrence", "[kitamasa]") {
-	// a[i] = -a[i-1] starting from 5: 5, -5, 5, -5, ...
+	// a[i] = -a[i - 1] starting from 5: 5, -5, 5, -5, ...
 	std::vector<num> A = {num(5)};
-	std::vector<num> C = {num(- 1)};
+	std::vector<num> C = {num(-1)};
 	REQUIRE(kitamasa(A, C, 0) == num(5));
-	REQUIRE(kitamasa(A, C, 1) == num(- 5));
+	REQUIRE(kitamasa(A, C, 1) == num(-5));
 	REQUIRE(kitamasa(A, C, 100) == num(5));
-	REQUIRE(kitamasa(A, C, 101) == num(- 5));
+	REQUIRE(kitamasa(A, C, 101) == num(-5));
 }

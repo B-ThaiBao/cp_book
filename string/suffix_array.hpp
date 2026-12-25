@@ -44,19 +44,19 @@ struct suffix_array : public std::vector<int32_t> {
 		// Phase 1: Initialize the frequency array, which will let us lookup buckets.
 		index_t* freq = tmp; tmp += sigma;
 		memset(freq, 0, sizeof(*freq) * sigma);
-		for (int i = 0; i < N; ++ i) {
-			++ freq[index_t(S[i])];
+		for (int i = 0; i < N; ++i) {
+			++freq[index_t(S[i])];
 		}
 		auto build_bucket_start = [&]() {
 			int cur = 1;
-			for (int v = 0; v < sigma; ++ v) {
+			for (int v = 0; v < sigma; ++v) {
 				tmp[v] = cur;
 				cur += freq[v];
 			}
 		};
 		auto build_bucket_end = [&]() {
 			int cur = 1;
-			for (int v = 0; v < sigma; ++ v) {
+			for (int v = 0; v < sigma; ++v) {
 				cur += freq[v];
 				tmp[v] = cur;
 			}
@@ -73,17 +73,17 @@ struct suffix_array : public std::vector<int32_t> {
 			// This doesn't count towards num_pieces.
 			sa[0] = N;
 
-			index_t c0 = S[N - 1], c1 = - 1; bool isS = false;
-			for (int i = N - 2; i >= 0; -- i) {
+			index_t c0 = S[N - 1], c1 = -1; bool isS = false;
+			for (int i = N - 2; i >= 0; --i) {
 				c1 = c0;
 				c0 = S[i];
 				if (c0 < c1) {
 					isS = true;
 				} else if (c0 > c1 && isS) {
 					isS = false;
-					// insert i+1
-					sa[first_endpoint = -- tmp[c1]] = i + 1;
-					++ num_pieces;
+					// insert i + 1
+					sa[first_endpoint = --tmp[c1]] = i + 1;
+					++num_pieces;
 				}
 			}
 		}
@@ -107,9 +107,9 @@ struct suffix_array : public std::vector<int32_t> {
 					// clear out our garbage
 					sa[z] = 0;
 
-					-- v;
+					--v;
 					index_t c0 = S[v - 1], c1 = S[v];
-					sa[tmp[c1] ++] = (c0 < c1) ? ~ v : v;
+					sa[tmp[c1]++] = (c0 < c1) ? ~ v : v;
 				}
 			}
 
@@ -119,7 +119,7 @@ struct suffix_array : public std::vector<int32_t> {
 			// Run IS for S-type and compactify
 			{
 				build_bucket_end();
-				for (int z = N; z >= 0; -- z) {
+				for (int z = N; z >= 0; --z) {
 					int v = sa[z];
 					if (!v) continue;
 
@@ -127,26 +127,26 @@ struct suffix_array : public std::vector<int32_t> {
 					sa[z] = 0;
 
 					if (v > 0) {
-						* --pieces = v;
+						*--pieces = v;
 						continue;
 					}
 
 					v = ~ v;
 
-					-- v;
+					--v;
 					index_t c0 = S[v - 1], c1 = S[v];
-					sa[-- tmp[c1]] = (c0 > c1) ? v : ~ v;
+					sa[--tmp[c1]] = (c0 > c1) ? v : ~ v;
 				}
 			}
 
 			// Compute the lengths of the pieces in preparation for equality
-			// comparison, and store them in sa[v/2]. We set the length of the
+			// comparison, and store them in sa[v / 2]. We set the length of the
 			// final piece to 0; it compares unequal to everything because of
 			// the sentinel.
 			{
 				int prv_start = N;
-				index_t c0 = S[N-1], c1 = - 1; bool isS = false;
-				for (int i = N - 2; i >= 0; -- i) {
+				index_t c0 = S[N - 1], c1 = -1; bool isS = false;
+				for (int i = N - 2; i >= 0; --i) {
 					c1 = c0;
 					c0 = S[i];
 					if (c0 < c1) {
@@ -154,7 +154,7 @@ struct suffix_array : public std::vector<int32_t> {
 					} else if (c0 > c1 && isS) {
 						isS = false;
 
-						// insert i+1
+						// insert i + 1
 						int v = i + 1;
 						sa[v >> 1] = prv_start == N ? 0 : prv_start - v;
 						prv_start = v;
@@ -162,20 +162,20 @@ struct suffix_array : public std::vector<int32_t> {
 				}
 			}
 
-			// Compute the alphabet, storing the result into sa[v/2].
+			// Compute the alphabet, storing the result into sa[v / 2].
 			int next_sigma = 0;
 			{
 				int prv_len = -1, prv_v = 0;
-				for (int i = 0; i < num_pieces; ++ i) {
+				for (int i = 0; i < num_pieces; ++i) {
 					int v = pieces[i];
 					int len = sa[v >> 1];
 
 					bool eq = prv_len == len;
-					for (int a = 0; eq && a < len; ++ a) {
+					for (int a = 0; eq && a < len; ++a) {
 						eq = S[v + a] == S[prv_v + a];
 					}
 					if (!eq) {
-						++ next_sigma;
+						++next_sigma;
 						prv_len = len;
 						prv_v = v;
 					}
@@ -192,20 +192,20 @@ struct suffix_array : public std::vector<int32_t> {
 
 				// Finally, pack the input to the SA
 				{
-					for (int i = (N - 1) >> 1; i >= 0; -- i) {
+					for (int i = (N - 1) >> 1; i >= 0; --i) {
 						int v = sa[i];
-						if (v) *-- next_S = v - 1;
+						if (v) *--next_S = v - 1;
 						sa[i] = 0;
 					}
 				}
 
-				memset(sa, 0, sizeof(*sa) * (num_pieces+1));
+				memset(sa, 0, sizeof(*sa) * (num_pieces + 1));
 				sais<const index_t*>(num_pieces, next_S, sa, next_sigma, tmp);
 
 				{ // Compute the piece start points again and use those to map up the suffix array
 					next_S = sa_end;
-					index_t c0 = S[N-1], c1 = - 1; bool isS = false;
-					for (int i = N-2; i >= 0; -- i) {
+					index_t c0 = S[N - 1], c1 = -1; bool isS = false;
+					for (int i = N - 2; i >= 0; --i) {
 						c1 = c0;
 						c0 = S[i];
 						if (c0 < c1) {
@@ -213,7 +213,7 @@ struct suffix_array : public std::vector<int32_t> {
 						} else if (c0 > c1 && isS) {
 							isS = false;
 
-							int v = i+1;
+							int v = i + 1;
 							*--next_S = v;
 						}
 					}
@@ -225,17 +225,17 @@ struct suffix_array : public std::vector<int32_t> {
 			}
 
 			// zero everything else
-			memset(sa+num_pieces+1, 0, sizeof(*sa) * (N - num_pieces));
+			memset(sa + num_pieces + 1, 0, sizeof(*sa) * (N - num_pieces));
 
 			{
 				// Scatter the finished pieces
 				build_bucket_end();
-				for (int i = num_pieces; i > 0; -- i) {
+				for (int i = num_pieces; i > 0; --i) {
 					int v = sa[i];
 					sa[i] = 0;
 
 					index_t c1 = S[v];
-					sa[-- tmp[c1]] = v;
+					sa[--tmp[c1]] = v;
 				}
 			}
 		}
@@ -243,7 +243,7 @@ struct suffix_array : public std::vector<int32_t> {
 		// Home stretch! Just finish out with the L-type and then S-type
 		{
 			build_bucket_start();
-			for (int z = 0; z <= N; ++ z) {
+			for (int z = 0; z <= N; ++z) {
 				int v = sa[z];
 				if (v <= 0) continue;
 				--v;
@@ -256,14 +256,14 @@ struct suffix_array : public std::vector<int32_t> {
 		// This just aggressively overwrites our original scattered pieces with the correct values
 		{
 			build_bucket_end();
-			for (int z = N; z >= 0; -- z) {
+			for (int z = N; z >= 0; --z) {
 				int v = sa[z];
 				if (v >= 0) continue;
 				sa[z] = v = ~v;
-				-- v;
+				--v;
 				index_t c1 = S[v];
-				index_t c0 = v ? S[v-1] : c1+1;
-				sa[-- tmp[c1]] = (c0 > c1) ? v : ~v;
+				index_t c0 = v ? S[v - 1] : c1 + 1;
+				sa[--tmp[c1]] = (c0 > c1) ? v : ~v;
 			}
 		}
 	}
@@ -296,17 +296,17 @@ struct burrows_wheeler_transform {
 		N = int(S.size());
 		sigma = N ? *std::max_element(S.begin(), S.end()) + 1 : 0;
 		loc.assign(sigma + 1, 0);
-		last = S.empty() ? - 1 : S.back();
+		last = S.empty() ? -1 : S.back();
 
 		// N + 1 is the length of string s + '$'
 		fm_index.assign(sigma * (N + 1), 0);
-		for (int i = 0; i < N; ++ i) {
-			++ loc[S[i] + 1];
-			for (int j = 0; j < sigma; ++ j) {
+		for (int i = 0; i < N; ++i) {
+			++loc[S[i] + 1];
+			for (int j = 0; j < sigma; ++j) {
 				fm_index[(i + 1) * sigma + j] = fm_index[i * sigma + j];
 			}
 			if (sa[i] == 0) continue;
-			++ fm_index[(i + 1) * sigma + S[sa[i] - 1]];
+			++fm_index[(i + 1) * sigma + S[sa[i] - 1]];
 		}
 		std::partial_sum(loc.begin(), loc.end(), loc.begin());
 	}
@@ -317,13 +317,13 @@ struct burrows_wheeler_transform {
 
 	// NOTE: T must be compressed before pass thourgh function
 	template <typename String>
-	constexpr std::pair<int, int> find(const String& T, int lo = - 1, int hi = - 1) const {
-		if (lo == - 1) lo = 0;
-		if (hi == - 1) hi = int(T.size());
+	constexpr std::pair<int, int> find(const String& T, int lo = -1, int hi = -1) const {
+		if (lo == -1) lo = 0;
+		if (hi == -1) hi = int(T.size());
 
 		int mi = 0, ma = N;
 		bool x = false;
-		for (int i = hi - 1; mi < ma && i >= lo; -- i) {
+		for (int i = hi - 1; mi < ma && i >= lo; --i) {
 			const auto& c = T[i];
 			mi = loc[c] + fm_index[mi * sigma + c] + (c == last && x);
 			ma = loc[c] + fm_index[ma * sigma + c] + (c == last);
@@ -360,14 +360,14 @@ struct suffix_lcp_array {
 	void build(const String& s, const SuffixArray& sa, const bool& want_rmq = false) {
 		N = int(s.size());
 		rank.resize(N); lcp.resize(N - 1);
-		for (int i = 0; i < N; ++ i) rank[sa[i]] = i;
+		for (int i = 0; i < N; ++i) rank[sa[i]] = i;
 
-		for (int i = 0, k = 0; i < N; ++ i) {
+		for (int i = 0, k = 0; i < N; ++i) {
 			if (rank[i] != N - 1) {
 				int j = sa[rank[i] + 1];
-				while (i + k < N && j + k < N && s[i + k] == s[j + k]) ++ k;
+				while (i + k < N && j + k < N && s[i + k] == s[j + k]) ++k;
 				lcp[rank[i]] = k;
-				if (k > 0) -- k;
+				if (k > 0) --k;
 			} else {
 				k = 0; continue;
 			}
@@ -401,7 +401,7 @@ struct suffix_lcp_array {
 	uint64_t count_diff() const {
 		// Idea: https://cp-algorithms.com/string/suffix-array.html#number-of-different-substrings
 		uint64_t res = (uint64_t(N + 1) * N) >> 1;
-		for (int i = 0; i < N - 1; ++ i) res -= lcp[i];
+		for (int i = 0; i < N - 1; ++i) res -= lcp[i];
 		return res;
 	}
 };

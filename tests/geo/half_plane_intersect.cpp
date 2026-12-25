@@ -49,8 +49,8 @@ TEST_CASE("half_plane_intersect: larger pentagon", "[hpi]") {
 		ln(pt(0, 0), pt(10, 0)),
 		ln(pt(10, 0), pt(12, 5)),
 		ln(pt(12, 5), pt(5, 10)),
-		ln(pt(5, 10), pt(- 2, 5)),
-		ln(pt(- 2, 5), pt(0, 0)),
+		ln(pt(5, 10), pt(-2, 5)),
+		ln(pt(-2, 5), pt(0, 0)),
 	};
 	std::vector<int> order = {0, 1, 2, 3, 4};
 	auto res = half_plane_intersect(pls, order);

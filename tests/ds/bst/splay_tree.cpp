@@ -8,10 +8,10 @@ std::vector<splay_tree_node*> collect_inorder(splay_tree_node* v) {
 	std::vector<splay_tree_node*> out;
 	std::function<void(splay_tree_node*)> dfs = [&](splay_tree_node* u) {
 		if (u == nullptr) return;
-		u -> downdate();
-		dfs(u -> c[0]);
+		u->downdate();
+		dfs(u->c[0]);
 		out.push_back(u);
-		dfs(u -> c[1]);
+		dfs(u->c[1]);
 	};
 	dfs(v);
 	return out;
@@ -29,7 +29,7 @@ TEST_CASE("splay_tree: build + find_implicit / find_pos", "[splay]") {
 	std::vector<splay_tree_node> nodes(N);
 	build(nodes);
 	splay_tree_node* root = &nodes[0];
-	for (int k = 0; k < N; ++ k) {
+	for (int k = 0; k < N; ++k) {
 		auto p = find_implicit(root, k);
 		REQUIRE(p == &nodes[k]);
 		REQUIRE(find_pos(p) == k);
@@ -56,7 +56,7 @@ TEST_CASE("splay_tree: reverse via flip", "[splay]") {
 	splay_tree_node* root = &nodes[0];
 	auto [l, mid_r] = split_implicit(root, 1);
 	auto [mid, r] = split_implicit(mid_r, 4);
-	mid -> reverse();
+	mid->reverse();
 	auto merged = merge(merge(l, mid), r);
 	REQUIRE(linearize(merged, nodes) == std::vector<int>({0, 4, 3, 2, 1, 5}));
 }

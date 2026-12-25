@@ -244,7 +244,7 @@ struct sum_seg {
 #include "ds/sparse_table.hpp"
 
 sparse_table<int32_t> st(N);
-for (int32_t i = 0; i < N; ++ i) st(0, i) = a[i];
+for (int32_t i = 0; i < N; ++i) st(0, i) = a[i];
 st.build([](const int32_t& x, const int32_t& y) { return std::min(x, y); });
 int32_t m = st.range(l, r).value;             // [l, r), idempotent operations only
 
@@ -326,7 +326,7 @@ struct my_node : public treap_node_base<my_node> {
 
 std::vector<my_node> pool(N);
 my_node* root = nullptr;
-for (int32_t i = 0; i < N; ++ i) {
+for (int32_t i = 0; i < N; ++i) {
 	pool[i].val = a[i];
 	root = merge(root, &pool[i]);      // amortised push_back
 }
@@ -341,7 +341,7 @@ root = merge(l, r);
 // To reverse [l, r) you need a flip flag on the node — see
 // tests/ds/bst/treap.cpp.
 // IMPORTANT: helpers like linearize / collect_inorder must call
-// u -> downdate() (NOT do_downdate()) so that lazy state propagates.
+// u->downdate() (NOT do_downdate()) so that lazy state propagates.
 ```
 
 ### [`ds/bst/splay_tree.hpp`](ds/bst/splay_tree.hpp)
@@ -376,7 +376,7 @@ struct lct : public link_cut_tree_node_base<lct> {
 };
 
 std::vector<lct> pool(N);
-for (int32_t i = 0; i < N; ++ i) pool[i].id = i;
+for (int32_t i = 0; i < N; ++i) pool[i].id = i;
 
 link(&pool[u], &pool[v]);              // connect if not already connected
 cut(&pool[u], &pool[v]);
@@ -416,7 +416,7 @@ auto cmp = [](const min_node* a, const min_node* b) {
 
 std::vector<min_node> pool(N);
 min_node* root = nullptr;
-for (int32_t i = 0; i < N; ++ i) {
+for (int32_t i = 0; i < N; ++i) {
 	pool[i].key = a[i];
 	root = merge(root, &pool[i], cmp);
 }
@@ -456,7 +456,7 @@ auto s = fft::fft_complex_mod_multiply<int64_t>(a, b, 1000000007);
 #include "fft/berlekamp_massey.hpp"
 
 // Given a sequence A, return the shortest C such that
-//   A[i] = C[0]*A[i-1] + C[1]*A[i-2] + ... + C[L-1]*A[i-L].
+//   A[i] = C[0] * A[i - 1] + C[1] * A[i - 2] + ... + C[L - 1] * A[i - L].
 std::vector<mint> A = { /* ... */ };
 auto C = berlekamp_massey(A);
 ```
@@ -468,7 +468,7 @@ auto C = berlekamp_massey(A);
 
 // k-th term of a linear recurrence in O(L^2 * log k).
 std::vector<mint> A = {mint(1), mint(1)};                   // a[0]=1, a[1]=1
-std::vector<mint> C = {mint(1), mint(1)};                   // a[i] = a[i-1] + a[i-2]
+std::vector<mint> C = {mint(1), mint(1)};                   // a[i] = a[i - 1] + a[i - 2]
 mint fib_k = kitamasa(A, C, /*k=*/int64_t(1'000'000'000));
 ```
 
@@ -1011,7 +1011,7 @@ auto z = z_function(s);                // z[0] = |s|
 suffix_array sa(s);                    // s must be COMPRESSED (alphabet in [0, sigma))
 // sa[k]: starting position of the suffix that ranks k-th.
 auto& rnk = sa.rank;                   // rnk[i] = rank of the suffix starting at i
-auto& lcp = sa.lcp;                    // lcp[k] = LCP(sa[k], sa[k-1])
+auto& lcp = sa.lcp;                    // lcp[k] = LCP(sa[k], sa[k - 1])
 
 // LCP of arbitrary suffixes: combine sa.rank with an RMQ over sa.lcp.
 range_min_query<int32_t> rmq(sa.lcp.begin() + 1, sa.lcp.end());

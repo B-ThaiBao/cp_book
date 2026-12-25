@@ -34,23 +34,23 @@ struct twosat_graph {
 
 	inline int add_var() {
 		adj.emplace_back(); adj.emplace_back();
-		return V ++;
+		return V++;
 	}
 
 	void either(int f, int j) {
-		f = std::max(2 * f, - 1 - 2 * f);
-		j = std::max(2 * j, - 1 - 2 * j);
+		f = std::max(2 * f, -1 - 2 * f);
+		j = std::max(2 * j, -1 - 2 * j);
 		adj[f ^ 1].push_back(j);
 		adj[j ^ 1].push_back(f);
 	}
 	void implies(int f, int j) {
-		f = std::max(2 * f, - 1 - 2 * f);
-		j = std::max(2 * j, - 1 - 2 * j);
+		f = std::max(2 * f, -1 - 2 * f);
+		j = std::max(2 * j, -1 - 2 * j);
 		adj[f].push_back(j);
 		adj[j ^ 1].push_back(f ^ 1);
 	}
 	void single(int f) {
-		f = std::max(2 * f, - 1 - 2 * f);
+		f = std::max(2 * f, -1 - 2 * f);
 		adj[f ^ 1].push_back(f);
 		// either(f, f);
 	}
@@ -89,26 +89,26 @@ struct twosat_graph {
 	}
 
 	template <typename Vec> int at_most_one(const Vec& vars) {
-		if (vars.empty()) return - 1;
+		if (vars.empty()) return -1;
 		int aux = vars[0];
-		for (auto it = vars.begin() + 1; it != vars.end(); ++ it) {
+		for (auto it = vars.begin() + 1; it != vars.end(); ++it) {
 			aux = at_most_one(aux, *it);
 		}
 		return aux;
 	}
 
 	std::vector<bool> solve() const {
-		std::vector<int> c(V << 1, - 1), dfn(V << 1, - 1), low(V << 1, - 1);
+		std::vector<int> c(V << 1, -1), dfn(V << 1, -1), low(V << 1, -1);
 		std::vector<int> stk; stk.reserve(V << 1);
 		int now = 0, cnt_comp = 0;
 		auto dfs = [&](auto&& dfs, const int& u) -> void {
 			stk.push_back(u);
-			dfn[u] = low[u] = now ++;
+			dfn[u] = low[u] = now++;
 			for (const auto& v : adj[u]) {
-				if (dfn[v] == - 1) {
+				if (dfn[v] == -1) {
 					dfs(dfs, v);
 					low[u] = std::min(low[u], low[v]);
-				} else if (c[v] == - 1) {
+				} else if (c[v] == -1) {
 					low[u] = std::min(low[u], dfn[v]);
 				}
 			}
@@ -118,15 +118,15 @@ struct twosat_graph {
 					v = stk.back(); stk.pop_back();
 					c[v] = cnt_comp;
 				} while (v != u);
-				++ cnt_comp;
+				++cnt_comp;
 			}
 		};
 
-		for (int i = 0; i < (V << 1); ++ i) {
-			if (dfn[i] == - 1) dfs(dfs, i);
+		for (int i = 0; i < (V << 1); ++i) {
+			if (dfn[i] == -1) dfs(dfs, i);
 		}
 		std::vector<bool> res(V);
-		for (int i = 0; i < V; ++ i) {
+		for (int i = 0; i < V; ++i) {
 			if (c[i << 1] == c[(i << 1) + 1]) return std::vector<bool>();
 			res[i] = c[i << 1] > c[(i << 1) + 1];
 		}

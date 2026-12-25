@@ -79,8 +79,8 @@ TEST_CASE("y_combinator: void return permutations", "[y_combinator]") {
 	std::vector<int> a = {1, 2, 3};
 	int cnt = 0;
 	std::y_combinator([&](auto self, int i) -> void {
-		if (i == int(a.size())) { ++ cnt; return; }
-		for (int j = i; j < int(a.size()); ++ j) {
+		if (i == int(a.size())) { ++cnt; return; }
+		for (int j = i; j < int(a.size()); ++j) {
 			std::swap(a[i], a[j]);
 			self(i + 1);
 			std::swap(a[i], a[j]);

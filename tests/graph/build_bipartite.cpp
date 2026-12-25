@@ -55,10 +55,10 @@ TEST_CASE("build_bipartite: empty graph", "[bipartite]") {
 
 TEST_CASE("build_bipartite: stress on random trees", "[bipartite][stress]") {
 	std::mt19937 rng(133);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 2 + int(rng() % 20u);
 		undigraph<edge_t> g(N);
-		for (int i = 1; i < N; ++ i) g.add_edge(int(rng() % unsigned(i)), i);
+		for (int i = 1; i < N; ++i) g.add_edge(int(rng() % unsigned(i)), i);
 		auto side = build_bipartite(g);
 		REQUIRE(side.size() == size_t(N));
 		for (const auto& e : g.edges) REQUIRE(side[e.from] != side[e.to]);

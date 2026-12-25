@@ -64,7 +64,7 @@ TEST_CASE("swag_deque: random ops stress (min)", "[swag][stress]") {
 	std::mt19937 rng(91);
 	auto d = make_swag_deque<int, int>(min_f);
 	std::deque<int> ref;
-	for (int t = 0; t < 2000; ++ t) {
+	for (int t = 0; t < 2000; ++t) {
 		int op = int(rng() % 4);
 		if (op == 0) { int v = int(rng() % 1000); d.push_back(v); ref.push_back(v); }
 		else if (op == 1) { int v = int(rng() % 1000); d.push_front(v); ref.push_front(v); }

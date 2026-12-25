@@ -19,14 +19,14 @@ TEST_CASE("count_derangement: n=1", "[derangement]") {
 
 TEST_CASE("count_derangement: recurrence d[n] = (n-1)*(d[n-1]+d[n-2])", "[derangement][stress]") {
 	auto d = count_derangement<long long>(15);
-	for (int n = 2; n < 15; ++ n)
+	for (int n = 2; n < 15; ++n)
 		REQUIRE(d[n] == (long long)(n - 1) * (d[n - 1] + d[n - 2]));
 }
 
 TEST_CASE("count_derangement: alternative recurrence d[n] = n*d[n-1] + (-1)^n", "[derangement][stress]") {
 	auto d = count_derangement<long long>(15);
-	for (int n = 1; n < 15; ++ n) {
-		long long sign = (n % 2 == 0) ? 1 : - 1;
+	for (int n = 1; n < 15; ++n) {
+		long long sign = (n % 2 == 0) ? 1 : -1;
 		REQUIRE(d[n] == (long long)n * d[n - 1] + sign);
 	}
 }

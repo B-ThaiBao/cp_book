@@ -36,7 +36,7 @@ template <typename T, typename Comp = std::less<T>> struct range_min_query {
 		for (uint32_t i = 0, num = 0; i < uint32_t(N); mask[i++] = (num |= 1)) {
 			num <<= 1;
 			while (num > 0 && comp(data[i], data[i - least_bit(num)])) {
-				num ^= (num & (- num));
+				num ^= (num & (-num));
 			}
 		}
 		// TODO: Try to build a block sparse table
@@ -45,7 +45,7 @@ template <typename T, typename Comp = std::less<T>> struct range_min_query {
 			sparse[i] = small_range_query(BUCKET_SIZE * i + BUCKET_SIZE - 1);
 		}
 		for (int32_t j = 1; (1 << j) <= num_blocks; ++j) {
-			for (int32_t i = 0; i + (1 << j) <= num_blocks; i ++) {
+			for (int32_t i = 0; i + (1 << j) <= num_blocks; i++) {
 				sparse[num_blocks * j + i] = index(sparse[num_blocks * (j - 1) + i], sparse[num_blocks * (j - 1) + i + (1 << (j - 1))]);
 			}
 		}

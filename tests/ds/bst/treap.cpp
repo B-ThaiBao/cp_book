@@ -8,10 +8,10 @@ std::vector<treap_node*> collect_inorder(treap_node* v) {
 	std::vector<treap_node*> out;
 	std::function<void(treap_node*)> dfs = [&](treap_node* u) {
 		if (u == nullptr) return;
-		u -> downdate();
-		dfs(u -> c[0]);
+		u->downdate();
+		dfs(u->c[0]);
 		out.push_back(u);
-		dfs(u -> c[1]);
+		dfs(u->c[1]);
 	};
 	dfs(v);
 	return out;
@@ -29,7 +29,7 @@ TEST_CASE("treap: build_by_heap + find_implicit", "[treap]") {
 	std::vector<treap_node> nodes(N);
 	int rid = build_by_heap(nodes);
 	treap_node* root = &nodes[rid];
-	for (int k = 0; k < N; ++ k) {
+	for (int k = 0; k < N; ++k) {
 		auto p = find_implicit(root, k);
 		REQUIRE(p == &nodes[k]);
 	}
@@ -55,7 +55,7 @@ TEST_CASE("treap: reverse via flip", "[treap]") {
 	treap_node* root = &nodes[rid];
 	auto [l, mid_r] = split_implicit(root, 1);
 	auto [mid, r] = split_implicit(mid_r, 4);
-	mid -> reverse();
+	mid->reverse();
 	auto merged = merge(merge(l, mid), r);
 	REQUIRE(linearize(merged, nodes) == std::vector<int>({0, 4, 3, 2, 1, 5}));
 }
@@ -76,10 +76,10 @@ TEST_CASE("treap: next/previous traversal", "[treap]") {
 	std::vector<treap_node> nodes(N);
 	build_by_heap(nodes);
 	treap_node* cur = &nodes[0];
-	while (cur -> par != nullptr) cur = cur -> par;
+	while (cur->par != nullptr) cur = cur->par;
 	auto first = collect_inorder(cur).front();
 	std::vector<treap_node*> seq;
 	for (auto x = first; x != nullptr; x = next(x)) seq.push_back(x);
 	REQUIRE((int)seq.size() == N);
-	for (int i = 0; i < N; ++ i) REQUIRE(seq[i] == &nodes[i]);
+	for (int i = 0; i < N; ++i) REQUIRE(seq[i] == &nodes[i]);
 }

@@ -24,7 +24,7 @@ struct factorizer {
 
 	static inline void eratos_sieve(const int& N) {
 		min_prime.assign(N + 1, 0);
-		for (int i = 2; i * i <= N; ++ i) {
+		for (int i = 2; i * i <= N; ++i) {
 			if (min_prime[i] == 0) {
 				for (int j = i * i; j <= N; j += i) {
 					if (min_prime[j] == 0) {
@@ -34,7 +34,7 @@ struct factorizer {
 			}
 		}
 		primes.clear();
-		for (int i = 2; i <= N; ++ i) {
+		for (int i = 2; i <= N; ++i) {
 			if (min_prime[i] == 0) {
 				min_prime[i] = i;
 				primes.emplace_back(i);
@@ -43,7 +43,7 @@ struct factorizer {
 	}
 	static inline void linear_sieve(const int& N) {
 		min_prime.assign(N + 1, 0); primes.clear();
-		for (int i = 2; i <= N; ++ i) {
+		for (int i = 2; i <= N; ++i) {
 			if (min_prime[i] == 0) {
 				min_prime[i] = i;
 				primes.emplace_back(i);
@@ -72,13 +72,13 @@ struct factorizer {
 		while (i < N || j < M) {
 			if (i < N && j < M && A[i].first == B[j].first) {
 				C.emplace_back(A[i].first, A[i].second + B[j].second);
-				++ i, ++ j;
+				++i, ++j;
 				continue;
 			}
 			if (j == M || (i < N && A[i].first < B[j].first)) {
-				C.emplace_back(A[i ++]);
+				C.emplace_back(A[i++]);
 			} else {
-				C.emplace_back(B[j ++]);
+				C.emplace_back(B[j++]);
 			}
 		}
 		return C;
@@ -88,7 +88,7 @@ struct factorizer {
 		uint64_t mod;
 		uint64_t mon_t;
 		factorizer_mod(const uint64_t& N) : mod(N), mon_t(N) {
-			for(int i = 0; i < 5; ++ i) {
+			for(int i = 0; i < 5; ++i) {
 			  mon_t *= 2 - mod * mon_t;
 			}
 		}
@@ -137,7 +137,7 @@ struct factorizer {
 						uint64_t q_second = 2;
 						z_first = m.fast_mod(z_first, z_first, C_first);
 						z_second = m.fast_mod(z_second, z_second, C_second);
-						for (size_t i = 0; i < M; ++ i) {
+						for (size_t i = 0; i < M; ++i) {
 							const uint64_t t_first = x_first - z_first;
 							const uint64_t t_second = x_second - z_second;
 							z_first = m.fast_mod(z_first, z_first, C_first);
@@ -185,7 +185,7 @@ struct factorizer {
 			factorize_t<T> res;
 			while (x > 1) {
 				if (!res.empty() && res.back().first == min_prime[x]) {
-					++ res.back().second;
+					++res.back().second;
 				} else {
 					res.emplace_back(min_prime[x], 1);
 				}
@@ -202,7 +202,7 @@ struct factorizer {
 					if (x == t * p) {
 						int cnt = 0;
 						while (x % p == 0) {
-							x /= p; ++ cnt;
+							x /= p; ++cnt;
 						}
 						res.emplace_back(p, cnt);
 						if (is_prime(x)) break;
@@ -222,9 +222,9 @@ struct factorizer {
 		std::vector<T> divisors; divisors.reserve(num_divisors); divisors.emplace_back(1);
 		for (const auto& p : factors) {
 			size_t sz = divisors.size();
-			for (size_t i = 0; i < sz; ++ i) {
+			for (size_t i = 0; i < sz; ++i) {
 				T cur = divisors[i];
-				for (int j = 0; j < p.second; ++ j) {
+				for (int j = 0; j < p.second; ++j) {
 					cur *= p.first;
 					divisors.emplace_back(cur);
 				}

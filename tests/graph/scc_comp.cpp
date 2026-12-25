@@ -9,20 +9,20 @@ struct edge_t { int from, to; };
 
 std::vector<int> brute_scc(const int& N, const std::vector<std::pair<int, int>>& es) {
 	std::vector<std::vector<bool>> reach(N, std::vector<bool>(N, false));
-	for (int i = 0; i < N; ++ i) reach[i][i] = true;
+	for (int i = 0; i < N; ++i) reach[i][i] = true;
 	for (const auto& p : es) reach[p.first][p.second] = true;
-	for (int k = 0; k < N; ++ k)
-		for (int i = 0; i < N; ++ i)
-			for (int j = 0; j < N; ++ j)
+	for (int k = 0; k < N; ++k)
+		for (int i = 0; i < N; ++i)
+			for (int j = 0; j < N; ++j)
 				if (reach[i][k] && reach[k][j]) reach[i][j] = true;
-	std::vector<int> c(N, - 1);
+	std::vector<int> c(N, -1);
 	int cnt = 0;
-	for (int i = 0; i < N; ++ i) {
-		if (c[i] != - 1) continue;
+	for (int i = 0; i < N; ++i) {
+		if (c[i] != -1) continue;
 		c[i] = cnt;
-		for (int j = i + 1; j < N; ++ j)
-			if (c[j] == - 1 && reach[i][j] && reach[j][i]) c[j] = cnt;
-		++ cnt;
+		for (int j = i + 1; j < N; ++j)
+			if (c[j] == -1 && reach[i][j] && reach[j][i]) c[j] = cnt;
+		++cnt;
 	}
 	return c;
 }
@@ -75,12 +75,12 @@ TEST_CASE("scc_comp: isolated nodes", "[scc]") {
 
 TEST_CASE("scc_comp: stress vs brute", "[scc][stress]") {
 	std::mt19937 rng(91);
-	for (int t = 0; t < 40; ++ t) {
+	for (int t = 0; t < 40; ++t) {
 		int N = 2 + int(rng() % 6u);
 		digraph<edge_t> g(N);
 		std::vector<std::pair<int, int>> es;
 		int M = int(rng() % 12u);
-		for (int i = 0; i < M; ++ i) {
+		for (int i = 0; i < M; ++i) {
 			int a = int(rng() % unsigned(N)), b = int(rng() % unsigned(N));
 			g.add_edge(a, b);
 			es.push_back({a, b});
@@ -89,8 +89,8 @@ TEST_CASE("scc_comp: stress vs brute", "[scc][stress]") {
 		auto c = scc_comp(g, cnt);
 		auto bc = brute_scc(N, es);
 		// Same equivalence classes
-		for (int i = 0; i < N; ++ i)
-			for (int j = 0; j < N; ++ j)
+		for (int i = 0; i < N; ++i)
+			for (int j = 0; j < N; ++j)
 				REQUIRE((c[i] == c[j]) == (bc[i] == bc[j]));
 		// Topo property
 		for (const auto& e : g.edges) REQUIRE(c[e.from] <= c[e.to]);

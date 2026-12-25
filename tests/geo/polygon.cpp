@@ -16,7 +16,7 @@ TEST_CASE("polygon: area square (doubled)", "[polygon]") {
 
 TEST_CASE("polygon: area clockwise gives negative", "[polygon]") {
 	std::vector<ptl> sq = {{0, 0}, {0, 2}, {2, 2}, {2, 0}};
-	REQUIRE(area<long long>(sq) == - 8);
+	REQUIRE(area<long long>(sq) == -8);
 }
 
 TEST_CASE("polygon: area of triangle", "[polygon]") {
@@ -30,7 +30,7 @@ TEST_CASE("polygon: area of large rectangle", "[polygon]") {
 }
 
 TEST_CASE("polygon: pentagon area", "[polygon]") {
-	std::vector<ptl> p = {{0, 0}, {4, 0}, {5, 3}, {2, 5}, {- 1, 3}};
+	std::vector<ptl> p = {{0, 0}, {4, 0}, {5, 3}, {2, 5}, {-1, 3}};
 	long long got = area<long long>(p);
 	REQUIRE(got > 0);
 }

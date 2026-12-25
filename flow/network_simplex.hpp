@@ -52,7 +52,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 		cost_t pi; // potential of node
 	};
 	enum arc_state : int8_t {
-		STATE_UPPER = - 1,
+		STATE_UPPER = -1,
 		STATE_TREE = 0,
 		STATE_LOWER = 1
 	};
@@ -76,7 +76,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 			std::iota(std::begin(prev) + N, std::end(prev), N);
 		}
 		inline void assign(const int& L, const int& N) {
-			this -> L = L; this -> N = N;
+			this->L = L; this->N = N;
 			next.resize(N + L), prev.resize(N + L), clear();
 		}
 
@@ -106,9 +106,9 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 	}
 
 	inline int add_edge(const int& u, const int& v, const flow_t& lo, const flow_t& hi, const cost_t& cost) {
-		return edges.emplace_back(edge_t{u, v, lo, hi, cost, STATE_LOWER}), E ++;
+		return edges.emplace_back(edge_t{u, v, lo, hi, cost, STATE_LOWER}), E++;
 	}
-	inline int add_node() { return nodes.emplace_back(), V ++; }
+	inline int add_node() { return nodes.emplace_back(), V++; }
 
 	inline cost_t reduced_cost(const int& e) const {
 		return edges[e].cost + nodes[edges[e].from].pi - nodes[edges[e].to].pi;
@@ -120,13 +120,13 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 		cost_t minimum = 0;
 		int in_arc = -1;
 		int count = block_size, seen_edges = E + V;
-		for (int& e = next_arc; seen_edges -- > 0; e = e + 1 == E + V ? 0 : e + 1) {
+		for (int& e = next_arc; seen_edges-- > 0; e = e + 1 == E + V ? 0 : e + 1) {
 			int x = perm[e];
 			if (minimum > signed_reduced_cost(x)) {
 				minimum = signed_reduced_cost(x);
 				in_arc = x;
 			}
-			if (-- count == 0 && minimum < 0) {
+			if (--count == 0 && minimum < 0) {
 				break;
 			} else if (count == 0) {
 				count = block_size;
@@ -156,7 +156,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 		};
 		flow_t flow_delta = edges[in_arc].upper;
 		out_arc_side side = SAME_EDGE;
-		int u_out = - 1;
+		int u_out = -1;
 
 		// Go up the cycle from source to the join node
 		for (int u = source; u != join && flow_delta; u = nodes[u].par) {
@@ -188,16 +188,16 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 			edges[in_arc].flow += delta;
 			for (int u = edges[in_arc].from; u != join; u = nodes[u].par) {
 				int e = nodes[u].pe;
-				edges[e].flow += u == edges[e].from ? - delta : + delta;
+				edges[e].flow += u == edges[e].from ? -delta : +delta;
 			}
 			for (int u = edges[in_arc].to; u != join; u = nodes[u].par) {
 				int e = nodes[u].pe;
-				edges[e].flow += u == edges[e].from ? + delta : - delta;
+				edges[e].flow += u == edges[e].from ? +delta : -delta;
 			}
 		}
 
 		if (side == SAME_EDGE) {
-			edges[in_arc].state = arc_state(- edges[in_arc].state);
+			edges[in_arc].state = arc_state(-edges[in_arc].state);
 			return;
 		}
 
@@ -213,7 +213,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 		// Walk up from u_in to u_out, then fix par/pred/child pointers backwards
 		int i = 0, S = 0;
 		for (int u = u_in; u != u_out; u = nodes[u].par) {
-			bfs[S ++] = u;
+			bfs[S++] = u;
 		}
 		for (i = S - 1; i >= 0; i--) {
 			int u = bfs[i], p = nodes[u].par;
@@ -229,21 +229,21 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 
 		// Adjust potentials in the subtree of u_in (pi_delta is not 0)
 		cost_t current_pi = reduced_cost(in_arc);
-		cost_t pi_delta = u_in == edges[in_arc].from ? - current_pi : + current_pi;
+		cost_t pi_delta = u_in == edges[in_arc].from ? -current_pi : +current_pi;
 
 		bfs[0] = u_in;
 		for (i = 0, S = 1; i < S; i++) {
 			int u = bfs[i];
 			nodes[u].pi += pi_delta;
 			for (int v = ch.head(u); v != ch.rep(u); v = ch.next[v]) {
-				bfs[S ++] = v;
+				bfs[S++] = v;
 			}
 		}
 	}
 	void simplex() {
 		// Remove non-zero lower bounds and compute artif_cost as sum of all costs
 		cost_t artif_cost = 1;
-		for (int e = 0; e < E; ++ e) {
+		for (int e = 0; e < E; ++e) {
 			const int& u = edges[e].from;
 			const int& v = edges[e].to;
 			edges[e].flow = 0;
@@ -251,7 +251,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 			edges[e].upper -= edges[e].lower;
 			nodes[u].supply -= edges[e].lower;
 			nodes[v].supply += edges[e].lower;
-			artif_cost += edges[e].cost < 0 ? - edges[e].cost : edges[e].cost;
+			artif_cost += edges[e].cost < 0 ? -edges[e].cost : edges[e].cost;
 		}
 
 		edges.resize(E + V);
@@ -260,18 +260,18 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 
 		// Add root <-> node artificial edges with initial supply for feasible flow
 		int root = V;
-		nodes[root] = node_t{- 1, - 1, 0, 0};
+		nodes[root] = node_t{-1, -1, 0, 0};
 
-		for (int u = 0, e = E; u < V; ++ u, ++ e) {
+		for (int u = 0, e = E; u < V; ++u, ++e) {
 			nodes[u].par = root, nodes[u].pe = e;
 			ch.push_back(root, u);
 			auto supply = nodes[u].supply;
 			if (supply >= 0) {
-				nodes[u].pi = - artif_cost;
+				nodes[u].pi = -artif_cost;
 				edges[e] = edge_t{u, root, 0, supply, artif_cost, supply, STATE_TREE};
 			} else {
 				nodes[u].pi = artif_cost;
-				edges[e] = edge_t{root, u, 0, - supply, artif_cost, - supply, STATE_TREE};
+				edges[e] = edge_t{root, u, 0, -supply, artif_cost, -supply, STATE_TREE};
 			}
 		}
 
@@ -295,7 +295,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 		}
 
 		// Restore flows and supplies
-		for (int e = 0; e < E; ++ e) {
+		for (int e = 0; e < E; ++e) {
 			const int& u = edges[e].from;
 			const int& v = edges[e].to;
 			edges[e].flow += edges[e].lower;
@@ -307,7 +307,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 
 	bool min_cost() const {
 		// TODO: Ensure that simplex() must be called and not change the edges.size()
-		for (int e = E; e < E + V; ++ e) {
+		for (int e = E; e < E + V; ++e) {
 			if (edges[e].flow != 0) {
 				// This prob can not be solved (INFEASIBLE)
 				return false;
@@ -317,7 +317,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 	}
 	flow_t min_cost_flow() const {
 		flow_t tot_flow = 0;
-		for (int e = E; e < E + V; ++ e) {
+		for (int e = E; e < E + V; ++e) {
 			if (edges[e].to == V) {
 				tot_flow += edges[e].upper - edges[e].flow;
 			}
@@ -326,7 +326,7 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 	}
 	std::vector<flow_t> excess() const {
 		std::vector<flow_t> res(V);
-		for (int e = 0; e < E; ++ e) {
+		for (int e = 0; e < E; ++e) {
 			const int& u = edges[e].from;
 			const int& v = edges[e].to;
 			res[u] += edges[e].flow;
@@ -337,13 +337,13 @@ template <typename flow_t, typename cost_t> struct network_simplex {
 
 	template <typename F>
 	inline void for_each_edge(const int& L, const int& R, const F& f) {
-		for (int e = L; e < R; ++ e) {
+		for (int e = L; e < R; ++e) {
 			f(edges[e]);
 		}
 	}
 	template <typename F>
 	inline void for_each_node(const int& L, const int& R, const F& f) {
-		for (int e = L; e < R; ++ e) {
+		for (int e = L; e < R; ++e) {
 			f(nodes[e]);
 		}
 	}

@@ -5,7 +5,7 @@
 
 TEST_CASE("extended_gcd: bezout identity", "[diophantine][stress]") {
 	std::mt19937_64 rng(11);
-	for (int t = 0; t < 1000; ++ t) {
+	for (int t = 0; t < 1000; ++t) {
 		long long a = (long long)(rng() % 2001) - 1000;
 		long long b = (long long)(rng() % 2001) - 1000;
 		if (a == 0 && b == 0) continue;
@@ -58,7 +58,7 @@ TEST_CASE("diophantine: one zero coefficient", "[diophantine]") {
 
 TEST_CASE("diophantine: stress", "[diophantine][stress]") {
 	std::mt19937_64 rng(13);
-	for (int t = 0; t < 800; ++ t) {
+	for (int t = 0; t < 800; ++t) {
 		long long a = (long long)(rng() % 201) - 100;
 		long long b = (long long)(rng() % 201) - 100;
 		long long c = (long long)(rng() % 4001) - 2000;

@@ -33,7 +33,7 @@ namespace phi_function{
 	template <typename T>
 	T phieuler(T n){
 		T res = n;
-		for (int i = 2; i * i <= n; i ++){
+		for (int i = 2; i * i <= n; i++){
 			if (n % i == 0){
 				while (n % i == 0){
 					n /= i;
@@ -48,8 +48,8 @@ namespace phi_function{
 	template <typename T>
 	vector<T> range_phieuler(const T& n){
 		vector<T> phi(n + 1);
-		for (int i = 0; i <= n; ++ i) phi[i] = i;
-		for (int i = 2; i <= n; ++ i){
+		for (int i = 0; i <= n; ++i) phi[i] = i;
+		for (int i = 2; i <= n; ++i){
 			if (phi[i] == i){
 				for (int j = i; j <= n; j += i){
 					phi[j] -= phi[j] / i;
@@ -67,7 +67,7 @@ namespace phi_function{
 			if (n == 1) return 1;
 			if (primetester.miller_rabin(n + 1) && n + 1 > pre) return n + 1;
 			Q min_res = numeric_limits<Q> :: max();
-			for (int i = start; i < cnt_prime; i ++){
+			for (int i = start; i < cnt_prime; i++){
 				assert(primes[i] != 1);
 				if (n % (primes[i] - 1)) continue;
 				T cnt = 0;
@@ -75,15 +75,15 @@ namespace phi_function{
 				Q res = decomposition(tmp, i + 1, primes[i]);
 				if (res >= 0) min_res = min(min_res, (Q) primes[i] * res);
 				while (tmp % primes[i] == 0){
-					cnt ++;
+					cnt++;
 					tmp /= primes[i];
 					res = decomposition(tmp, i + 1, primes[i]);
 					if (res >= 0) min_res = min(min_res, bin_pow((Q)(primes[i]), cnt + 1) * res);
 				}
 			}
-			return (min_res == numeric_limits<Q> :: max()) ? - 1 : min_res;
+			return (min_res == numeric_limits<Q> :: max()) ? -1 : min_res;
 		});
-		Q res = decomposition(k, 0, - 1);
+		Q res = decomposition(k, 0, -1);
 		return res;
 	}
 } // namespace phi_function

@@ -38,7 +38,7 @@ template <typename T> bool diophantine(T a, T b, T c, T& x, T& y, T& g) {
 		}
 		return false;
 	}
-	auto num_abs = [](const auto& x) { return x < 0 ? (- x) : x; };
+	auto num_abs = [](const auto& x) { return x < 0 ? (-x) : x; };
 	if (a == 0) {
 		if (c % b == 0) {
 			x = 0, y = c / b, g = num_abs(b);
@@ -76,7 +76,7 @@ bool crt_diophantine(const T& mx, R kx, const T& my, R ky, T& m, R& k) {
 	if (ky > my) ky %= my;
 	if (ky < 0) ky %= my, ky += my;
 	T x, y, g;
-	if (!diophantine(mx, - my, ky - kx, x, y, g)) return false;
+	if (!diophantine(mx, -my, ky - kx, x, y, g)) return false;
 	T dx = my / g;
 	T delta = x / dx - (x % dx < 0);
 	k = mx * (x - dx * delta) + kx;
@@ -116,16 +116,16 @@ P crt_garner(const P& p, const Values& a, T& res) {
 	>::type;
 
 	P x(p.size());
-	for (int i = 0; i < int(p.size()); ++ i) {
+	for (int i = 0; i < int(p.size()); ++i) {
 		// assert(0 <= a[i] && a[i] < p[i]);
 		x[i] = a[i];
-		for (int j = 0; j < i; ++ j) {
+		for (int j = 0; j < i; ++j) {
 			x[i] = (value_t) (product_value_t(x[i] - x[j]) * garner_inv(p[j], p[i]) % p[i]);
 			if (x[i] < 0) x[i] += p[i];
 		}
 	}
 	res = 0;
-	for (int i = int(p.size()) - 1; i >= 0; -- i) {
+	for (int i = int(p.size()) - 1; i >= 0; --i) {
 		res = res * p[i] + x[i];
 	}
 	return x;

@@ -19,12 +19,12 @@ struct rmq_ancestor {
 	range_min_query<int> rmq; // Fast ???
 
 	void init(const int& N) {
-		depth.assign(N, - 1);
-		loc.assign(N, - 1);
+		depth.assign(N, -1);
+		loc.assign(N, -1);
 		euler.reserve(N << 1);
 	}
 	rmq_ancestor() {}
-	rmq_ancestor(const int& N) { this -> init(N); }
+	rmq_ancestor(const int& N) { this->init(N); }
 
 	void build_rmq() {
 		std::vector<int> depths; depths.reserve(euler.size());
@@ -45,7 +45,7 @@ struct rmq_ancestor {
 			if (g.is_ignore(id)) continue;
 			const auto& e = g.edges[id];
 			auto nxt = e.from ^ e.to ^ u;
-			if (depth[nxt] != - 1) continue;
+			if (depth[nxt] != -1) continue;
 			depth[nxt] = depth[u] + 1;
 			do_dfs_from(g, nxt);
 			euler.push_back(u);
@@ -55,15 +55,15 @@ struct rmq_ancestor {
 		if (depth.empty()) init(g.V);
 		depth[u] = 0;
 		do_dfs_from(g, u);
-		euler.push_back(- 1);
+		euler.push_back(-1);
 	}
 	template <typename F> void dfs(const F& g) {
 		if (depth.empty()) init(g.V);
-		for (int u = 0; u < g.V; u ++) {
-			if (depth[u] != - 1) continue;
+		for (int u = 0; u < g.V; u++) {
+			if (depth[u] != -1) continue;
 			depth[u] = 0;
 			do_dfs_from(g, u);
-			euler.push_back(- 1);
+			euler.push_back(-1);
 		}
 	}
 
@@ -116,7 +116,7 @@ struct rmq_ancestor {
  *  * order[v]: the real node at the idx v of the array
  *  * end[v]: the time end of dfs all subtree v (exclusive) -> subtree v is [idx[v], end[v])
  *  * pe[v]: the id of edge up to par[v]
- *  * ch[v]: the heavy child of v (- 1 if v is leaf)
+ *  * ch[v]: the heavy child of v (-1 if v is leaf)
  * 
  * Furthermore, this implementation can also provides some method that help queries and
  * update much more easy (See more details in the code below) ???? !!!!!!!
@@ -140,11 +140,11 @@ struct rmq_ancestor {
  * 
  *  * Iterate u -> kth ancestor of u in O(log_2(N)): direction is always go up
  *     * find_ancestor(u, k, is_with_kth_node, f) with f(L, R)
- *     * Beware that if k > depth[u] return - 1 but all node will be updated
+ *     * Beware that if k > depth[u] return -1 but all node will be updated
  * 
  *  * Iterate u -> kth node on the path u -> v in O(log_2(N)):
  *     * find_node_path(u, v, k, f) with f(L, R, is_from_u_to_v);
- *     * Beware that if k > dist(u, v) return - 1 but all node will be updated
+ *     * Beware that if k > dist(u, v) return -1 but all node will be updated
 **/
 struct dfs_ancestor {
 	std::vector<int> depth;
@@ -161,15 +161,15 @@ struct dfs_ancestor {
 	int time = 0;
 	void init(const int& V){
 		time = 0;
-		depth.assign(V, - 1);
-		par.assign(V, - 1);
-		pe.assign(V, - 1);
+		depth.assign(V, -1);
+		par.assign(V, -1);
+		pe.assign(V, -1);
 		sz.assign(V, 1);
-		root.assign(V, - 1);
-		idx.assign(V, - 1);
-		order.assign(V, - 1);
-		end.assign(V, - 1);
-		ch.assign(V, - 1);
+		root.assign(V, -1);
+		idx.assign(V, -1);
+		order.assign(V, -1);
+		end.assign(V, -1);
+		ch.assign(V, -1);
 	}
 	dfs_ancestor() {}
 	dfs_ancestor(const int& N) { init(N); }
@@ -185,14 +185,14 @@ struct dfs_ancestor {
 			pe[nxt] = id;
 			do_dfs_from(g, nxt);
 			sz[cur] += sz[nxt];
-			if (ch[cur] == - 1 || sz[nxt] > sz[ch[cur]]) {
+			if (ch[cur] == -1 || sz[nxt] > sz[ch[cur]]) {
 				ch[cur] = nxt; // We have a heavy child right now
 			}
 		}
 	}
 	template <typename G> void dfs_from(const G& g, const int& cur) {
-		order[idx[cur] = time ++] = cur;
-		if (ch[cur] != - 1) {
+		order[idx[cur] = time++] = cur;
+		if (ch[cur] != -1) {
 			root[ch[cur]] = root[cur];
 			dfs_from(g, ch[cur]);
 		}
@@ -208,16 +208,16 @@ struct dfs_ancestor {
 	}
 	template <typename G> void dfs(const G& g, const int& u) {
 		depth[u] = 0;
-		par[u] = pe[u] = - 1;
+		par[u] = pe[u] = -1;
 		do_dfs_from(g, u);
 		root[u] = u;
 		dfs_from(g, u);
 	}
 	template <typename G> void dfs(const G& g) {
-		for (int u = 0; u < g.V; u ++) {
-			if (par[u] != - 1) continue;
+		for (int u = 0; u < g.V; u++) {
+			if (par[u] != -1) continue;
 			depth[u] = 0;
-			par[u] = pe[u] = - 1;
+			par[u] = pe[u] = -1;
 			do_dfs_from(g, u);
 			root[u] = u;
 			dfs_from(g, u);
@@ -268,7 +268,7 @@ struct dfs_ancestor {
 
 	template <typename F>
 	int find_ancestor(int u, int k, const bool& with_high, F&& f) const {
-		while (u != - 1 && k > - 1) {
+		while (u != -1 && k > -1) {
 			const auto& root_u = root[u];
 			if (k > depth[u] - depth[root_u]) {
 				f(idx[root_u], idx[u]);
@@ -282,10 +282,10 @@ struct dfs_ancestor {
 				return order[a - !with_high];
 			}
 		}
-		return - 1;
+		return -1;
 	}
 	int find_ancestor(int u, int k) const {
-		while (u != - 1 && k > - 1) {
+		while (u != -1 && k > -1) {
 			const auto& root_u = root[u];
 			if (k > depth[u] - depth[root_u]) {
 				k -= (depth[u] - depth[root_u] + 1);
@@ -295,7 +295,7 @@ struct dfs_ancestor {
 				return order[idx[u] - k];
 			}
 		}
-		return - 1;
+		return -1;
 	}
 
 	template <typename F>
@@ -309,7 +309,7 @@ struct dfs_ancestor {
 		else {
 			k = depth[u] + depth[v] - (depth[c] << 1) - k;
 			if (k <= 0) {
-				find_lca(u, v, true, f); return (k == 0) ? v : - 1;
+				find_lca(u, v, true, f); return (k == 0) ? v : -1;
 			}
 			else {
 				find_ancestor(u, depth[u] - depth[c], true, [&](const int& L, const int& R) {
@@ -330,7 +330,7 @@ struct dfs_ancestor {
 		}
 		else {
 			k = depth[u] + depth[v] - (depth[c] << 1) - k;
-			if (k < 0) return - 1;
+			if (k < 0) return -1;
 			else {
 				return find_ancestor(v, k);
 			}

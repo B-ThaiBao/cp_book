@@ -52,12 +52,12 @@ TEST_CASE("ska_sort: doubles", "[ska_sort]") {
 	std::sort(b.begin(), b.end());
 	std::ska_sort(a.begin(), a.end());
 	REQUIRE(a.size() == b.size());
-	for (size_t i = 0; i < a.size(); ++ i) REQUIRE(a[i] == b[i]);
+	for (size_t i = 0; i < a.size(); ++i) REQUIRE(a[i] == b[i]);
 }
 
 TEST_CASE("ska_sort: random large stress vs std::sort (int)", "[ska_sort][stress]") {
 	std::mt19937 rng(98765);
-	for (int trial = 0; trial < 10; ++ trial) {
+	for (int trial = 0; trial < 10; ++trial) {
 		int n = 2000 + int(rng() % 3000u);
 		std::vector<int> a(n);
 		for (auto& x : a) x = int(rng()) - int(rng());
@@ -70,7 +70,7 @@ TEST_CASE("ska_sort: random large stress vs std::sort (int)", "[ska_sort][stress
 
 TEST_CASE("ska_sort: random small stress (signed)", "[ska_sort][stress]") {
 	std::mt19937 rng(31);
-	for (int trial = 0; trial < 100; ++ trial) {
+	for (int trial = 0; trial < 100; ++trial) {
 		int n = int(rng() % 200u);
 		std::vector<int> a(n);
 		for (auto& x : a) x = int(rng() % 200u) - 100;
@@ -83,7 +83,7 @@ TEST_CASE("ska_sort: random small stress (signed)", "[ska_sort][stress]") {
 
 TEST_CASE("ska_sort: random stress unsigned long long", "[ska_sort][stress]") {
 	std::mt19937_64 rng(7);
-	for (int trial = 0; trial < 20; ++ trial) {
+	for (int trial = 0; trial < 20; ++trial) {
 		int n = 500 + int(rng() % 1500u);
 		std::vector<unsigned long long> a(n);
 		for (auto& x : a) x = rng();
@@ -133,7 +133,7 @@ TEST_CASE("ska_sort: strings", "[ska_sort]") {
 
 TEST_CASE("ska_sort: strings random stress", "[ska_sort][stress]") {
 	std::mt19937 rng(123);
-	for (int trial = 0; trial < 30; ++ trial) {
+	for (int trial = 0; trial < 30; ++trial) {
 		int n = int(rng() % 100u) + 1;
 		std::vector<std::string> a(n);
 		for (auto& s : a) {
@@ -150,7 +150,7 @@ TEST_CASE("ska_sort: strings random stress", "[ska_sort][stress]") {
 
 TEST_CASE("ska_sort: already sorted", "[ska_sort]") {
 	std::vector<int> a;
-	for (int i = 0; i < 1000; ++ i) a.push_back(i);
+	for (int i = 0; i < 1000; ++i) a.push_back(i);
 	auto b = a;
 	std::ska_sort(a.begin(), a.end());
 	REQUIRE(a == b);
@@ -158,7 +158,7 @@ TEST_CASE("ska_sort: already sorted", "[ska_sort]") {
 
 TEST_CASE("ska_sort: reverse sorted", "[ska_sort]") {
 	std::vector<int> a;
-	for (int i = 999; i >= 0; -- i) a.push_back(i);
+	for (int i = 999; i >= 0; --i) a.push_back(i);
 	auto b = a;
 	std::sort(b.begin(), b.end());
 	std::ska_sort(a.begin(), a.end());

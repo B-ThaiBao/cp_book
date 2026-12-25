@@ -59,11 +59,11 @@ TEST_CASE("compressor: long long with negatives", "[compressor]") {
 
 TEST_CASE("compressor: random stress", "[compressor][stress]") {
 	std::mt19937 rng(1);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 1 + int(rng() % 100u);
 		compressor<int> c;
 		std::vector<int> src;
-		for (int i = 0; i < N; ++ i) {
+		for (int i = 0; i < N; ++i) {
 			int v = int(rng() % 30u) - 15;
 			c.push_back(v);
 			src.push_back(v);
@@ -74,7 +74,7 @@ TEST_CASE("compressor: random stress", "[compressor][stress]") {
 		std::sort(src.begin(), src.end());
 		src.erase(std::unique(src.begin(), src.end()), src.end());
 		REQUIRE(c.size() == src.size());
-		for (int q = 0; q < 50; ++ q) {
+		for (int q = 0; q < 50; ++q) {
 			int x = int(rng() % 40u) - 20;
 			int expected = int(std::lower_bound(src.begin(), src.end(), x) - src.begin());
 			REQUIRE(c(x) == expected);
@@ -129,7 +129,7 @@ TEST_CASE("compress(): nxt offset", "[compress]") {
 
 TEST_CASE("compress(): random stress vs naive", "[compress][stress]") {
 	std::mt19937 rng(2024);
-	for (int trial = 0; trial < 100; ++ trial) {
+	for (int trial = 0; trial < 100; ++trial) {
 		int n = 1 + int(rng() % 100u);
 		std::vector<int> a(n);
 		for (auto& x : a) x = int(rng() % 40u) - 20;
@@ -139,7 +139,7 @@ TEST_CASE("compress(): random stress vs naive", "[compress][stress]") {
 		std::sort(sorted_unique.begin(), sorted_unique.end());
 		sorted_unique.erase(std::unique(sorted_unique.begin(), sorted_unique.end()), sorted_unique.end());
 		std::vector<int> expect(n);
-		for (int i = 0; i < n; ++ i) {
+		for (int i = 0; i < n; ++i) {
 			expect[i] = int(std::lower_bound(sorted_unique.begin(), sorted_unique.end(), a[i]) - sorted_unique.begin());
 		}
 		REQUIRE(got == expect);

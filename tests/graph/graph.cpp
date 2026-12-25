@@ -74,6 +74,6 @@ TEST_CASE("condi_digraph: clear ignore", "[graph]") {
 
 TEST_CASE("graph: reserve constructor", "[graph]") {
 	undigraph<edge_t> g(5, 10);
-	for (int i = 0; i < 10; ++ i) g.add_edge(0, 1);
+	for (int i = 0; i < 10; ++i) g.add_edge(0, 1);
 	REQUIRE(g.edges.size() == 10);
 }

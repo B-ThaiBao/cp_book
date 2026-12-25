@@ -43,15 +43,15 @@ struct dfs_span_forest {
 	std::vector<int> min_depth;
 
 	inline void init(const int& N) {
-		par.assign(N, - 1);
-		pe.assign(N, - 1);
+		par.assign(N, -1);
+		pe.assign(N, -1);
 		order.reserve(N); // Avoid relocation
-		idx.assign(N, - 1);
-		end.assign(N, - 1);
+		idx.assign(N, -1);
+		end.assign(N, -1);
 		sz.assign(N, 0);
-		root.assign(N, - 1);
-		depth.assign(N, - 1);
-		min_depth.assign(N, - 1);
+		root.assign(N, -1);
+		depth.assign(N, -1);
+		min_depth.assign(N, -1);
 	}
 	inline void clear() {
 		par.clear();
@@ -65,7 +65,7 @@ struct dfs_span_forest {
 	}
 
 	dfs_span_forest() {}
-	dfs_span_forest(const int& N) { this -> init(N); }
+	dfs_span_forest(const int& N) { this->init(N); }
 
 	template <typename G> void do_dfs(const G& g, const int& v) {
 		idx[v] = int(order.size());
@@ -102,7 +102,7 @@ struct dfs_span_forest {
 	}
 	template <typename G> void dfs(const G& g) {
 		if (pe.empty()) init(g.V);
-		for (int v = 0; v < g.V; v ++) {
+		for (int v = 0; v < g.V; v++) {
 			if (depth[v] == -1) do_dfs_from(g, v);
 		}
 		// assert(int(order.size()) == g.V);
@@ -110,7 +110,7 @@ struct dfs_span_forest {
 	template <typename G> void dfs(const G& g, std::vector<int>& s) {
 		if (pe.empty()) init(g.V);
 		for (const auto& v : s) {
-			if (depth[v] == - 1) do_dfs_from(g, v);
+			if (depth[v] == -1) do_dfs_from(g, v);
 		}
 	}
 
@@ -132,24 +132,24 @@ struct dfs_span_forest {
 
 	template <typename G> std::vector<bool> find_cutpoint(const G& g) const {
 		std::vector<bool> is_cut(g.V, false);
-		for (int i = 0; i < g.V; i ++) {
+		for (int i = 0; i < g.V; i++) {
 			if (par[i] != -1 && min_depth[i] >= depth[par[i]]) {
 				is_cut[par[i]] = true;
 			}
 		}
 		std::vector<int> ch(g.V, 0);
-		for (int i = 0; i < g.V; i ++) {
-			if (par[i] != - 1) ++ ch[par[i]];
+		for (int i = 0; i < g.V; i++) {
+			if (par[i] != -1) ++ch[par[i]];
 		}
-		for (int i = 0; i < g.V; i ++) {
+		for (int i = 0; i < g.V; i++) {
 			if (par[i] == -1 && ch[i] < 2) is_cut[i] = false;
 		}
 		return is_cut;
 	}
 	template <typename G> std::vector<bool> find_bridge(const G& g) const {
 		std::vector<bool> is_bri(g.edges.size(), false);
-		for (int i = 0; i < g.V; i ++) {
-			if (par[i] != - 1 && min_depth[i] == depth[i]) {
+		for (int i = 0; i < g.V; i++) {
+			if (par[i] != -1 && min_depth[i] == depth[i]) {
 				is_bri[pe[i]] = true;
 			}
 		}
@@ -194,7 +194,7 @@ struct dfs_span_forest {
 		std::vector<int> vertex_comp(g.V);
 		cnt = 0;
 		for (const auto& i : order) {
-			if (par[i] == - 1){
+			if (par[i] == -1){
 				vertex_comp[i] = -1;
 				continue;
 			}
@@ -202,7 +202,7 @@ struct dfs_span_forest {
 			else vertex_comp[i] = vertex_comp[par[i]];
 		}
 		std::vector<int> res(g.edges.size(), -1);
-		for (int i = 0; i < int(g.edges.size()); i ++) {
+		for (int i = 0; i < int(g.edges.size()); i++) {
 			if (g.is_ignore(i)) continue;
 			int x = g.edges[i].from;
 			int y = g.edges[i].to;
@@ -218,7 +218,7 @@ struct dfs_span_forest {
  * BFS SPAN FOREST !!!
  *
  * Attributes: par, pe, root, depth are the same as dfs_span_forest
- *  * depth[u] is also the shortest distance (number of edges) from root[u] to u, - 1 if u is not
+ *  * depth[u] is also the shortest distance (number of edges) from root[u] to u, -1 if u is not
  *    visited
  *
  * Usage:
@@ -238,9 +238,9 @@ struct bfs_span_forest {
 	std::vector<int> depth;
 
 	void init(const int& N) {
-		par.assign(N, - 1); pe.assign(N, - 1);
-		order.reserve(N); idx.assign(N, - 1);
-		root.assign(N, - 1); depth.assign(N, - 1);
+		par.assign(N, -1); pe.assign(N, -1);
+		order.reserve(N); idx.assign(N, -1);
+		root.assign(N, -1); depth.assign(N, -1);
 	}
 	void clear() {
 		par.clear(); pe.clear(); order.clear();
@@ -248,7 +248,7 @@ struct bfs_span_forest {
 	}
 
 	bfs_span_forest() {}
-	bfs_span_forest(const int& N) { this -> init(N); }
+	bfs_span_forest(const int& N) { this->init(N); }
 
 	template <typename G>
 	void bfs(const G& g, const int& s, const bool& clear_order = false) {
@@ -257,30 +257,30 @@ struct bfs_span_forest {
 		std::vector<int> q; q.reserve(g.V);
 		depth[s] = 0;
 		root[s] = s;
-		par[s] = pe[s] = - 1;
+		par[s] = pe[s] = -1;
 		q.push_back(s);
 		order.push_back(s);
 		int beg = 0;
 		while (beg < int(q.size())) {
-			auto u = q[beg ++];
+			auto u = q[beg++];
 			idx[u] = int(order.size());
 			order.push_back(u);
 			for (const auto& id : g.adj[u]) {
 				if (g.is_ignore(id)) continue;
 				const auto& e = g.edges[id];
 				int v = e.from ^ e.to ^ u;
-				if (depth[v] != - 1) continue; // Already
+				if (depth[v] != -1) continue; // Already
 				depth[v] = depth[u] + 1;
 				par[v] = u;
 				pe[v] = id;
-				root[v] = (root[u] != - 1) ? root[u] : v;
+				root[v] = (root[u] != -1) ? root[u] : v;
 				q.push_back(v);
 			}
 		}
 	}
 	template <typename G> void bfs(const G& g) {
-		for (int i = 0; i < g.V; i ++) {
-			if (depth[i] == - 1) bfs(g, i);
+		for (int i = 0; i < g.V; i++) {
+			if (depth[i] == -1) bfs(g, i);
 		}
 	}
 	template <typename G>
@@ -289,27 +289,27 @@ struct bfs_span_forest {
 		if (pe.empty()) init(g.V);
 		std::vector<int> q; q.reserve(g.V); // Instead of std::queue<int>
 		for (const auto& s : roots) {
-			if (depth[s] != - 1) continue;
+			if (depth[s] != -1) continue;
 			depth[s] = 0;
 			root[s] = s;
-			par[s] = pe[s] = - 1;
+			par[s] = pe[s] = -1;
 			q.push_back(s);
 			order.push_back(s);
 		}
 		int beg = 0;
 		while (beg < int(q.size())) {
-			auto u = q[beg ++];
+			auto u = q[beg++];
 			idx[u] = int(order.size());
 			order.push_back(u);
 			for (const auto& id : g.adj[u]) {
 				if (g.is_ignore(id)) continue;
 				const auto& e = g.edges[id];
 				int v = e.from ^ e.to ^ u;
-				if (depth[v] != - 1) continue; // Already
+				if (depth[v] != -1) continue; // Already
 				depth[v] = depth[u] + 1;
 				par[v] = u;
 				pe[v] = id;
-				root[v] = (root[u] != - 1) ? root[u] : v;
+				root[v] = (root[u] != -1) ? root[u] : v;
 				q.push_back(v);
 			}
 		}

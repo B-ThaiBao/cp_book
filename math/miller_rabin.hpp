@@ -51,7 +51,7 @@ template <typename T> bool is_prime(const T& N) {
 		cur = bin_pow(cur, d);
 		if (cur() == 1) continue;
 		bool seen = true;
-		for (int i = 0; i < s; ++ i) {
+		for (int i = 0; i < s; ++i) {
 			if (cur() == N - 1) {
 				seen = false;
 				break;

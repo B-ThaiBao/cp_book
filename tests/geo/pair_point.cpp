@@ -27,7 +27,7 @@ TEST_CASE("pair_point: dot and cross", "[pair_point]") {
 	pt a(1, 0), b(0, 1);
 	REQUIRE(a.dot(b) == 0);
 	REQUIRE(a.cross(b) == 1);
-	REQUIRE(b.cross(a) == - 1);
+	REQUIRE(b.cross(a) == -1);
 	pt c(2, 3), d(4, 5);
 	REQUIRE(c.dot(d) == 8 + 15);
 	REQUIRE(c.cross(d) == 10 - 12);
@@ -42,8 +42,8 @@ TEST_CASE("pair_point: norm", "[pair_point]") {
 
 TEST_CASE("pair_point: perp", "[pair_point]") {
 	pt a(2, 3);
-	REQUIRE(a.perp_cw() == pt(3, - 2));
-	REQUIRE(a.perp_ccw() == pt(- 3, 2));
+	REQUIRE(a.perp_cw() == pt(3, -2));
+	REQUIRE(a.perp_ccw() == pt(-3, 2));
 }
 
 TEST_CASE("pair_point: cross3 orientation", "[pair_point]") {
@@ -55,14 +55,14 @@ TEST_CASE("pair_point: cross3 orientation", "[pair_point]") {
 
 TEST_CASE("pair_point: stress dot+cross properties", "[pair_point][stress]") {
 	std::mt19937 rng(11);
-	for (int t = 0; t < 200; ++ t) {
+	for (int t = 0; t < 200; ++t) {
 		long long ax = (long long)(rng() % 201) - 100;
 		long long ay = (long long)(rng() % 201) - 100;
 		long long bx = (long long)(rng() % 201) - 100;
 		long long by = (long long)(rng() % 201) - 100;
 		pt a(ax, ay), b(bx, by);
 		REQUIRE(a.dot(b) == b.dot(a));
-		REQUIRE(a.cross(b) == - b.cross(a));
+		REQUIRE(a.cross(b) == -b.cross(a));
 		REQUIRE((a + b).dot(a - b) == a.dot(a) - b.dot(b));
 	}
 }

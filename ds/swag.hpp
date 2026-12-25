@@ -24,7 +24,7 @@
  *  * swag_stack:
  *     * Stores vector<pair<T, P>> where `second` is the aggregate of the stack
  *       from bottom -> top (i.e., insertion order within that stack):
- *        * agg[i] = f(agg[i-1], P(value_i))
+ *        * agg[i] = f(agg[i - 1], P(value_i))
  *
  *  * swag_queue (two stacks: pref + suff):
  *     * The logical queue order is:  front ... back  ==  (pref.top -> pref.bottom) + (suff.bottom -> suff.top)

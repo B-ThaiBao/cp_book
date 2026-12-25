@@ -9,8 +9,8 @@ struct edge_t { int from, to; };
 
 bool is_valid_topo(const digraph<edge_t>& g, const std::vector<int>& order) {
 	if ((int)order.size() != g.V) return false;
-	std::vector<int> pos(g.V, - 1);
-	for (int i = 0; i < (int)order.size(); ++ i) pos[order[i]] = i;
+	std::vector<int> pos(g.V, -1);
+	for (int i = 0; i < (int)order.size(); ++i) pos[order[i]] = i;
 	for (const auto& e : g.edges)
 		if (pos[e.from] > pos[e.to]) return false;
 	return true;
@@ -53,21 +53,21 @@ TEST_CASE("topo_sort: self-loop cycle", "[topo]") {
 
 TEST_CASE("topo_sort: chain", "[topo]") {
 	digraph<edge_t> g(5);
-	for (int i = 0; i < 4; ++ i) g.add_edge(i, i + 1);
+	for (int i = 0; i < 4; ++i) g.add_edge(i, i + 1);
 	auto order = topo_sort(g);
 	REQUIRE(order == std::vector<int>({0, 1, 2, 3, 4}));
 }
 
 TEST_CASE("topo_sort: stress random DAG", "[topo][stress]") {
 	std::mt19937 rng(42);
-	for (int t = 0; t < 60; ++ t) {
+	for (int t = 0; t < 60; ++t) {
 		int N = 2 + int(rng() % 10u);
 		digraph<edge_t> g(N);
 		std::vector<int> perm(N);
 		std::iota(perm.begin(), perm.end(), 0);
 		std::shuffle(perm.begin(), perm.end(), rng);
 		int M = int(rng() % 15u);
-		for (int i = 0; i < M; ++ i) {
+		for (int i = 0; i < M; ++i) {
 			int a = int(rng() % unsigned(N)), b = int(rng() % unsigned(N));
 			if (a == b) continue;
 			if (a > b) std::swap(a, b);
@@ -80,10 +80,10 @@ TEST_CASE("topo_sort: stress random DAG", "[topo][stress]") {
 
 TEST_CASE("topo_sort: stress detect cycles", "[topo][stress]") {
 	std::mt19937 rng(43);
-	for (int t = 0; t < 30; ++ t) {
+	for (int t = 0; t < 30; ++t) {
 		int N = 3 + int(rng() % 6u);
 		digraph<edge_t> g(N);
-		for (int i = 0; i < N; ++ i) g.add_edge(i, (i + 1) % N);
+		for (int i = 0; i < N; ++i) g.add_edge(i, (i + 1) % N);
 		auto order = topo_sort(g);
 		REQUIRE(order.empty());
 	}

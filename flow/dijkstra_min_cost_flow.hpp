@@ -37,23 +37,23 @@ struct dijkstra_min_cost_flow {
 	template <typename G> void spfa_potential(const G& g, const int& s) {
 		using_spfa = true;
 		std::vector<int> deg(g.V, 0);
-		for (int i = 0; i < g.V; i ++) {
+		for (int i = 0; i < g.V; i++) {
 			for (const auto& id : g.adj[i]) {
 				const auto& e = g.edges[id];
 				if (e.cap - e.flow > g.eps) {
-					++ deg[e.to];
+					++deg[e.to];
 				}
 			}
 		}
 		std::vector<int> q; q.reserve(g.V);
-		for (int i = 0; i < g.V; i ++) {
+		for (int i = 0; i < g.V; i++) {
 			if (deg[i] == 0) q.push_back(i);
 		}
-		for (int beg = 0; beg < int(q.size()); beg ++) {
+		for (int beg = 0; beg < int(q.size()); beg++) {
 			for (const auto& id : g.adj[q[beg]]) {
 				const auto& e = g.edges[id];
 				if (e.cap - e.flow > g.eps) {
-					-- deg[e.to];
+					--deg[e.to];
 					if (deg[e.to] == 0) {
 						q.push_back(e.to);
 					}
@@ -84,7 +84,7 @@ struct dijkstra_min_cost_flow {
 			q.assign(1, s);
 			std::vector<bool> in_queue(g.V, false);
 			in_queue[s] = true;
-			for (int b = 0; b < int(q.size()); b ++) {
+			for (int b = 0; b < int(q.size()); b++) {
 				int i = q[b];
 				in_queue[b] = false;
 				for (const auto& id : g.adj[i]) {
@@ -262,7 +262,7 @@ struct spfa_min_cost_flow {
 		int beg = 0;
 		bool found = false;
 		while (beg < int(q.size())) {
-			int i = q[beg ++];
+			int i = q[beg++];
 			if (i == k) { found = true; } // Exist on path from s to k
 
 			in_queue[i] = false;

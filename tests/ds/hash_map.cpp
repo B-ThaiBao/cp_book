@@ -27,9 +27,9 @@ TEST_CASE("hash_map: overwrite value", "[hash_map]") {
 
 TEST_CASE("hash_set: basic", "[hash_set]") {
 	hash_set<int> s;
-	for (int i = 0; i < 100; ++ i) s.insert(i * 7);
+	for (int i = 0; i < 100; ++i) s.insert(i * 7);
 	REQUIRE(s.size() == 100);
-	for (int i = 0; i < 100; ++ i) REQUIRE(s.find(i * 7) != s.end());
+	for (int i = 0; i < 100; ++i) REQUIRE(s.find(i * 7) != s.end());
 	REQUIRE(s.find(1) == s.end());
 }
 
@@ -45,7 +45,7 @@ TEST_CASE("hash_map: stress vs std::map", "[hash_map][stress]") {
 	std::mt19937 rng(2024);
 	hash_map<long long, int> hm;
 	std::map<long long, int> ref;
-	for (int t = 0; t < 3000; ++ t) {
+	for (int t = 0; t < 3000; ++t) {
 		long long k = (long long)(rng() % 200);
 		int op = rng() % 3;
 		if (op == 0) {

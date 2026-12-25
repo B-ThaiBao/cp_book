@@ -88,12 +88,12 @@ TEST_CASE("prefix_tree: stress insert/find", "[trie][stress]") {
 	t.make_root();
 	std::map<std::string, int> ref;
 	std::vector<std::string> all;
-	for (int i = 0; i < 200; ++ i) {
+	for (int i = 0; i < 200; ++i) {
 		int L = 1 + int(rng() % 6u);
 		std::string s;
-		for (int j = 0; j < L; ++ j) s += char('a' + int(rng() % 4u));
+		for (int j = 0; j < L; ++j) s += char('a' + int(rng() % 4u));
 		t.insert(str_to_alpha(s));
-		++ ref[s];
+		++ref[s];
 		all.push_back(s);
 	}
 	for (auto& [s, cnt] : ref) {

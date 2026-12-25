@@ -29,7 +29,7 @@ TEST_CASE("radix_heap: int64 keys", "[radix_heap]") {
 	radix_heap<int64_t, int> h;
 	for (int64_t k : {(int64_t)1, (int64_t)1000, (int64_t)1000000LL, (int64_t)10000000000LL})
 		h.emplace(k, int(k % 10));
-	int64_t last = - 1;
+	int64_t last = -1;
 	while (!h.empty()) {
 		auto p = h.pop();
 		REQUIRE(p.first >= last);
@@ -42,7 +42,7 @@ TEST_CASE("radix_heap: monotone stress vs priority_queue", "[radix_heap][stress]
 	radix_heap<int32_t, int> h;
 	std::priority_queue<int, std::vector<int>, std::greater<int>> ref;
 	int32_t last_popped = 0;
-	for (int t = 0; t < 1500; ++ t) {
+	for (int t = 0; t < 1500; ++t) {
 		int op = int(rng() % 2);
 		if (op == 0 || ref.empty()) {
 			int32_t k = last_popped + int32_t(rng() % 100);

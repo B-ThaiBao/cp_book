@@ -66,7 +66,7 @@ template <typename flow_t, typename cost_t> struct cost_flow_graph {
 	int add_edge(const int& frm, const int& to, const flow_t& forw, const flow_t& back, const cost_t& cost) {
 		int e = int(edges.size());
 		edges.emplace_back(edge_t{frm, to, forw, 0, cost});
-		edges.emplace_back(edge_t{to, frm, back, 0, - cost});
+		edges.emplace_back(edge_t{to, frm, back, 0, -cost});
 		adj[frm].push_back(e);
 		adj[to].push_back(e ^ 1);
 		return e;

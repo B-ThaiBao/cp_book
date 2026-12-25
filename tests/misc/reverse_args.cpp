@@ -70,7 +70,7 @@ TEST_CASE("reverse_args: void return type", "[reverse_args]") {
 TEST_CASE("reverse_args: chaining reverse twice is identity", "[reverse_args]") {
 	auto sub = [](int a, int b) { return a - b; };
 	auto rr = std::reverse_args(std::reverse_args(sub));
-	for (int a = -5; a <= 5; ++ a) for (int b = -5; b <= 5; ++ b) {
+	for (int a = -5; a <= 5; ++a) for (int b = -5; b <= 5; ++b) {
 		REQUIRE(rr(a, b) == sub(a, b));
 	}
 }

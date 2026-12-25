@@ -16,7 +16,7 @@
  *  * For range_t r (multiple nodes on tree that represent the range in array):
  *     * Iterate decomposed range in each nodes and from left to right: for_range
  *     * Same but end function when condition is true: for_range_with_condition
- *       (return the node that satisfies the condition, or - 1 if not exist)
+ *       (return the node that satisfies the condition, or -1 if not exist)
  *     * Same but from right to left: for_reverse_range
  *     * And also end with true condition: for_reverse_range_with_condition
  *     * Iterate over the range from outside - in: for_each or for_each_with_side
@@ -80,10 +80,10 @@
 namespace seg_tree {
 
 inline int floor_log_2(const int &a) {
-	return a ? 31 - __builtin_clz(a) : - 1;
+	return a ? 31 - __builtin_clz(a) : -1;
 }
 inline int ceil_log_2(const int &a) {
-	return a ? floor_log_2((a << 1) - 1) : - 1;
+	return a ? floor_log_2((a << 1) - 1) : -1;
 }
 inline int next_pow_2(const int &a) {
 	return 1 << ceil_log_2(a);
@@ -125,10 +125,10 @@ struct point_t {
 		}
 	}
 
-	point_t& operator ++ () { ++ a; return *this; }
-	point_t operator ++ (int) { return point_t(a ++); }
-	point_t& operator -- () { -- a; return *this; }
-	point_t operator -- (int) { return point_t(a --); }
+	point_t& operator ++ () { ++a; return *this; }
+	point_t operator ++ (int) { return point_t(a++); }
+	point_t& operator -- () { --a; return *this; }
+	point_t operator -- (int) { return point_t(a--); }
 };
 
 struct range_t {
@@ -166,7 +166,7 @@ struct range_t {
 	template <typename F> void for_range(const F& f) const {
 		int anc_depth = floor_log_2((a - 1) ^ b);
 		int anc_msk = (1 << anc_depth) - 1;
-		for (int v = (- a) & anc_msk; v; v &= v - 1) {
+		for (int v = (-a) & anc_msk; v; v &= v - 1) {
 			int i = __builtin_ctz(v);
 			f(point_t(((a - 1) >> i) + 1));
 		}
@@ -186,7 +186,7 @@ struct range_t {
 			int i = __builtin_ctz(v);
 			if (f(point_t((b >> i) - 1))) return point_t((b >> i) - 1);
 		}
-		for (int v = (- a) & anc_msk; v; ) {
+		for (int v = (-a) & anc_msk; v; ) {
 			int i = floor_log_2(v);
 			if (f(point_t(((a - 1) >> i) + 1))) return point_t(((a - 1) >> i) + 1);
 			v ^= (1 << i);
@@ -199,7 +199,7 @@ struct range_t {
 	template <typename F> point_t for_range_with_condition(const F& f) const {
 		int anc_depth = floor_log_2((a - 1) ^ b);
 		int anc_msk = (1 << anc_depth) - 1;
-		for (int v = (- a) & anc_msk; v; v &= v - 1) {
+		for (int v = (-a) & anc_msk; v; v &= v - 1) {
 			int i = __builtin_ctz(v);
 			if (f(point_t(((a - 1) >> i) + 1))) return point_t(((a - 1) >> i) + 1);
 		}
@@ -220,7 +220,7 @@ struct range_t {
 			int i = __builtin_ctz(v);
 			f(point_t((b >> i) - 1));
 		}
-		for (int v = (- a) & anc_msk; v; ) {
+		for (int v = (-a) & anc_msk; v; ) {
 			int i = floor_log_2(v);
 			f(point_t(((a - 1) >> i) + 1));
 			v ^= (1 << i);

@@ -11,7 +11,7 @@
  * Supports:
  *  * find(i): returns TRUE if i is in the set
  *  * find_next(i): returns minimum j >= i in set, or 2 ^ B if not exist
- *  * find_prev(i): returns maximum j <= i in set, or - 1 if not exist
+ *  * find_prev(i): returns maximum j <= i in set, or -1 if not exist
  *  * insert(i), erase(i): insert i into / erase i from the set
  *  * empty(): returns TRUE if the set is empty
  *  * clear(): empties the set
@@ -24,7 +24,7 @@ template <const int B, typename ENABLE = void> struct van_emde_boas_tree {
 
 	std::array<van_emde_boas_tree<R>, S> c;
 	van_emde_boas_tree<K> act;
-	int mi = M, ma = - 1;
+	int mi = M, ma = -1;
 
 	inline bool empty() const { return ma < mi; }
 	inline int max() const { return ma; }
@@ -56,7 +56,7 @@ template <const int B, typename ENABLE = void> struct van_emde_boas_tree {
 	}
 	inline int find_prev(const int& i) const {
 		if (i >= ma) return ma;
-		if (i < mi) return - 1;
+		if (i < mi) return -1;
 		int j = i >> R, x = i & MASK;
 		int res = c[j].find_prev(x);
 		if (res >= 0) return (j << R) + res;
@@ -89,7 +89,7 @@ template <const int B, typename ENABLE = void> struct van_emde_boas_tree {
 	inline void clear() {
 		mi = M, ma = -1;
 		act.clear();
-		for (int i = 0; i < S; ++ i) c[i].clear();
+		for (int i = 0; i < S; ++i) c[i].clear();
 	}
 };
 
@@ -107,7 +107,7 @@ template <const int B> struct van_emde_boas_tree<B, std::enable_if_t<(B <= 6)>> 
 		return (tmp ? i + __builtin_ctzll(tmp) : M);
 	}
 	inline int find_prev(const int& i) const {
-		if (i == - 1) return - 1;
+		if (i == -1) return -1;
 		uint64_t tmp = act << (63 - i);
 		return (tmp ? i - __builtin_clzll(tmp) : -1);
 	}

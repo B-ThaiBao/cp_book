@@ -80,23 +80,21 @@ byte. New code that violates these rules will be rejected.
 - **Namespaces are lowercase**, ending comment is required:
   `} // namespace foo`.
 
-### 3.3 The "spaces inside operators" rule (deliberate)
-
-You will see — and must reproduce — these spacings throughout:
+### 3.3 Spaces around operators
 
 ```cpp
-for (int i = N - 2; i >= 0; -- i) { ... }   // space inside -- / ++
-sa[first_endpoint = -- tmp[c1]] = i + 1;
-return n - 1;                                // not n-1
-res[1][res[0].back()] = N + 1;
+for (int i = N - 2; i >= 0; --i) { ... }     // no space inside ++ / --: ++i, i++
+sa[first_endpoint = --tmp[c1]] = i + 1;
+v->par = u;                                  // no space around ->
+auto f = [&](const int& x) -> int { ... };   // but the -> of a return type is spaced
+return n - 1;                                // binary operators are spaced, not n-1
+return -1;                                   // a sign on its own is not, never - 1
 ~ v                                          // unary ~ with a space
-- 1                                          // bare -1 literal often spaced
 friend inline bool operator < (const A&, const B&);   // spaced operator
 ```
 
-This is **on purpose** — do not "tighten" it. Both `++i` and `++ i`
-appear in older code; for *new* code prefer the spaced form to match
-the dominant style.
+The same goes for tests and for code inside notes. Old commits still
+show `++ i`, `- 1` and `v -> par`: do not bring that form back.
 
 ### 3.4 Parameters: `const T&` everywhere (yes, even ints)
 

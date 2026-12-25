@@ -11,13 +11,13 @@ struct min_node : public skew_heap_node_base<min_node> {
 	void do_downdate() {}
 };
 
-auto cmp = [](const min_node* a, const min_node* b) { return a -> key <= b -> key; };
+auto cmp = [](const min_node* a, const min_node* b) { return a->key <= b->key; };
 } // namespace
 
 TEST_CASE("skew_heap: merge two heaps", "[skew_heap]") {
 	min_node a(5), b(3);
 	auto* root = merge(static_cast<min_node*>(&a), static_cast<min_node*>(&b), cmp);
-	REQUIRE(root -> key == 3);
+	REQUIRE(root->key == 3);
 }
 
 TEST_CASE("skew_heap: insert sequence pop sorted", "[skew_heap]") {
@@ -29,7 +29,7 @@ TEST_CASE("skew_heap: insert sequence pop sorted", "[skew_heap]") {
 	for (auto& n : nodes) root = merge(root, &n, cmp);
 	std::vector<int> got;
 	while (root != nullptr) {
-		got.push_back(root -> key);
+		got.push_back(root->key);
 		root = pop(root, cmp);
 	}
 	auto sorted = keys;
@@ -50,7 +50,7 @@ TEST_CASE("skew_heap: stress vs priority_queue", "[skew_heap][stress]") {
 	nodes.reserve(N);
 	std::priority_queue<int, std::vector<int>, std::greater<int>> ref;
 	min_node* root = nullptr;
-	for (int i = 0; i < N; ++ i) {
+	for (int i = 0; i < N; ++i) {
 		int k = int(rng() % 10000);
 		nodes.emplace_back(k);
 		root = merge(root, &nodes.back(), cmp);
@@ -58,7 +58,7 @@ TEST_CASE("skew_heap: stress vs priority_queue", "[skew_heap][stress]") {
 	}
 	std::vector<int> got;
 	while (root != nullptr) {
-		got.push_back(root -> key);
+		got.push_back(root->key);
 		root = pop(root, cmp);
 	}
 	std::vector<int> expect;

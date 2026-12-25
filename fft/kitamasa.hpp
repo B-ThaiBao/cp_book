@@ -4,9 +4,9 @@
  * Computes the k-th term of a linear recurrence in O(N^2 log k).
  *
  * Input:
- *  * A: first N terms, A[0..N-1]
+ *  * A: first N terms, A[0 ... N - 1]
  *  * C: recurrence coefficients of length N
- *     * A[t] = C[0]*A[t-1] + C[1]*A[t-2] + ... + C[N-1]*A[t-N]
+ *     * A[t] = C[0] * A[t - 1] + C[1] * A[t - 2] + ... + C[N - 1] * A[t - N]
  *  * k: target index (0-based)
  *
  * Returns: A[k]
@@ -14,7 +14,7 @@
  * Usage: auto kth = kitamasa(init, bm, k);
  *
  * Notes:
- *  * This implementation builds a polynomial `pol` such that: A[k] = sum_{i=0..N-1} pol[i] * A[i]
+ *  * This implementation builds a polynomial `pol` such that: A[k] = sum_{i = 0 ... N - 1} pol[i] * A[i]
  *    using repeated squaring with reduction by the recurrence.
  *
  * Requirements:

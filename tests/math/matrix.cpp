@@ -27,9 +27,9 @@ TEST_CASE("matrix: add / sub / unary minus", "[matrix]") {
 	M22 d = b - a;
 	REQUIRE(d(0, 0) == 4);
 	REQUIRE(d(1, 1) == 4);
-	M22 e = - a;
-	REQUIRE(e(0, 0) == - 1);
-	REQUIRE(e(1, 1) == - 4);
+	M22 e = -a;
+	REQUIRE(e(0, 0) == -1);
+	REQUIRE(e(1, 1) == -4);
 }
 
 TEST_CASE("matrix: multiplication 2x3 * 3x2", "[matrix]") {
@@ -91,16 +91,16 @@ TEST_CASE("matrix: transpose (square)", "[matrix]") {
 
 TEST_CASE("matrix: multiplication associativity stress", "[matrix][stress]") {
 	std::mt19937 rng(2024);
-	for (int t = 0; t < 20; ++ t) {
+	for (int t = 0; t < 20; ++t) {
 		matrix<int, 3, 3> a, b, c;
-		for (int i = 0; i < 3; ++ i) for (int j = 0; j < 3; ++ j) {
+		for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) {
 			a(i, j) = int(rng() % 10u);
 			b(i, j) = int(rng() % 10u);
 			c(i, j) = int(rng() % 10u);
 		}
 		auto ab_c = (a * b) * c;
 		auto a_bc = a * (b * c);
-		for (int i = 0; i < 3; ++ i) for (int j = 0; j < 3; ++ j)
+		for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j)
 			REQUIRE(ab_c(i, j) == a_bc(i, j));
 	}
 }

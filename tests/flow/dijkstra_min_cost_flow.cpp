@@ -48,11 +48,11 @@ TEST_CASE("dijkstra_min_cost_flow: parallel edges different costs", "[mcmf]") {
 
 TEST_CASE("dijkstra_min_cost_flow: conservation stress", "[mcmf][stress]") {
 	std::mt19937 rng(99);
-	for (int t = 0; t < 20; ++ t) {
+	for (int t = 0; t < 20; ++t) {
 		int N = 3 + int(rng() % 3u);
 		cost_flow_graph<long long, long long> g(N);
 		int M = 1 + int(rng() % 6u);
-		for (int i = 0; i < M; ++ i) {
+		for (int i = 0; i < M; ++i) {
 			int u = int(rng() % unsigned(N)), v = int(rng() % unsigned(N));
 			if (u == v) continue;
 			long long cap = 1 + (long long)(rng() % 4u);
@@ -69,8 +69,8 @@ TEST_CASE("dijkstra_min_cost_flow: conservation stress", "[mcmf][stress]") {
 			bal[g.edges[i].to] -= g.edges[i].flow;
 		}
 		REQUIRE(bal[0] == f);
-		REQUIRE(bal[N - 1] == - f);
-		for (int v = 1; v < N - 1; ++ v) REQUIRE(bal[v] == 0);
+		REQUIRE(bal[N - 1] == -f);
+		for (int v = 1; v < N - 1; ++v) REQUIRE(bal[v] == 0);
 		long long check = 0;
 		for (size_t i = 0; i < g.edges.size(); i += 2)
 			check += g.edges[i].flow * g.edges[i].cost;

@@ -10,16 +10,16 @@ using mint = modnum<constant<int, 998244353>, naive_multiplier<int>>;
 
 static std::vector<ll> naive_ll(const std::vector<ll>& a, const std::vector<ll>& b) {
 	std::vector<ll> r(a.size() + b.size() - 1, 0);
-	for (size_t i = 0; i < a.size(); ++ i)
-		for (size_t j = 0; j < b.size(); ++ j)
+	for (size_t i = 0; i < a.size(); ++i)
+		for (size_t j = 0; j < b.size(); ++j)
 			r[i + j] += a[i] * b[j];
 	return r;
 }
 
 static std::vector<mint> naive_mint(const std::vector<mint>& a, const std::vector<mint>& b) {
 	std::vector<mint> r(a.size() + b.size() - 1, mint(0));
-	for (size_t i = 0; i < a.size(); ++ i)
-		for (size_t j = 0; j < b.size(); ++ j)
+	for (size_t i = 0; i < a.size(); ++i)
+		for (size_t j = 0; j < b.size(); ++j)
 			r[i + j] += a[i] * b[j];
 	return r;
 }
@@ -47,7 +47,7 @@ TEST_CASE("fft::naive_multiply: identity", "[fft]") {
 
 TEST_CASE("fft::naive_multiply: random stress", "[fft][stress]") {
 	std::mt19937 rng(31);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 1 + int(rng() % 30u), M = 1 + int(rng() % 30u);
 		auto a = rand_ll(rng, N, -100, 100);
 		auto b = rand_ll(rng, M, -100, 100);
@@ -57,7 +57,7 @@ TEST_CASE("fft::naive_multiply: random stress", "[fft][stress]") {
 
 TEST_CASE("fft::fft_complex_multiply: matches naive small ints", "[fft][stress]") {
 	std::mt19937 rng(7);
-	for (int t = 0; t < 30; ++ t) {
+	for (int t = 0; t < 30; ++t) {
 		int N = 1 + int(rng() % 30u), M = 1 + int(rng() % 30u);
 		auto a = rand_ll(rng, N, 0, 100);
 		auto b = rand_ll(rng, M, 0, 100);
@@ -69,7 +69,7 @@ TEST_CASE("fft::fft_complex_multiply: matches naive small ints", "[fft][stress]"
 
 TEST_CASE("fft::fft_complex_multiply: signed values", "[fft][stress]") {
 	std::mt19937 rng(99);
-	for (int t = 0; t < 30; ++ t) {
+	for (int t = 0; t < 30; ++t) {
 		int N = 1 + int(rng() % 30u), M = 1 + int(rng() % 30u);
 		auto a = rand_ll(rng, N, -50, 50);
 		auto b = rand_ll(rng, M, -50, 50);
@@ -79,20 +79,20 @@ TEST_CASE("fft::fft_complex_multiply: signed values", "[fft][stress]") {
 
 TEST_CASE("fft::fft_complex_double_multiply: matches naive larger values", "[fft][stress]") {
 	std::mt19937 rng(11);
-	for (int t = 0; t < 20; ++ t) {
+	for (int t = 0; t < 20; ++t) {
 		int N = 1 + int(rng() % 50u), M = 1 + int(rng() % 50u);
 		auto a = rand_ll(rng, N, 0, 1000);
 		auto b = rand_ll(rng, M, 0, 1000);
 		auto ref = naive_ll(a, b);
 		auto got = fft::fft_complex_double_multiply<ll>(a, b);
 		REQUIRE(got.size() == ref.size());
-		for (size_t i = 0; i < ref.size(); ++ i) REQUIRE(std::abs(got[i] - ref[i]) <= 1);
+		for (size_t i = 0; i < ref.size(); ++i) REQUIRE(std::abs(got[i] - ref[i]) <= 1);
 	}
 }
 
 TEST_CASE("fft::fft_numeric_multiply: matches naive (NTT)", "[fft][stress]") {
 	std::mt19937 rng(2024);
-	for (int t = 0; t < 30; ++ t) {
+	for (int t = 0; t < 30; ++t) {
 		int N = 1 + int(rng() % 30u), M = 1 + int(rng() % 30u);
 		std::vector<mint> a(N), b(M);
 		for (auto& x : a) x = mint(int(rng() % 1000u));
@@ -100,7 +100,7 @@ TEST_CASE("fft::fft_numeric_multiply: matches naive (NTT)", "[fft][stress]") {
 		auto ref = naive_mint(a, b);
 		auto got = fft::fft_numeric_multiply<mint>(a, b);
 		REQUIRE(got.size() == ref.size());
-		for (size_t i = 0; i < got.size(); ++ i) REQUIRE(got[i] == ref[i]);
+		for (size_t i = 0; i < got.size(); ++i) REQUIRE(got[i] == ref[i]);
 	}
 }
 
@@ -109,12 +109,12 @@ TEST_CASE("fft::fft_numeric_multiply: identity", "[fft]") {
 	std::vector<mint> id = {mint(1)};
 	auto r = fft::fft_numeric_multiply<mint>(a, id);
 	REQUIRE(r.size() == a.size());
-	for (size_t i = 0; i < a.size(); ++ i) REQUIRE(r[i] == a[i]);
+	for (size_t i = 0; i < a.size(); ++i) REQUIRE(r[i] == a[i]);
 }
 
 TEST_CASE("fft::fft_numeric_multiply: associativity", "[fft][stress]") {
 	std::mt19937 rng(57);
-	for (int t = 0; t < 10; ++ t) {
+	for (int t = 0; t < 10; ++t) {
 		int N = 1 + int(rng() % 10u);
 		int M = 1 + int(rng() % 10u);
 		int K = 1 + int(rng() % 10u);
@@ -127,13 +127,13 @@ TEST_CASE("fft::fft_numeric_multiply: associativity", "[fft][stress]") {
 		auto abc1 = fft::fft_numeric_multiply<mint>(ab, c);
 		auto abc2 = fft::fft_numeric_multiply<mint>(a, bc);
 		REQUIRE(abc1.size() == abc2.size());
-		for (size_t i = 0; i < abc1.size(); ++ i) REQUIRE(abc1[i] == abc2[i]);
+		for (size_t i = 0; i < abc1.size(); ++i) REQUIRE(abc1[i] == abc2[i]);
 	}
 }
 
 TEST_CASE("fft::fft_complex_mod_multiply: matches naive", "[fft][stress]") {
 	std::mt19937 rng(123);
-	for (int t = 0; t < 15; ++ t) {
+	for (int t = 0; t < 15; ++t) {
 		int N = 1 + int(rng() % 30u), M = 1 + int(rng() % 30u);
 		std::vector<mint> a(N), b(M);
 		for (auto& x : a) x = mint(int(rng() % 1000000u));
@@ -141,7 +141,7 @@ TEST_CASE("fft::fft_complex_mod_multiply: matches naive", "[fft][stress]") {
 		auto ref = naive_mint(a, b);
 		auto got = fft::fft_complex_mod_multiply<mint>(a, b);
 		REQUIRE(got.size() == ref.size());
-		for (size_t i = 0; i < got.size(); ++ i) REQUIRE(got[i] == ref[i]);
+		for (size_t i = 0; i < got.size(); ++i) REQUIRE(got[i] == ref[i]);
 	}
 }
 
@@ -154,7 +154,7 @@ TEST_CASE("fft::fft_numeric_multiply: larger sizes", "[fft][stress]") {
 		auto ref = naive_mint(a, b);
 		auto got = fft::fft_numeric_multiply<mint>(a, b);
 		REQUIRE(got.size() == ref.size());
-		for (size_t i = 0; i < got.size(); ++ i) REQUIRE(got[i] == ref[i]);
+		for (size_t i = 0; i < got.size(); ++i) REQUIRE(got[i] == ref[i]);
 	}
 }
 

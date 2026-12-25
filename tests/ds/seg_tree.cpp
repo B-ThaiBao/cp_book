@@ -27,8 +27,8 @@ struct lazy_seg {
 	std::vector<int> sz;
 	seg_tree::in_order_tree layout;
 	lazy_seg(const int& N) : sum(2 * N, 0), lazy(2 * N, 0), sz(2 * N, 0), layout(N) {
-		for (int i = 0; i < N; ++ i) sz[layout.point(i)] = 1;
-		for (int i = N - 1; i >= 1; -- i) sz[i] = sz[i * 2] + sz[i * 2 + 1];
+		for (int i = 0; i < N; ++i) sz[layout.point(i)] = 1;
+		for (int i = N - 1; i >= 1; --i) sz[i] = sz[i * 2] + sz[i * 2 + 1];
 	}
 	void apply_node(seg_tree::point_t p, long long add) {
 		sum[p] += add * sz[p];
@@ -73,7 +73,7 @@ TEST_CASE("seg_tree: floor/ceil/next_pow_2", "[seg_tree]") {
 TEST_CASE("seg_tree::in_order_tree: leaf round-trip", "[seg_tree]") {
 	for (int N : {1, 2, 5, 8, 11, 16, 31, 32, 100}) {
 		seg_tree::in_order_tree t(N);
-		for (int i = 0; i < N; ++ i) {
+		for (int i = 0; i < N; ++i) {
 			auto pt = t.point(i);
 			REQUIRE(t.is_leaf(pt));
 			REQUIRE(t.leaf_index(pt) == i);
@@ -86,7 +86,7 @@ TEST_CASE("seg_tree: sum_seg point update + range sum", "[seg_tree]") {
 	int N = 30;
 	sum_seg st(N);
 	std::vector<long long> ref(N, 0);
-	for (int t = 0; t < 500; ++ t) {
+	for (int t = 0; t < 500; ++t) {
 		int op = rng() % 2;
 		if (op == 0) {
 			int i = int(rng() % unsigned(N));
@@ -97,7 +97,7 @@ TEST_CASE("seg_tree: sum_seg point update + range sum", "[seg_tree]") {
 			int l = int(rng() % unsigned(N + 1)), r = int(rng() % unsigned(N + 1));
 			if (l > r) std::swap(l, r);
 			long long expect = 0;
-			for (int j = l; j < r; ++ j) expect += ref[j];
+			for (int j = l; j < r; ++j) expect += ref[j];
 			REQUIRE(st.range_sum(l, r) == expect);
 		}
 	}
@@ -108,17 +108,17 @@ TEST_CASE("seg_tree: lazy range_add + range_sum", "[seg_tree]") {
 	int N = 25;
 	lazy_seg st(N);
 	std::vector<long long> ref(N, 0);
-	for (int t = 0; t < 400; ++ t) {
+	for (int t = 0; t < 400; ++t) {
 		int op = rng() % 2;
 		int l = int(rng() % unsigned(N + 1)), r = int(rng() % unsigned(N + 1));
 		if (l > r) std::swap(l, r);
 		if (op == 0) {
 			long long v = (long long)(rng() % 20) - 10;
 			st.range_add(l, r, v);
-			for (int j = l; j < r; ++ j) ref[j] += v;
+			for (int j = l; j < r; ++j) ref[j] += v;
 		} else {
 			long long expect = 0;
-			for (int j = l; j < r; ++ j) expect += ref[j];
+			for (int j = l; j < r; ++j) expect += ref[j];
 			REQUIRE(st.range_sum(l, r) == expect);
 		}
 	}
@@ -127,7 +127,7 @@ TEST_CASE("seg_tree: lazy range_add + range_sum", "[seg_tree]") {
 TEST_CASE("seg_tree::circular_tree: leaf round-trip", "[seg_tree]") {
 	int N = 16;
 	seg_tree::circular_tree ct(N);
-	for (int i = 0; i < N; ++ i) {
+	for (int i = 0; i < N; ++i) {
 		auto pt = ct.point(i);
 		REQUIRE(ct.is_leaf(pt));
 		REQUIRE(ct.leaf_index(pt) == i);

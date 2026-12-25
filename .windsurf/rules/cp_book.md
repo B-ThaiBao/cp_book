@@ -25,8 +25,8 @@ description: cp_book — competitive-programming C++ library style and rules
 - Prefer **inheritance from STL containers** for vector-shaped
   structures.
 - Doc-block opens `/**` and closes `**/`. Title is `STRUCT_NAME !!!`.
-- Keep the deliberate spaces inside `++ i`, `-- i`, `~ v`, `- 1`, and
-  around `operator <`.
+- No space inside `++i`, `i++`, `v->par` and a lone `-1`; binary
+  operators are spaced (`i - 1`). `~ v` and `operator <` stay spaced.
 - Asserts wrapped in `#ifdef _GLIBCXX_DEBUG`.
 - Always write `std::`. No `using namespace std;` in headers.
 - Use `typename std::enable_if<…>::type` for SFINAE. **Do not** use

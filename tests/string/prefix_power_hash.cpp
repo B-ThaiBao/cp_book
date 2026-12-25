@@ -55,16 +55,16 @@ TEST_CASE("prefix_power_hash: find_lcp full match", "[hash]") {
 
 TEST_CASE("prefix_power_hash: find_lcp stress", "[hash][stress]") {
 	std::mt19937 rng(101);
-	for (int t = 0; t < 30; ++ t) {
+	for (int t = 0; t < 30; ++t) {
 		int N = 5 + int(rng() % 30u);
 		std::string s;
-		for (int i = 0; i < N; ++ i) s += char('a' + int(rng() % 3u));
+		for (int i = 0; i < N; ++i) s += char('a' + int(rng() % 3u));
 		prefix_power_hash<hashnum> H(s);
-		for (int a = 0; a < N; ++ a)
-			for (int b = 0; b < N; ++ b) {
+		for (int a = 0; a < N; ++a)
+			for (int b = 0; b < N; ++b) {
 				int got = find_lcp(H, a, H, b);
 				int naive = 0;
-				while (a + naive < N && b + naive < N && s[a + naive] == s[b + naive]) ++ naive;
+				while (a + naive < N && b + naive < N && s[a + naive] == s[b + naive]) ++naive;
 				REQUIRE(got == naive);
 			}
 	}
@@ -73,7 +73,7 @@ TEST_CASE("prefix_power_hash: find_lcp stress", "[hash][stress]") {
 TEST_CASE("prefix_power_hash: compare equal-length", "[hash]") {
 	prefix_power_hash<hashnum> A(std::string("apple"));
 	prefix_power_hash<hashnum> B(std::string("apply"));
-	REQUIRE(compare(A, 0, 5, B, 0, 5) == - 1);
+	REQUIRE(compare(A, 0, 5, B, 0, 5) == -1);
 	REQUIRE(compare(B, 0, 5, A, 0, 5) == 1);
 	REQUIRE(compare(A, 0, 5, A, 0, 5) == 0);
 }
@@ -88,16 +88,16 @@ TEST_CASE("prefix_power_hash: push_back appends", "[hash]") {
 
 TEST_CASE("prefix_power_hash: substring search stress", "[hash][stress]") {
 	std::mt19937 rng(2024);
-	for (int t = 0; t < 20; ++ t) {
+	for (int t = 0; t < 20; ++t) {
 		int N = 10 + int(rng() % 30u);
 		int M = 1 + int(rng() % 4u);
 		std::string s, p;
-		for (int i = 0; i < N; ++ i) s += char('a' + int(rng() % 2u));
-		for (int i = 0; i < M; ++ i) p += char('a' + int(rng() % 2u));
+		for (int i = 0; i < N; ++i) s += char('a' + int(rng() % 2u));
+		for (int i = 0; i < M; ++i) p += char('a' + int(rng() % 2u));
 		prefix_power_hash<hashnum> SH(s), PH(p);
 		auto target = PH.range_hash(0, M);
 		std::vector<int> got, ref;
-		for (int i = 0; i + M <= N; ++ i) {
+		for (int i = 0; i + M <= N; ++i) {
 			if (SH.range_hash(i, i + M) == target) got.push_back(i);
 			if (s.compare(i, M, p) == 0) ref.push_back(i);
 		}

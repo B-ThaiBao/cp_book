@@ -52,15 +52,15 @@ TEST_CASE("build_span_tree: maximum spanning tree via greater", "[mst]") {
 
 TEST_CASE("build_span_tree: stress vs brute", "[mst][stress]") {
 	std::mt19937 rng(7);
-	for (int t = 0; t < 50; ++ t) {
+	for (int t = 0; t < 50; ++t) {
 		int N = 3 + int(rng() % 6u);
 		undigraph<wedge_t> g(N);
 		std::vector<int> perm(N); std::iota(perm.begin(), perm.end(), 0);
 		std::shuffle(perm.begin(), perm.end(), rng);
-		for (int i = 1; i < N; ++ i)
+		for (int i = 1; i < N; ++i)
 			g.add_edge(perm[i - 1], perm[i], (long long)(rng() % 100u));
 		int M = int(rng() % 8u);
-		for (int i = 0; i < M; ++ i) {
+		for (int i = 0; i < M; ++i) {
 			int a = int(rng() % unsigned(N)), b = int(rng() % unsigned(N));
 			if (a != b) g.add_edge(a, b, (long long)(rng() % 100u));
 		}
@@ -72,7 +72,7 @@ TEST_CASE("build_span_tree: stress vs brute", "[mst][stress]") {
 		disjoint_set_size d(N);
 		for (int id : ord) {
 			const auto& e = g.edges[id];
-			if (d.merge(e.from, e.to)) { ref_sum += e.cost; ++ ref_cnt; }
+			if (d.merge(e.from, e.to)) { ref_sum += e.cost; ++ref_cnt; }
 		}
 		REQUIRE(ref_cnt == (int)ids.size());
 		REQUIRE(ref_sum == mst_sum);

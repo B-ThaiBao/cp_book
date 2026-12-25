@@ -9,7 +9,7 @@
  *  * Random base: base_power<T>::base = mt(); (for pairnum: base = {mt(), mt()})
  *  * Range hash of [frm, to): range_hash(frm, to)
  *  * Find lcp of hs[ss ...] and ht[st ...]: find_lcp(hs, ss, ht, st)
- *  * Compare A[as, ae) with B[bs, be): compare(A, as, ae, B, bs, be) [- 1, 1]
+ *  * Compare A[as, ae) with B[bs, be): compare(A, as, ae, B, bs, be) [-1, 1]
 **/
 struct hashnum {
 	using value_type = uint64_t;
@@ -21,7 +21,7 @@ struct hashnum {
 		 * Copied from:
 		 *  * https://nyaannyaan.github.io/library/ntt/arbitrary-ntt-mod18446744069414584321.hpp
 		**/
-		uint64_t l = y & uint64_t(- 1);
+		uint64_t l = y & uint64_t(-1);
 		uint64_t m = (y >> 64) & unsigned(-1);
 		uint64_t h = uint64_t(y >> 96);
 		uint64_t u = h + m + (m ? MOD - (m << 32) : 0);
@@ -32,10 +32,10 @@ struct hashnum {
 	constexpr hashnum() : v(0) {}
 	template <typename U> hashnum(const U& x) {
 		if (x >= 0 && x < MOD) v = static_cast<uint64_t>(x);
-		else if (x > - MOD && x < 0) v = static_cast<uint64_t>(x + MOD);
+		else if (x > -MOD && x < 0) v = static_cast<uint64_t>(x + MOD);
 		else if (x > MOD) v = modulo(x);
-		else if (x < - MOD) v = (x % MOD) + MOD;
-		else if (x == MOD || x == - MOD) v = 0;
+		else if (x < -MOD) v = (x % MOD) + MOD;
+		else if (x == MOD || x == -MOD) v = 0;
 	}
 	const uint64_t& operator () () const { return v; }
 	template <typename U>
@@ -66,17 +66,17 @@ struct hashnum {
 		return *this;
 	}
 	hashnum& operator ++ () {
-		++ v;
+		++v;
 		if (v == MOD) v = 0;
 		return *this;
 	}
 	hashnum& operator -- () {
 		if (v == 0) v = MOD;
-		-- v;
+		--v;
 		return *this;
 	}
-	hashnum operator ++ (int) { hashnum r(*this); ++ (*this); return r; }
-	hashnum operator -- (int) { hashnum r(*this); -- (*this); return r; }
+	hashnum operator ++ (int) { hashnum r(*this); ++(*this); return r; }
+	hashnum operator -- (int) { hashnum r(*this); --(*this); return r; }
 	hashnum operator - () const {
 		hashnum res;
 		res.v = v ? MOD - v : 0;
@@ -162,17 +162,17 @@ template <typename U, typename V = U> struct pairnum {
 	template <typename S> pairnum& operator += (const S& other) { return *this += pairnum(other); }
 	template <typename S> pairnum& operator -= (const S& other) { return *this -= pairnum(other); }
 	pairnum& operator ++ () {
-		++ first, ++ second; return *this;
+		++first, ++second; return *this;
 	}
 	pairnum& operator -- () {
-		-- first, -- second; return *this;
+		--first, --second; return *this;
 	}
-	pairnum operator ++ (int) { pairnum result(*this); ++ (*this); return result; }
-	pairnum operator -- (int) { pairnum result(*this); -- (*this); return result; }
+	pairnum operator ++ (int) { pairnum result(*this); ++(*this); return result; }
+	pairnum operator -- (int) { pairnum result(*this); --(*this); return result; }
 	pairnum operator - () const {
-		return pairnum(- first, - second);
+		return pairnum(-first, -second);
 	}
-	pairnum operator + () const { return pairnum(+ first, + second); }
+	pairnum operator + () const { return pairnum(+first, +second); }
 
 	pairnum& operator /= (const pairnum& o) {
 		first /= o.first; second /= o.second; return *this;
@@ -206,7 +206,7 @@ template <typename T> struct base_power {
 		int cur = int(base_pow.size());
 		if (cur - 1 < sz) {
 			base_pow.resize(sz + 1);
-			for (int i = cur; i <= sz; ++ i) {
+			for (int i = cur; i <= sz; ++i) {
 				base_pow[i] = base_pow[i - 1] * base;
 			}
 		}
@@ -226,7 +226,7 @@ template <typename T> struct prefix_power_hash {
 
 	template <typename String> static constexpr T hash(const String& S) {
 		T res = T(1);
-		for (auto pt = S.begin(); pt != S.end(); ++ pt) {
+		for (auto pt = S.begin(); pt != S.end(); ++pt) {
 			res = res * (base_power<T>::base) + (*pt);
 		}
 		return res;
@@ -241,8 +241,8 @@ template <typename T> struct prefix_power_hash {
 		data.resize(N + 1);
 		data[0] = T(1);
 		auto pt = S.begin();
-		for (int i = 0; i < N; ++ i) {
-			data[i + 1] = data[i] * (base_power<T>::base) + (*pt); ++ pt;
+		for (int i = 0; i < N; ++i) {
+			data[i + 1] = data[i] * (base_power<T>::base) + (*pt); ++pt;
 		}
 	}
 
@@ -281,7 +281,7 @@ template <typename T> struct prefix_power_hash {
 		return mi;
 	}
 	friend int compare(const prefix_power_hash& A, const int& as, const int& ae, const prefix_power_hash& B, const int& bs, const int& be) {
-		// Return - 1 (A < B), 0 (A == B), 1 (A > B)
+		// Return -1 (A < B), 0 (A == B), 1 (A > B)
 		int mi = 0, ma = std::min<int>(ae - as, be - bs) + 1;
 		while (ma - mi > 1) {
 			int md = (ma + mi) >> 1;
@@ -291,8 +291,8 @@ template <typename T> struct prefix_power_hash {
 		int pta = as + mi, ptb = bs + mi;
 		if (pta == ae && ptb == be) return 0; // They are equal
 		else if (pta == ae) return 1;
-		else if (ptb == be) return - 1;
-		return A.range_hash(pta, pta + 1) < B.range_hash(ptb, ptb + 1) ? - 1 : 1;
+		else if (ptb == be) return -1;
+		return A.range_hash(pta, pta + 1) < B.range_hash(ptb, ptb + 1) ? -1 : 1;
 	}
 };
 

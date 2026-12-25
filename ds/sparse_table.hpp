@@ -53,9 +53,9 @@ template <typename T> struct sparse_table {
 	}
 
 	template <typename F> inline void build(const F& f) {
-		for (int i = 1; i <= log; ++ i) {
+		for (int i = 1; i <= log; ++i) {
 			data[i].resize(N - (1 << i) + 1);
-			for (int u = 0; u + (1 << i) <= N; ++ u) {
+			for (int u = 0; u + (1 << i) <= N; ++u) {
 				f(point_t(i, u));
 			}
 		}
@@ -69,7 +69,7 @@ template <typename T> struct sparse_table {
 	template <typename F>
 	constexpr void for_range(const int& L, const int& R, const F& f) const {
 		int K = R - L;
-		for (int j = 0, l = L; (1 << j) <= K; ++ j) {
+		for (int j = 0, l = L; (1 << j) <= K; ++j) {
 			if ((K >> j) & 1) {
 				f(point_t(j, l));
 				l += (1 << j);
@@ -79,7 +79,7 @@ template <typename T> struct sparse_table {
 	template <typename F>
 	constexpr void for_reverse_range(const int& L, const int& R, const F& f) const {
 		int K = R - L;
-		for (int j = log_2(K), r = R; j >= 0; -- j) {
+		for (int j = log_2(K), r = R; j >= 0; --j) {
 			if ((K >> j) & 1) {
 				f(point_t(j, r - (1 << j)));
 				r -= (1 << j);
@@ -146,16 +146,16 @@ template <typename T> struct disjoint_sparse_table {
 
 	template <typename F, typename B>
 	inline void build(const F& build_front, const B& build_back) {
-		for (int h = 1, range, half; h < log; ++ h) {
+		for (int h = 1, range, half; h < log; ++h) {
 			range = (1 << h), half = range >> 1; // middle point
 			for (int i = half; i < N; i += range){
 				(*this)(h, i - 1) = (*this)(0, i - 1);
-				for (int j = i - 2; j >= i - half; -- j){
+				for (int j = i - 2; j >= i - half; --j){
 					// From j + 1 -> build j
 					build_front(h, j);
 				}
 				(*this)(h, i) = (*this)(0, i);
-				for (int j = i + 1; j < i + half; ++ j){
+				for (int j = i + 1; j < i + half; ++j){
 					// From j - 1 -> build j
 					build_back(h, j);
 				}
@@ -164,16 +164,16 @@ template <typename T> struct disjoint_sparse_table {
 	}
 	template <typename F>
 	inline void build(const F& f) {
-		for (int h = 1, range, half; h < log; ++ h) {
+		for (int h = 1, range, half; h < log; ++h) {
 			range = (1 << h), half = range >> 1; // middle point
 			for (int i = half; i < N; i += range){
 				(*this)(h, i - 1) = (*this)(0, i - 1);
-				for (int j = i - 2; j >= i - half; -- j){
+				for (int j = i - 2; j >= i - half; --j){
 					// From j + 1 -> build j
 					f(h, j);
 				}
 				(*this)(h, i) = (*this)(0, i);
-				for (int j = i + 1; j < i + half; ++ j){
+				for (int j = i + 1; j < i + half; ++j){
 					// From j - 1 -> build j
 					f(h, j);
 				}

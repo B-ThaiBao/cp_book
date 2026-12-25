@@ -10,7 +10,7 @@ struct wedge_t { int from, to; long long cost; };
 
 TEST_CASE("tree_diameter: path graph", "[diameter]") {
 	undigraph<wedge_t> g(5);
-	for (int i = 0; i < 4; ++ i) g.add_edge(i, i + 1, 1LL);
+	for (int i = 0; i < 4; ++i) g.add_edge(i, i + 1, 1LL);
 	tree_diameter<long long> td(5);
 	auto [x, y] = td.bfs(g, 0);
 	REQUIRE(td.dist[y] == 4);
@@ -19,7 +19,7 @@ TEST_CASE("tree_diameter: path graph", "[diameter]") {
 
 TEST_CASE("tree_diameter: star", "[diameter]") {
 	undigraph<wedge_t> g(5);
-	for (int i = 1; i < 5; ++ i) g.add_edge(0, i, 3LL);
+	for (int i = 1; i < 5; ++i) g.add_edge(0, i, 3LL);
 	tree_diameter<long long> td(5);
 	auto [x, y] = td.bfs(g, 0);
 	REQUIRE(td.dist[y] == 6);
@@ -48,11 +48,11 @@ TEST_CASE("tree_diameter: single node", "[diameter]") {
 
 TEST_CASE("tree_diameter: stress against double BFS naive", "[diameter][stress]") {
 	std::mt19937 rng(311);
-	for (int t = 0; t < 30; ++ t) {
+	for (int t = 0; t < 30; ++t) {
 		int N = 2 + int(rng() % 20u);
 		undigraph<wedge_t> g(N);
 		std::vector<std::vector<std::pair<int, long long>>> adj(N);
-		for (int i = 1; i < N; ++ i) {
+		for (int i = 1; i < N; ++i) {
 			int p = int(rng() % unsigned(i));
 			long long c = 1 + (long long)(rng() % 20u);
 			g.add_edge(p, i, c);
@@ -63,14 +63,14 @@ TEST_CASE("tree_diameter: stress against double BFS naive", "[diameter][stress]"
 		auto [x, y] = td.bfs(g, 0);
 		// naive: all-pairs BFS, take max distance
 		long long best = 0;
-		for (int s = 0; s < N; ++ s) {
-			std::vector<long long> d(N, - 1);
+		for (int s = 0; s < N; ++s) {
+			std::vector<long long> d(N, -1);
 			d[s] = 0;
 			std::queue<int> q; q.push(s);
 			while (!q.empty()) {
 				int u = q.front(); q.pop();
 				for (const auto& [v, c] : adj[u]) {
-					if (d[v] == - 1) { d[v] = d[u] + c; q.push(v); }
+					if (d[v] == -1) { d[v] = d[u] + c; q.push(v); }
 				}
 			}
 			for (const auto& x_ : d) best = std::max(best, x_);

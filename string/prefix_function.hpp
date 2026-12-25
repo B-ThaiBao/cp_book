@@ -10,11 +10,11 @@ struct prefix_function : public std::vector<int> {
 		int N = int(S.size());
 		(*this).resize(N);
 		(*this)[0] = 0;
-		for (int i = 1, j = 0; i < N; ++ i) {
+		for (int i = 1, j = 0; i < N; ++i) {
 			while (j > 0 && S[i] != S[j]){
 				j = (*this)[j - 1];
 			}
-			if (S[i] == S[j]) ++ j;
+			if (S[i] == S[j]) ++j;
 			(*this)[i] = j;
 		}
 	}
@@ -27,11 +27,11 @@ template <typename String, typename Prefix>
 std::vector<int> find_pos(const String& w, const String& s, const Prefix& pi) {
 	std::vector<int> res; res.reserve(w.size() + 1 - s.size());
 	int N = int(s.size());
-	for (int i = 0, k = 0; i < int(w.size()); i ++) {
+	for (int i = 0, k = 0; i < int(w.size()); i++) {
 		while (k > 0 && (k == N || w[i] != s[k])){
 			k = pi[k - 1];
 		}
-		if (w[i] == s[k]) ++ k;
+		if (w[i] == s[k]) ++k;
 		if (k == N){
 			res.emplace_back(i - N + 1); // satisfied position
 		}
@@ -44,7 +44,7 @@ std::vector<int> find_pos(const String& w, const String& s, const Prefix& pi) {
 template <typename Prefix> std::vector<int> count_prefix(const Prefix& pi) {
 	int N = pi.size();
 	std::vector<int> res(N, 1);
-	for (int i = N - 1; i >= 0; -- i){
+	for (int i = N - 1; i >= 0; --i){
 		if (pi[i] > 0){
 			res[pi[i] - 1] += res[i];
 		}
@@ -55,8 +55,8 @@ template <typename Prefix> std::vector<int> count_prefix(const Prefix& pi) {
 // Return compression of substring S[0 ... i] in string S: time O(1)
 // NOTE: pi is prefix_function or prefix_automaton of s
 template <typename Prefix>
-int compress_prefix(const Prefix& pi, int N = - 1) {
-	if (N == - 1) N = int(pi.size()) - 1;
+int compress_prefix(const Prefix& pi, int N = -1) {
+	if (N == -1) N = int(pi.size()) - 1;
 	int K = N + 1 - pi[N];
 	return ((N + 1) % K == 0) ? K : N + 1;
 }
@@ -97,18 +97,18 @@ struct prefix_automaton : public std::vector<int> {
 		int N = int(S.size());
 		(*this).resize(N);
 		(*this)[0] = 0;
-		for (int i = 1, j = 0; i < N; ++ i) {
+		for (int i = 1, j = 0; i < N; ++i) {
 			while (j > 0 && S[i] != S[j]) {
 				j = (*this)[j - 1];
 			}
-			if (S[i] == S[j]) ++ j;
+			if (S[i] == S[j]) ++j;
 			(*this)[i] = j;
 		}
 
 		// Now, we try to build state for each character
 		next.resize(num_state * (N + 1));
-		for (int i = 0; i <= N; ++ i){
-			for (int j = 0; j < num_state; ++ j) {
+		for (int i = 0; i <= N; ++i){
+			for (int j = 0; j < num_state; ++j) {
 				auto mp = map(S[i]);
 				if ((i > 0 && j != mp) || i == N) {
 					next[i * num_state + j] = next[(*this)[i - 1] * num_state + j];

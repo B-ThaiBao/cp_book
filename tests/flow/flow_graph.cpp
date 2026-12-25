@@ -34,7 +34,7 @@ TEST_CASE("flow_graph: clear_flow", "[flow_graph]") {
 	flow_graph<int> g(2);
 	g.add_edge(0, 1, 5);
 	g.edges[0].flow = 3;
-	g.edges[1].flow = - 3;
+	g.edges[1].flow = -3;
 	g.clear_flow();
 	REQUIRE(g.edges[0].flow == 0);
 	REQUIRE(g.edges[1].flow == 0);
@@ -45,7 +45,7 @@ TEST_CASE("cost_flow_graph: forward + reverse with opposite cost", "[flow_graph]
 	g.add_edge(0, 1, 5, 0, 7);
 	REQUIRE(g.edges.size() == 2);
 	REQUIRE(g.edges[0].cost == 7);
-	REQUIRE(g.edges[1].cost == - 7);
+	REQUIRE(g.edges[1].cost == -7);
 }
 
 TEST_CASE("cost_flow_graph: lower bound stored", "[flow_graph]") {
