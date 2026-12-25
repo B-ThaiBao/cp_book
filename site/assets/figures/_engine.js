@@ -7,7 +7,7 @@
 export const F = {};
 const W = 480, H = 320;
 const INK = [21, 20, 27, 1], WHITE = [255, 255, 255, 1], NONE = [255, 255, 255, 0];
-const SANS = "Archivo, 'Helvetica Neue', Arial, sans-serif", MONO = "Recursive, ui-monospace, monospace";
+const SANS = "Archivo, 'Helvetica Neue', Arial, sans-serif", MONO = "'JetBrains Mono', ui-monospace, monospace";
 
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);

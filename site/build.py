@@ -66,10 +66,14 @@ def outline(toks):
 			rest = [x for x in toks[i + 1:i + 8] if x.k not in BLANK]
 			if len(rest) > 1 and rest[0].s == "define": syms.append(Sym("macro", rest[1].s, t.line, t.line, 0))
 		elif t.k not in BLANK and not skip: S.append(t)
-	stack, head, par = [], [], 0
+	stack, head, par, ini = [], [], 0, 0
 	for t in S:
 		if t.s in "([": par += 1
 		elif t.s in ")]": par -= 1
+		elif t.s == "{" and (ini or (par == 0 and in_ctor(head))): ini += 1; par += ini == 1    # member{0} of a constructor is no body
+		elif t.s == "}" and ini:
+			ini -= 1; par -= ini == 0
+			if par == 0: head.append(t); continue
 		if par == 0 and t.s == "{":
 			kind, name = classify(head) if not stack or stack[-1][0] in ("struct", "namespace") else ("block", "")
 			stack.append((kind, name, head[0].line if head else t.line, len([s for s in stack if s[0] == "struct"]))); head = []
@@ -81,6 +85,10 @@ def outline(toks):
 		elif par == 0 and (t.s == ";" or (t.s == ":" and len(head) == 1)): head = []
 		else: head.append(t)
 	return sorted(syms, key=lambda s: (s.line, -s.end))
+
+def in_ctor(head):
+	h = [t.s for t in head]
+	return len(h) > 3 and head[-1].k == "id" and h[-2] in (":", ",") and ")" in h and ":" in h[h.index(")"):]
 
 def classify(head):
 	h = [t.s for t in head]
@@ -108,7 +116,7 @@ def classify(head):
 
 def paint(toks, syms, types):
 	"""one HTML string per line"""
-	defs = {(s.name, l) for s in syms for l in range(s.line, s.line + 6)}
+	defs = {(s.name, l): s for s in syms for l in range(s.line, s.line + 6)}
 	lines, done, pp = [[]], set(), False
 	for i, t in enumerate(toks):
 		nxt = next((x for x in toks[i + 1:i + 3] if x.k != "ws"), None); c = ""
@@ -120,7 +128,7 @@ def paint(toks, syms, types):
 		elif t.k == "id":
 			if pp and toks[i - 1].s in ("#", "# ") : c = "m"
 			elif t.s in KEYWORDS: c = "k"
-			elif (t.s, t.line) in defs and t.s not in done and nxt and nxt.s in ("(", "{", ":", "<", "") : c = "f"; done.add(t.s)
+			elif (d := defs.get((t.s, t.line))) and d not in done and nxt and nxt.s in ("(", "{", ":", "<", "\n"): c = "f"; done.add(d)
 			elif t.s in TYPES or t.s in types or t.s.endswith("_t"): c = "t"
 		for j, part in enumerate(t.s.split("\n")):
 			if j: lines.append([])
