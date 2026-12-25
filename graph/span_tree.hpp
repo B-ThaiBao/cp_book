@@ -1,6 +1,19 @@
-// NOTE: In mst, all weighted edges on the path from node u to v is the minimum compare to another path in the real graph
-//       In other word, the min of max weight from u to v is the unique path in the min span tree (mst)
-// See:  https://codeforces.com/blog/entry/100666?#comment-893646
+/**
+ * SPAN TREE (Kruskal) !!!
+ *
+ * Requires: disjoint_set_size (ds/disjoint_set.hpp) and edges must have `cost`
+ *
+ * Usage: int64_t sum = 0; auto ids = build_span_tree(g, sum);
+ *  * ids: ids of edges in the min span tree (span forest if g is not connected)
+ *  * sum: total cost of these edges, must be init before because it's only added
+ *  * For max span tree: build_span_tree(g, sum, std::greater<>());
+ *
+ * NOTE: In the min span tree (mst), the max weight on the path from node u to v is the min one
+ * compared to every other path from u to v in the real graph
+ * See: https://codeforces.com/blog/entry/100666?#comment-893646
+ *
+ * Time: O(E * log(E))
+**/
 template <typename G, typename T, typename Comp = std::less<>>
 std::vector<int> build_span_tree(const G& g, T& sum_cost, const Comp& comp = Comp()) {
 	std::vector<int> order(g.edges.size());

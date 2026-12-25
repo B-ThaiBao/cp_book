@@ -2,14 +2,16 @@
  * PREFIX_TREE: Code was made by thaibao with lots of sources
  *
  * Usage:
- *   * Init the tree and call make_root: prefix_tree p(num_childs); p.make_root();
- *   * Insert: p.insert(string);
- *   * Erase: p.erase(string);
- *   * Find: p.find(string);
- *   * Count prefix: p.count_prefix(string, is_full);
- *   * Get next node: p[node][char];
+ *  * Init the tree and call make_root: prefix_tree p(num_childs); p.make_root();
+ *  * Insert: p.insert(string);
+ *  * Erase: p.erase(string);
+ *  * Find: p.find(string); (return the last node or negative value if not exist)
+ *  * Count prefix: p.count_prefix(string, is_full);
+ *  * Get next node: p[node][char];
  *
- * NOTE: You can store more information for each node by outside std::vector that you like.
+ * NOTE:
+ *  * Each char of string must be in range [0, num_childs) (i.e decrease by 'a' before).
+ *  * You can store more information for each node by outside std::vector that you like.
 **/
 struct prefix_tree_node : std::vector<int> {
 	int num_starts = 0; // number of strings that has the prefix is the string from root to this node

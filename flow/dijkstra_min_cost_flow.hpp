@@ -6,16 +6,15 @@
  * Besides that, this doesn't allow neg-cost cycle
  * 
  * Mostly inspired here:
- *   * https://www.geeksforgeeks.org/johnsons-algorithm/ (Idea)
- *   * https://codeforces.com/blog/entry/95823 (Theory)
- *   * https://jeffe.cs.illinois.edu/teaching/algorithms/notes/G-mincostflow.pdf (Paper)
- *   * https://codeforces.com/blog/entry/105658 (Theory)
- *   * https://codeforces.com/blog/entry/105658 (Theory)
- *   * https://usaco.guide/adv/min-cost-flow?lang=cpp (Theory)
- *   * https://codeforces.com/contest/1913/submission/237747038 (Implementation)
- *   * https://codeforces.com/contest/1913/submission/237769118 (Implementation)
- *   * https://codeforces.com/contest/1913/submission/237808589 (Implementation)
- *   * https://codeforces.com/contest/1913/submission/237768315 (Cancel cycle !!!)
+ *  * https://www.geeksforgeeks.org/johnsons-algorithm/ (Idea)
+ *  * https://codeforces.com/blog/entry/95823 (Theory)
+ *  * https://jeffe.cs.illinois.edu/teaching/algorithms/notes/G-mincostflow.pdf (Paper)
+ *  * https://codeforces.com/blog/entry/105658 (Theory)
+ *  * https://usaco.guide/adv/min-cost-flow?lang=cpp (Theory)
+ *  * https://codeforces.com/contest/1913/submission/237747038 (Implementation)
+ *  * https://codeforces.com/contest/1913/submission/237769118 (Implementation)
+ *  * https://codeforces.com/contest/1913/submission/237808589 (Implementation)
+ *  * https://codeforces.com/contest/1913/submission/237768315 (Cancel cycle !!!)
  * 
  * Tested on: https://open.kattis.com/problems/mincostmaxflow
 **/
@@ -228,6 +227,18 @@ struct dijkstra_min_cost_flow {
 	}
 };
 
+/**
+ * SPFA_MIN_COST_FLOW !!!
+ *
+ * Description: simpler version of dijkstra_min_cost_flow, neg-cost edges can be used directly but
+ * neg-cost cycle is still not allowed
+ *
+ * Usage:
+ *  * cost_flow_graph<flow_t, cost_t> g(N, M); then g.add_edge(u, v, cap, 0, cost);
+ *  * spfa_min_cost_flow<flow_t, cost_t> solver(N);
+ *  * solver.min_cost_max_flow(g, s, t): return {flow, cost} of max flow with min cost
+ *  * solver.min_cost(g, s, t, goal): same but stop when flow = goal (flow < goal if not enough)
+**/
 template <typename flow_t, typename cost_t>
 struct spfa_min_cost_flow {
 	static constexpr cost_t INF_COST = std::numeric_limits<cost_t>::max() >> 1;

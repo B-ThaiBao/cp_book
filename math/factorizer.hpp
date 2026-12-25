@@ -1,5 +1,23 @@
-// Copied from: https://judge.yosupo.jp/submission/189742
-// NOTE: This supports for number that fixed into "uint64_t type" (Larger type doesn't allowed)
+/**
+ * FACTORIZER !!!
+ *
+ * Copied from: https://judge.yosupo.jp/submission/189742
+ *
+ * Requires: modnum (mod/modnum.hpp) and miller_rabin (math/miller_rabin.hpp)
+ *
+ * Usage: (all functions are static, call them by factorizer::)
+ *  * linear_sieve(N) or eratos_sieve(N): prepare for all numbers <= N, optional but it makes small
+ *    numbers faster
+ *  * is_prime(x)
+ *  * factorize(x): return sorted vector of {prime, exponent}
+ *     * x <= N: O(log(x)) by using min_prime
+ *     * x <= N ^ 2: try all primes <= sqrt(x)
+ *     * Otherwise: pollard rho, about O(x ^ (1 / 4))
+ *  * merge_factor(A, B): return factors of a * b with A, B are factors of a, b
+ *  * find_divisor(factors, want_sort = false): return all divisors
+ *
+ * NOTE: This supports for number that fits into "uint64_t type" (larger type isn't allowed)
+**/
 struct factorizer {
 	static std::vector<int> min_prime;
 	static std::vector<int> primes;

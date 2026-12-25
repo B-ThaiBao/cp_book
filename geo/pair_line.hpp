@@ -1,3 +1,23 @@
+/**
+ * PAIR_LINE !!!
+ *
+ * Description: line (segment, ray) from point l[0] to point l[1]
+ *
+ * Requires: pair_point (geo/pair_point.hpp)
+ *
+ * Usage:
+ *  * pair_line<T> l(a, b); or l(x1, y1, x2, y2);
+ *  * l.dir(): vector from l[0] to l[1]
+ *  * l.on_line(p), l.on_segment(p) (including 2 ends): check whether p is on the line (segment)
+ *  * l.abs(p): distance from p to the line
+ *  * l.norm<K>(p): square of this distance in type K (should be double)
+ *  * l.coef(): return {a, b, c} of the equation a * x + b * y + c = 0
+ *  * intersect(p, l): find intersection of 2 lines (see details at this function)
+ *
+ * NOTE:
+ *  * proj and reflect are wrong now (they use cross instead of dot)
+ *  * absl doesn't compile now
+**/
 template <typename T> struct pair_line : public std::array<pair_point<T>, 2> {
 	using std::array<pair_point<T>, 2>::array;
 	template <typename P, typename Q, typename R, typename S>
@@ -76,7 +96,7 @@ template <typename T> struct pair_line : public std::array<pair_point<T>, 2> {
 	}
 
 	// NOTE: Return the fractions of intersection points (i = c[0] / c[2] and j = c[1] / c[2])
-	// If c[2] == 0, two case: c[0] == 0 --> concide, c[0] != 0 --> parallel (no intersect)
+	// If c[2] == 0, two case: c[0] == 0 -> coincide, c[0] != 0 -> parallel (no intersect)
 	// Otherwise, lines strictly intersect: p[0] + i * dir(p) or l[0] + j * dir(l)
 	// Check i, j such that: 0 <= i <= 1 (segment), 0 <= i (ray), nothing (line)
 	// For easier check, just check between c[0..2] because the result ensures that c[2] > 0

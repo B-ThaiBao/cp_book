@@ -2,12 +2,13 @@
  * SPARSE_TABLE !!!
  * 
  * Usage:
- *   - Create the table size N: sparse_table<T> st(N)
- *   - Init the value for index i: st(0, i) = ???
- *   - Build the table: st.build(...);
- *   - Get range [L, R): st.range(L, R);
- *   - Iterate range from [L, R): st.for_range(L, R, ...);
- *   - Iterate range [L, R) in the reverse order: st.for_reverse_range(L, R)
+ *  * Create the table size N: sparse_table<T> st(N)
+ *  * Init the value for index i: st(0, i) = ???
+ *  * Build the table: st.build(f) with f(p): st[p] = combine(st[p.c(0)], st[p.c(1)])
+ *  * Get range [L, R): st.range(L, R) returns 2 nodes that can overlap, so that it is just
+ *    for idempotent operations (i.e min, max, gcd, ...)
+ *  * Iterate range from [L, R): st.for_range(L, R, f) with f(p) (all nodes don't overlap)
+ *  * Iterate range [L, R) in the reverse order: st.for_reverse_range(L, R, f)
  * 
  * Example: https://codeforces.com/contest/380/submission/247837043
 **/
@@ -103,25 +104,28 @@ template <typename T> struct sparse_table {
  * Disjoint sparse table with type T and N elements provides seg_tree
  * with log_2(N) height, at each height H, exist the mid point M, that
  * can be considered as a prefix and suffix array at point M. In other
- * words, each query can be non-associative based on suffix and prefix
- * properties at the middle of range [L, R]
+ * words, each query can be non-idempotent (just need to be associative)
+ * based on suffix and prefix properties at the middle of range [L, R]
  * 
  * NOTE: This build the table based on the front from [L, M] and the
  * back from [M + 1, R]
  * 
  * Usage:
- *   Create the table and data structure in O(N * log_2(N)):
- *     disjoint_sparse_table<T> dst(A, front, back): front is add_front and
- *             back is add_back
- *     disjoint_sparse_table<T> dst(A, f): f is combine(prefix, new_node).
- *     disjoint_sparse_table<T> dst; dst.build(A, f): f is no change.
+ *  * Create the table and data structure in O(N * log_2(N)):
+ *     * disjoint_sparse_table<T> dst(N): then init the value dst(0, i) = A[i]
+ *     * dst.build(front, back): front is add_front and back is add_back
+ *        * front(h, j): dst(h, j) = combine(dst(0, j), dst(h, j + 1))
+ *        * back(h, j) : dst(h, j) = combine(dst(h, j - 1), dst(0, j))
+ *     * dst.build(f): use the same f(h, j) for both of them, f must check the
+ *       side by itself: it is back if (j >> (h - 1)) & 1, else front
+ *     * BEWARE: j can be >= N in back(h, j), so use dst(0, j) instead of A[j]
  * 
- *   Iterate thourgh the range [L, R] only in O(1):
- *     If L != R:
- *       int d = dst.depth(L, R);
- *       query = merge(dst(d, L), dst(d, R));
- *     Else:
- *       query = dst(0, L)
+ *  * Iterate through the range [L, R] only in O(1):
+ *     * If L != R:
+ *        * int d = dst.depth(L, R);
+ *        * query = merge(dst(d, L), dst(d, R));
+ *     * Else:
+ *        * query = dst(0, L)
  * 
  * Submission: https://codeforces.com/contest/380/submission/247750050
 **/
@@ -147,12 +151,12 @@ template <typename T> struct disjoint_sparse_table {
 			for (int i = half; i < N; i += range){
 				(*this)(h, i - 1) = (*this)(0, i - 1);
 				for (int j = i - 2; j >= i - half; -- j){
-					// From j + 1 --> build j
+					// From j + 1 -> build j
 					build_front(h, j);
 				}
 				(*this)(h, i) = (*this)(0, i);
 				for (int j = i + 1; j < i + half; ++ j){
-					// From j - 1 --> build j
+					// From j - 1 -> build j
 					build_back(h, j);
 				}
 			}
@@ -165,12 +169,12 @@ template <typename T> struct disjoint_sparse_table {
 			for (int i = half; i < N; i += range){
 				(*this)(h, i - 1) = (*this)(0, i - 1);
 				for (int j = i - 2; j >= i - half; -- j){
-					// From j + 1 --> build j
+					// From j + 1 -> build j
 					f(h, j);
 				}
 				(*this)(h, i) = (*this)(0, i);
 				for (int j = i + 1; j < i + half; ++ j){
-					// From j - 1 --> build j
+					// From j - 1 -> build j
 					f(h, j);
 				}
 			}

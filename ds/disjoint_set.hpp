@@ -1,9 +1,28 @@
-// NOTE: This can store more infor in each set (i.e max, min, sum, ...)
-// Furthermore, trick from: https://codeforces.com/blog/entry/75369 (dealing with queries)
-// You can store the query-index (query-form: a and b) for each node and do operations:
-//   - Merge: If two sets have the same query-index (called i) so i-th query can be answer.
-//            The remaining query-index can be merge like normal and meet in the next merging
-//   - Find_par: unchange
+/**
+ * DISJOINT_SET (DSU) !!!
+ *
+ * Usage:
+ *  * disjoint_set_size d(N): the smaller set goes under the bigger set, O(alpha(N))
+ *     * d.find_par(x): return root of the set that contains x
+ *     * d.merge(a, b): return false if a and b are already in the same set
+ *     * d.size(x): size of the set that contains x, d.size(): number of sets
+ *  * disjoint_set_ancestor d(N): same but root of b always goes under root of a, O(log(N))
+ *  * bipartite_graph g(N): check whether each component is bipartite after g.add_edge(a, b)
+ *
+ * This can store more info in each set (i.e max, min, sum, ...):
+ *  * d.merge(a, b, f): call f(x, y) right before root y goes under root x
+ *  * d.find_par(x, get): call get(par, v) for each node v on the path (nodes near root go first)
+ *    before linking v to root directly (i.e dist[v] += dist[par] to get dist from v to root)
+ *  * d.merge(a, b, get, f): use get to find root of a and b, then use f to merge them
+ *
+ * Furthermore, trick from: https://codeforces.com/blog/entry/75369 (dealing with queries)
+ * You can store the query-index (query-form: a and b) for each node and do operations:
+ *  * Merge: If two sets have the same query-index (called i) so i-th query can be answered.
+ *    The remaining query-index can be merged like normal and meet in the next merging
+ *  * Find_par: no change
+ *
+ * NOTE: bipartite_graph is wrong now if there's an even cycle (like 0 - 1 - 2 - 3 - 0)
+**/
 struct disjoint_set_size {
 	int N;
 	std::vector<int> data;
@@ -68,9 +87,9 @@ struct disjoint_set_size {
 
 struct bipartite_graph : public disjoint_set_size {
 	/**
-	 * TODO: Try to keep the bipartite of components
+	 * NOTE: Check whether each component is bipartite
 	 * by using disjoint set and based on the property:
-	 *  The bipartite graph doesn't allow odd cycle !!!
+	 *  * The bipartite graph doesn't allow odd cycle !!!
 	**/
 	using disjoint_set_size::data;
 	std::vector<bool> is;

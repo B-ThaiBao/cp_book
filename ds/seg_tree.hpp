@@ -2,33 +2,35 @@
  * SEG_TREE
  *
  * Description: The fundamental ideas are that we decompose any range into O(log n)
- *  nodes of the tree, and you can use pass a callback to many iterator methods to
- *  iterate over that subset or their parents.
+ * nodes of the tree, and you can pass a callback to many iterator methods to
+ * iterate over that subset or their parents.
  * Copied code from: https://codeforces.com/contest/1916/submission/239673725
  *
  * Usage:
- *  For point_t p (node number on tree):
- *   * Get children: p.c(0), p.c(1)
- *   * For all nodes which range's node contain range's p and iterate up to root: for_ancestor_up
- *   * Same but iterate from root to leaf: for_ancestor_down
+ *  * For point_t p (node number on tree):
+ *     * Get children: p.c(0), p.c(1)
+ *     * For all ancestors of p (not include p) and iterate up to root: for_ancestor_up
+ *     * Same but iterate from root down to p: for_ancestor_down
+ *     * For p and all its ancestors, iterate up to root: for_each
  *
- *  For range_t r (multiple nodes on tree that represent the range in array):
- *   * Iterate decomposed range in each nodes and from left to right: for_range
- *   * Same but end function when condition is true: for_range_with_condition
- *   * Same but from right to left: for_reverse_range
- *   * And also end with true condition: for_reverse_range_with_condition
- *   * Iterate over the range from outside - in: for_each or for_each_with_side
+ *  * For range_t r (multiple nodes on tree that represent the range in array):
+ *     * Iterate decomposed range in each nodes and from left to right: for_range
+ *     * Same but end function when condition is true: for_range_with_condition
+ *       (return the node that satisfies the condition, or - 1 if not exist)
+ *     * Same but from right to left: for_reverse_range
+ *     * And also end with true condition: for_reverse_range_with_condition
+ *     * Iterate over the range from outside - in: for_each or for_each_with_side
  *
- *   * Iterate up all ancestors of all decomposed nodes: for_ancestor_up
- *   * Same but iterate down: for_ancestor_down
+ *     * Iterate up all ancestors of all decomposed nodes: for_ancestor_up
+ *     * Same but iterate down: for_ancestor_down
  *
- *  Based on node distribution, we have two type of tree:
- *   * in_order_tree: normal tree but compressed to fit into 2 * N nodes
- *   * circular_tree: weird tree but really fast (based on Codeforce blog)
+ *  * Based on node distribution, we have two types of tree:
+ *     * in_order_tree: normal tree but compressed to fit into 2 * N nodes
+ *     * circular_tree: weird tree but really fast (based on Codeforces blog)
  *
- * More deatail usages:
- *  Make a function update for internal nodes in tree: auto update = ...
- *  Make a function downdate for internal nodes in tree (lazy propagation): auto downdate = ...
+ * More detailed usages:
+ *  * Make a function update for internal nodes in tree: auto update = ...
+ *  * Make a function downdate for internal nodes in tree (lazy propagation): auto downdate = ...
  *
  * With point_update/range_query:
  *  * Update at index i:
@@ -42,35 +44,37 @@
  *
  * With range_update/point_query:
  *  * Update range [L, R):
- *     seg_tree::range_t r = seg.range(L, R);
+ *     seg_tree::range_t rng = seg.range(L, R);
  *     ** Update at some nodes lazily (i.e rng.for_range(...)) **
  *
  *  * Get query at index i:
  *     seg_tree::point_t pt = seg.point(i);
- *     ** Go up to root and get info from internal nodes **
+ *     ** Go up to root and get info from leaf and its ancestors (i.e pt.for_each(...)) **
  *
  * With range_update/range_query (lazy propagation):
  *  * Update range [L, R):
  *     seg_tree::range_t rng = seg.range(L, R);
  *     rng.for_ancestor_down(downdate);
- *     ** Iterate all internal nodes inside range and update it **
+ *     ** Iterate all decomposed nodes of range and update them (i.e rng.for_each(...)) **
  *     rng.for_ancestor_up(update);
  *
  *  * Get query in range [L, R):
  *     seg_tree::range_t rng = seg.range(L, R);
  *     rng.for_ancestor_down(downdate);
- *     ** Iterate all internal nodes inside range and get infor it **
+ *     ** Iterate all decomposed nodes of range and get info from them (i.e rng.for_range(...)) **
  *
- * For binary_search on the seg_tree in O(log_2(N)):
+ * For binary_search on the seg_tree in O(log_2(N))
+ * (find the first index in [L, R) that satisfies check_point):
  *  seg_tree::range_t rng = seg.range(L, R);
- *  seg_tree::point_t pt = rng.for_range_with_condition(...);
+ *  rng.for_ancestor_down(downdate);
+ *  seg_tree::point_t pt = rng.for_range_with_condition(check_point);
  *  if (pt == -1) return -1;
- *  if (seg.is_leaf(pt)) return pt;
+ *  if (seg.is_leaf(pt)) return seg.leaf_index(pt);
  *
- *  downdate(pt); // very important, if not this node can node downdate anything
+ *  downdate(pt); // very important, because for_descendant starts checking from children of pt
  *  int idx = seg.for_descendant(pt, [&](seg_tree::point_t p) {
- *      if (seg.is_leaf(p)) downdate(p);
- *      check_point(p);
+ *      if (!seg.is_leaf(p)) downdate(p);
+ *      return check_point(p);
  *  });
 **/
 namespace seg_tree {
@@ -158,7 +162,7 @@ struct range_t {
 	}
 
 	// Iterate over the range from left to right.
-	//    Calls f(point_t)
+	// Calls f(point_t)
 	template <typename F> void for_range(const F& f) const {
 		int anc_depth = floor_log_2((a - 1) ^ b);
 		int anc_msk = (1 << anc_depth) - 1;
@@ -174,7 +178,7 @@ struct range_t {
 	}
 
 	// Iterate over the range from right to left.
-	//    Calls f(point_t)
+	// Calls f(point_t)
 	template <typename F> point_t for_reverse_range_with_condition(const F& f) const {
 		int anc_depth = floor_log_2((a - 1) ^ b);
 		int anc_msk = (1 << anc_depth) - 1;
@@ -191,7 +195,7 @@ struct range_t {
 	}
 
 	// Iterate over the range from left to right.
-	//    Calls f(point_t)
+	// Calls f(point_t)
 	template <typename F> point_t for_range_with_condition(const F& f) const {
 		int anc_depth = floor_log_2((a - 1) ^ b);
 		int anc_msk = (1 << anc_depth) - 1;
@@ -208,7 +212,7 @@ struct range_t {
 	}
 
 	// Iterate over the range from right to left.
-	//    Calls f(point_t)
+	// Calls f(point_t)
 	template <typename F> void for_reverse_range(const F& f) const {
 		int anc_depth = floor_log_2((a - 1) ^ b);
 		int anc_msk = (1 << anc_depth) - 1;

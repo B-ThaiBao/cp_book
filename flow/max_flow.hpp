@@ -1,4 +1,15 @@
-// Time: O(V ^ 2 * E)
+/**
+ * DINIC_MAX_FLOW !!!
+ *
+ * Usage:
+ *  * flow_graph<flow_t> g(N, M); then g.add_edge(u, v, cap);
+ *  * dinic_max_flow<flow_t> solver(N);
+ *  * solver.max_flow(g, s, t): return max flow from s to t, flow of each edge is saved in g
+ *  * solver.min_cut(g): return side of each node (0: with s, 1: with t), call it after max_flow
+ *     * Edge e is in the min cut if !side[e.from] && side[e.to]
+ *
+ * Time: O(V ^ 2 * E)
+**/
 template <typename flow_t> struct dinic_max_flow {
 	std::vector<int> ptr;
 	// Assume that network layer is a tree with root is sink
@@ -84,18 +95,28 @@ template <typename flow_t> struct dinic_max_flow {
 		}
 		return res;
 		// Return a side of each node
-		// res[u] = 0 if u on the left partition (can reachable from source)
-		// res[u] = 1 on the contrast case
-		// For edge e, if res[e.from] != res[e.to] --> e is the cut
+		// res[u] = 1 if u on the right partition (can reach sink in the residual graph)
+		// res[u] = 0 on the contrast case (on the left partition with source)
+		// For edge e, if !res[e.from] && res[e.to] -> e is the cut
 	}
 };
 
-// Don't know why it works, just copied from:
-//   https://github.com/koosaga/olympiad/blob/master/Library/codes/combinatorial_optimization/flow.cpp
-// Tested: https://loj.ac/s/2083847
-// flow_t = double may be give wrong flow (never check it !!!)
-// Time: O(V ^ 2 * sqrt(E))
-// Just use when dinic gives TLE
+/**
+ * HLPP_MAX_FLOW (Highest Label Preflow Push) !!!
+ *
+ * Don't know why it works, just copied from:
+ *  * https://github.com/koosaga/olympiad/blob/master/Library/codes/combinatorial_optimization/flow.cpp
+ *
+ * Tested: https://loj.ac/s/2083847
+ *
+ * Usage: same as dinic_max_flow, just use it when dinic gives TLE
+ *
+ * NOTE:
+ *  * flow_t = double may give wrong flow (never check it !!!)
+ *  * Must call solver.init(N) before running max_flow again
+ *
+ * Time: O(V ^ 2 * sqrt(E))
+**/
 template <typename flow_t> struct hlpp_max_flow {
 	std::vector<int> lst;
 	std::vector<flow_t> excess;
@@ -265,8 +286,8 @@ template <typename flow_t> struct hlpp_max_flow {
 		}
 		return res;
 		// Return a side of each node
-		// res[u] = 0 if u on the left partition (can reachable from source)
-		// res[u] = 1 on the contrast case
-		// For edge e, if res[e.from] != res[e.to] --> e is the cut
+		// res[u] = 0 if u on the left partition (with source)
+		// res[u] = 1 if u on the right partition (with sink)
+		// For edge e, if !res[e.from] && res[e.to] -> e is the cut
 	}
 };

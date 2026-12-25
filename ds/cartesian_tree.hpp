@@ -2,10 +2,10 @@
  * CARTESIAN TREE !!
  *
  * Return par of nodes in cartesian tree by principles:
- *   * Leftmost min tree : std::less<>
- *   * Rightmost min tree: std::less_equal<>
- *   * Leftmost max tree : std::greater<>
- *   * Rightmost max tree: std::greater_equal<>
+ *  * Leftmost min tree : std::less<>
+ *  * Rightmost min tree: std::less_equal<>
+ *  * Leftmost max tree : std::greater<>
+ *  * Rightmost max tree: std::greater_equal<>
 **/
 template <typename Vector, typename Comp = std::less<>>
 static inline std::vector<int> build_cartesian_tree(const Vector& A, Comp comp = Comp()) {

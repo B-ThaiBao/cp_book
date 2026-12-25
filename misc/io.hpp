@@ -1,4 +1,21 @@
-// Copied from: https://codeforces.com/blog/entry/126390?#comment-1122074
+/**
+ * FAST IO !!!
+ *
+ * Copied from: https://codeforces.com/blog/entry/126390?#comment-1122074
+ *
+ * Usage: just include this file, then use std::cin and std::cout like normal
+ *  * Supports integers, char, string, pair, tuple and containers (vector, array, ...)
+ *     * Read a container: resize it before std::cin >> a
+ *     * Print a container: elements are separated by space (newline if they are also containers)
+ *  * Output is kept in a buffer until the buffer is full, the program ends or std::cout.flush()
+ *
+ * NOTE:
+ *  * Can't use for interactive problems, reading waits until the buffer is full or the input ends
+ *  * Doesn't support double, __int128, std::endl, std::getline and while (std::cin >> x)
+ *  * std::cin >> c (char) doesn't skip spaces
+ *  * The min value of int and int64_t is printed wrong now (-0)
+ *  * Don't use it with scanf, printf
+**/
 namespace std {
 
 struct IOPre {

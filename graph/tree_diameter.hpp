@@ -2,12 +2,13 @@
  * TREE DIAMETER !!
  *
  * Usage:
- *   * Return pair of two nodes {x, y} that are farthest from each other (diameter).
- *   * After bfs() called, we receive the rooted tree at x with dist, pe
+ *  * Return pair of two nodes {x, y} that are farthest from each other (diameter).
+ *  * After bfs() called, we receive the rooted tree at x with dist, pe
  *
  * Properties of diameter:
- *   * The farthest node from each node is one end of the diameter
- *   * The height of each component is smaller than the distance to the closest end of the diameter
+ *  * The farthest node from each node is one end of the diameter
+ *  * The height of each component hanging on a node of the diameter is not greater than the
+ *    distance from that node to the closest end of the diameter
 **/
 template <typename T> struct tree_diameter {
 	std::vector<T> dist;

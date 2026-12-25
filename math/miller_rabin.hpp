@@ -1,5 +1,15 @@
-// NOTE: This supports checking prime or not for single numbers
-// If for multiple checking, please use another ways (i.e Eratosthenes sieve, ...)
+/**
+ * MILLER_RABIN !!!
+ *
+ * Requires: modnum (mod/modnum.hpp)
+ *
+ * Usage: miller_rabin::is_prime(N), always right for all numbers that fit into uint64_t
+ *
+ * NOTE: This supports checking prime or not for single numbers
+ * If for multiple checking, please use another ways (i.e Eratosthenes sieve, ...)
+ *
+ * Time: O(log(N))
+**/
 namespace miller_rabin {
 
 template <typename T> struct miller_rabin_mod {

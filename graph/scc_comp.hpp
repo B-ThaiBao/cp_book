@@ -1,3 +1,17 @@
+/**
+ * SCC_COMP (Strongly Connected Components) !!!
+ *
+ * Usage: int cnt; auto c = scc_comp(g, cnt); with g is a directed graph
+ *  * cnt: number of components
+ *  * c[i]: component of node i (0 <= c[i] < cnt)
+ *     * c[i] == c[j]: i and j are in the same component
+ *     * c[i] <= c[j] for every edge i -> j
+ *
+ * NOTE: Consider the condensation graph (each component is a node), the topo_sort of that graph
+ * is: 0 1 2 ... (cnt - 1)
+ *
+ * Time: O(V + E)
+**/
 template <typename T> std::vector<int> scc_comp(const T& g, int& cnt) {
 	std::vector<int> low(g.V, - 1), dfn(g.V, - 1), c(g.V, - 1);
 	std::vector<int> stk; stk.reserve(g.V);
@@ -33,8 +47,4 @@ template <typename T> std::vector<int> scc_comp(const T& g, int& cnt) {
 	}
 	for (auto& x : c) x = cnt - 1 - x;
 	return c;
-	// c[i] <= c[j] for every edge i -> j
-	// c[i] == c[j]: i and j are in same_comp
-	// NOTE: Consider c[i] is condensation graph, the topo_sort of
-	// that graph is: 0 1 2 ... (cnt - 1)
 }

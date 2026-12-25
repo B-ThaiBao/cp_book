@@ -1,7 +1,27 @@
+/**
+ * RADIX_HEAP !!!
+ *
+ * Idea: https://www.giaithuatlaptrinh.com/?tag=radix-heap
+ * Code was copied from: https://people.ksp.sk/~kuko/ds/mat/radix-heap.pdf
+ *
+ * Description: min heap of pairs {key, val}, faster than std::priority_queue but a new key can't be
+ * smaller than the last min, so just apply for dijkstra algorithm
+ *
+ * Usage:
+ *  * radix_heap<key_t, val_t> H; with key_t is int or int64_t
+ *  * H.push({key, val}) or H.emplace(key, val)
+ *  * H.top(): return the pair with min key
+ *  * H.pop(): remove the pair with min key and also return it
+ *  * dijkstra_radix_heap<T>(g, s, pe): return dist, dist[v] is the shortest distance from s to v
+ *     * Edges must have `cost` (non-neg integer), T is type of dist (int or int64_t)
+ *     * dist[v] = numeric_limits<T>::max() if there's no path from s to v
+ *     * pe[v]: id of the last edge on the path from s to v, - 1 if v = s or there's no path
+ *
+ * NOTE: A new key must be >= the last key that top() or pop() returned (>= 0 at the beginning)
+ *
+ * Time: O(1) for push, amortized O(log(max key)) for pop
+**/
 template <typename key_t, typename val_t> struct radix_heap {
-	// Idea: https://www.giaithuatlaptrinh.com/?tag=radix-heap
-	// Code was copied from: https://people.ksp.sk/~kuko/ds/mat/radix-heap.pdf
-	// Just apply for dijkstra algorithm
 	static_assert(std::is_integral<key_t>::value, "only integers supported");
 	static constexpr int32_t bit = sizeof(key_t) << 3;
 	std::array<std::vector<std::pair<key_t, val_t>>, bit> data;

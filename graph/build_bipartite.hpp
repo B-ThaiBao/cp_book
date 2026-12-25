@@ -1,3 +1,12 @@
+/**
+ * BUILD_BIPARTITE !!!
+ *
+ * Usage: auto side = build_bipartite(g); with g is an undirected graph
+ *  * side[u]: partition of node u (0 or 1), 2 ends of each edge are in different partitions
+ *  * side.empty(): g is not bipartite (there's an odd cycle)
+ *
+ * Time: O(V + E)
+**/
 template <typename T> std::vector<int8_t> build_bipartite(const T& g) {
 	const auto& N = g.V;
 	std::vector<int8_t> side(N, 2);

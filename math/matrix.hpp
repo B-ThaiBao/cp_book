@@ -1,3 +1,19 @@
+/**
+ * MATRIX !!!
+ *
+ * Description: matrix with fixed size (known at compile time)
+ *
+ * Usage:
+ *  * matrix<T, 2, 3> a = {1, 2, 3, 4, 5, 6}; -> 2 rows: (1, 2, 3) and (4, 5, 6)
+ *  * matrix<T, 2, 3> a(0); -> fill all elements with 0 (without (0), elements are garbage)
+ *  * a(i, j) or a[{i, j}]: element at row i, column j (0-indexed)
+ *  * a + b, a - b, a * b: same as math, but a / b just divides each pair of elements
+ *  * a + t, a - t (t is a number): just for the main diagonal (add t * identity matrix)
+ *  * a * t, a / t (t is a number): for all elements
+ *  * bin_pow(a, k): a ^ k in O(N ^ 3 * log(k)), just for square matrix and k >= 0
+ *
+ * NOTE: tranpose is wrong now if the matrix isn't square
+**/
 template <typename T, const size_t row_t, const size_t col_t>
 struct matrix : public std::array<T, row_t * col_t> {
 	using std::array<T, row_t * col_t>::array;

@@ -1,13 +1,15 @@
 /**
  * MINKOWSKI SUM !!
  *
- * Return minkowski sum of two convex polygons A and B with the given point
+ * Return minkowski sum of two convex polygons A and B (ccw order) with the starting vertices A[i], B[j]
  *
  * NOTE:
- *  * num_points = num_edge_vectors = tot all distinct vectors in all polygons (multiple)
- *  * The result polygon is start based on the principle of given point such as
+ *  * num_points = num_edge_vectors = tot all distinct directions of edges in A and B
+ *    (edges with the same direction are merged into one edge)
+ *  * A[i] and B[j] must be chosen by the same principle such as both of them are
  *    top leftmost, top rightmost, bottom leftmost, bottom rightmost, ...
- *  * Every vertex of minkowski sum is sum of vertices of A and B and vice versa
+ *     * The result polygon also starts with that vertex (A[i] + B[j])
+ *  * Every vertex of minkowski sum is sum of a vertex of A and a vertex of B (not vice versa)
 **/
 template <typename T, typename P> static inline auto minkowski_sum(const T& A, const P& B, int i, int j) {
 	int a = 0, b = 0;

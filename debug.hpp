@@ -1,6 +1,23 @@
 #pragma once
 #include <bits/stdc++.h>
 
+/**
+ * DEBUG !!!
+ *
+ * Description: print names and values of variables to std::cerr, just use it when testing locally
+ *
+ * Usage:
+ *  * debug(a, b): print "Line 5: [a, b] = [1, {1,2}]"
+ *     * Supports numbers, bool, char, string, pair, stack, queue, priority_queue and everything
+ *       that can be iterated by for loop (vector, map, array, ...), they can be nested
+ *     * For your own struct: add friend void __print(const your_struct& x) into it
+ *  * benchmark("name", [&]() { ... }): print how long this lambda runs (in ns)
+ *
+ * NOTE:
+ *  * Define DEBUG before including this file to turn debug(...) off
+ *  * debug(...) contains 2 statements -> always put it in {} after if, for, while
+ *  * std::tuple is not supported now (declared but not defined -> link error)
+**/
 void __print(short x) { std::cerr << x; }
 void __print(int x) { std::cerr << x; }
 void __print(long x) { std::cerr << x; }

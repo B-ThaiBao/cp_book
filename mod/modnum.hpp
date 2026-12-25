@@ -1,6 +1,23 @@
-// NOTE: This doesn't support montgometry multiplication (quite slow if you don't apply it lazily)
-// If time limit is strict, copy from here (if you want):
-//            https://github.com/NyaanNyaan/library/blob/master/modint/montgomery-modint.hpp
+/**
+ * MODNUM !!!
+ *
+ * Usage:
+ *  * Mod is a constant: using num = modnum<constant<int, MOD>, naive_multiplier<int>>;
+ *  * Mod is read from input: using num = modnum<inconstant<int>, barrett_multiplier<int>>;
+ *     * Call inconstant<int>::set_value(mod) before using num
+ *     * All modnum<inconstant<int>, ...> have the same mod
+ *  * num x = 5; then use + - * / like normal, int and int64_t are converted automatically
+ *     * x / y: gcd(y, mod) must be 1, O(log(mod))
+ *  * x(): return the value in [0, mod)
+ *  * bin_pow(x, k): return x ^ k with k >= 0
+ *
+ * NOTE:
+ *  * Just use signed types (int, int64_t), + and - are wrong with unsigned types
+ *  * For int64_t, use barrett_multiplier because naive_multiplier is wrong if mod is large (~ 1e18)
+ *  * This doesn't support montgometry multiplication (quite slow if you don't apply it lazily)
+ *    If time limit is strict, copy from here (if you want):
+ *     * https://github.com/NyaanNyaan/library/blob/master/modint/montgomery-modint.hpp
+**/
 template <typename T, const T num> struct constant {
 	using value_type = T;
 	static constexpr value_type value = num;

@@ -1,3 +1,18 @@
+/**
+ * EULERIAN PATH !!!
+ *
+ * Description: find a path that goes through each edge exactly 1 time (digraph or undigraph)
+ *
+ * Usage: auto [root, path] = find_eulerian_path(g);
+ *  * root: the first node of path, - 1 if there's no such path
+ *  * path: ids of all edges in the order of path
+ *     * To get the nodes: start from v = root, then v = g(v, id) for each id in path
+ *     * It's a cycle if the last node is also root
+ *
+ * NOTE: is_ignore is not checked here, so condi_undigraph and condi_digraph still use all edges
+ *
+ * Time: O(V + E)
+**/
 template <typename G> static inline std::pair<int, std::vector<int>> find_eulerian_path(const G& g) {
 	std::vector<std::array<int, 2>> deg(g.V);
 	int num_edges = int(g.edges.size());

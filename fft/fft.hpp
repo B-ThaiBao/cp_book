@@ -6,26 +6,26 @@
  * Applications: https://www.informatika.bg/resources/StringMatchingWithFFT.pdf
  *
  * Usage:
- *  Everything has been wrapped in several following classes:
- *   * naive_multiplier<T>
- *   * fft_complex_multiplier<T>
- *   * fft_complex_double_multiplier<T>
- *   * fft_mod_multiplier<T>
- *   * fft_numeric_multiplier<T> (NTT) !!!
- *   * multiply_inverser<T, multiplier>
- *   * fft_numeric_inverser<T>
+ *  * Everything has been wrapped in several following classes:
+ *     * naive_multiplier<T>
+ *     * fft_complex_multiplier<T>
+ *     * fft_complex_double_multiplier<T>
+ *     * fft_complex_mod_multiplier<T>
+ *     * fft_numeric_multiplier<T> (NTT) !!!
+ *     * multiply_inverser<T, multiplier>
+ *     * fft_numeric_inverser<T>
  *
- *  Also, please call it though the following functions:
- *   * naive_multiply(a, b)
- *   * fft_complex_multiply(a, b)
- *   * fft_complex_double_multiply(a, b)
- *   * fft_complex_mod_multiply(a, b)
- *   * fft_numeric_multiply(a, b)
- *   * naive_inverse(a)
- *   * fft_complex_inverse(a)
- *   * fft_complex_double_inverse(a)
- *   * fft_complex_mod_inverse(a)
- *   * fft_numeric_inverse(a)
+ *  * Also, please call it through the following functions (T is value type of the result):
+ *     * naive_multiply<T>(a, b)
+ *     * fft_complex_multiply<T>(a, b)
+ *     * fft_complex_double_multiply<T>(a, b)
+ *     * fft_complex_mod_multiply<T>(a, b)
+ *     * fft_numeric_multiply<T>(a, b)
+ *     * naive_inverse<T>(a)
+ *     * fft_complex_inverse<T>(a)
+ *     * fft_complex_double_inverse<T>(a)
+ *     * fft_complex_mod_inverse<T>(a)
+ *     * fft_numeric_inverse<T>(a)
 **/
 namespace fft {
 

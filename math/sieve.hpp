@@ -1,3 +1,18 @@
+/**
+ * SIEVE !!!
+ *
+ * Usage:
+ *  * auto p = eratos_sieve(N); -> p[i] = true if i is prime (0 <= i < N), N must be >= 2
+ *  * auto primes = block_sieve(K); -> all primes < K, the fastest one here
+ *  * linear_sieve ls(N);
+ *     * ls[i]: the smallest prime factor of i (2 <= i < N) -> factorize i in O(log(i))
+ *     * ls.primes: all primes < N
+ *  * range_sieve<T> rs(L, R); -> rs.is_prime(x) for x in [L, R)
+ *
+ * NOTE: range_sieve is wrong now, composite numbers are also marked as prime
+ *
+ * Time: O(N) for linear_sieve, O(N * log(log(N))) for the others
+**/
 std::vector<bool> eratos_sieve(const int& N) {
 	std::vector<bool> p(N, true);
 	p[0] = p[1] = false;

@@ -11,23 +11,23 @@
  *  * idx[u]: index of u in order
  *  * end[u]: last (max) index of all descendants of u in span trees
  *  * sz[u]: num of all descendants of u and u in span trees
- *  * root[u]: root of subtree that u belongs to in span trees
+ *  * root[u]: root of the span tree that u belongs to
  *  * depth[u]: depth of u in span trees
- *  * min_depth[u]: min depth of all descendants of u using only 1 back edge in span trees
+ *  * min_depth[u]: min depth that u and all its descendants can reach by using at most 1 back edge
  *
  * Usage:
  *  * Init: dfs_span_forest dfs(N);
  *  * DFS from node u to build span tree: dfs.dfs(g, u);
  *  * Find cutpoint (return lst where lst[u] == true): dfs.find_cutpoint(g)
- *  * Find brigde (return lst where lst[u] == true): dfs.find_bridge(g)
+ *  * Find bridge (return lst where lst[id] == true with id of edge): dfs.find_bridge(g)
  *  * Build bridge tree: dfs.build_bridge_tree(g, cnt);
  *     * Bridge tree: a tree with only bridge edges, no loops and
- *                    we merge other edges into nodes in this tree
+ *       we merge other edges into nodes in this tree
  *     * Return vector that each vertex assign to a specific node (vertex[id] = block_id)
  *     * Details: https://tanujkhattar.wordpress.com/2016/01/10/the-bridge-tree-of-a-graph/
  *  * Build block cut tree: dfs.build_block_cut_tree(g, cnt);
  *     * Block cut tree: a tree with only cutpoint and biconnected components that were
- *                       merged into blocks
+ *       merged into blocks
  *     * Return vector that each edge assign to a specific block (edge[id] = block_id)
  *     * Details: https://en.wikipedia.org/wiki/Biconnected_component#Block-cut_tree
 **/
@@ -116,7 +116,7 @@ struct dfs_span_forest {
 
 	template <typename G>
 	bool is_back_edge(const G& g, const int& id, const int& u) const {
-		// TODO: wheter id is backedge from u to ancestor (not to par[u])
+		// TODO: whether id is backedge from u to ancestor (not the span edge pe[u])
 		// This is useful to find the cycle
 		int v = g(u, id);
 		return id != pe[u] && is_ancestor(v, u);
@@ -173,9 +173,9 @@ struct dfs_span_forest {
 		}
 	}
 
-	// NOTE: This returns id (on each vertex) of biconnected components
-	// In each component, we doesn't allow any brigde edges
-	// ==> All edges in biconnect_compe are brigdes in the original graph 
+	// NOTE: This returns id (on each vertex) of 2-edge-connected components
+	// In each component, we don't allow any bridge edges
+	// -> All edges between 2 different components are bridges in the original graph
 	template <typename G> std::vector<int> build_bridge_tree(const G& g, int& cnt) const {
 		std::vector<int> vertex_comp(g.V);
 		cnt = 0;
@@ -187,8 +187,9 @@ struct dfs_span_forest {
 	}
 
 	// NOTE: This returns id (on each edges) of biconnected components
-	// In each component, we doesn't allow any cutpoint
-	// If each component shrinked into a node and attach with shared vertices is cutpoint
+	// In each component, we don't allow any cutpoint
+	// If each component is shrunk into a node and attached with its cutpoints (shared vertices)
+	// -> We have the block cut tree
 	template <typename G> std::vector<int> build_block_cut_tree(const G& g, int& cnt) const {
 		std::vector<int> vertex_comp(g.V);
 		cnt = 0;
@@ -213,6 +214,21 @@ struct dfs_span_forest {
 	}
 };
 
+/**
+ * BFS SPAN FOREST !!!
+ *
+ * Attributes: par, pe, root, depth are the same as dfs_span_forest
+ *  * depth[u] is also the shortest distance (number of edges) from root[u] to u, - 1 if u is not
+ *    visited
+ *
+ * Usage:
+ *  * Init: bfs_span_forest bfs(N);
+ *  * BFS from node u: bfs.bfs(g, u);
+ *  * BFS from many nodes at the same time: bfs.bfs(g, roots); with roots is std::vector<int>
+ *  * BFS for the whole graph: bfs.bfs(g);
+ *
+ * NOTE: Each root is pushed into order 2 times now
+**/
 struct bfs_span_forest {
 	std::vector<int> par;
 	std::vector<int> pe;

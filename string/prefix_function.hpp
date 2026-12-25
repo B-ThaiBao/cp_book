@@ -1,6 +1,7 @@
 /**
- * NOTE: The suffix match with the prefix at position i is p[i - 1], p[p[i - 1] - 1], ...
- *                (this is on the decreasing order of the length)
+ * NOTE: With substring S[0 ... i) (length i), length of all its suffixes that match with
+ * the prefix of S is p[i - 1], p[p[i - 1] - 1], ... until 0
+ * (this is on the decreasing order of the length)
 **/
 struct prefix_function : public std::vector<int> {
 	using std::vector<int>::vector;
@@ -62,17 +63,17 @@ int compress_prefix(const Prefix& pi, int N = - 1) {
 
 /**
  * PREFIX AUTOMATON:
- *   Make a huge contribution on DP problems.
- *   Solving DP problems, you want to add new char into string ==> you want to care about the
- *   suffix so KMP state is very powerful.
+ *  * Make a huge contribution on DP problems.
+ *  * Solving DP problems, you want to add new char into string -> you want to care about the
+ *    suffix so KMP state is very powerful.
  * 
- *   Details, when you add character into a string and you know the KMP state of before ==>
- *   you can know the KMP state of this position.
- *   KMP state is a longest suffix of this string that also the prefix of other string.
+ *  * Details, when you add character into a string and you know the KMP state of before -> you
+ *    can know the KMP state of this position.
+ *  * KMP state is a longest suffix of this string that also the prefix of other string.
  * 
- *   For more details, you can look at this solution:
- *     *  https://lqdoj.edu.vn/submission/2811916
- *     *  https://codeforces.com/contest/808/submission/221319609
+ *  * For more details, you can look at this solution:
+ *     * https://lqdoj.edu.vn/submission/2811916
+ *     * https://codeforces.com/contest/808/submission/221319609
 **/
 template <typename T, typename F = std::function<int(const T&)>>
 struct prefix_automaton : public std::vector<int> {

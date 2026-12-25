@@ -1,5 +1,23 @@
 #include <ext/pb_ds/assoc_container.hpp>
 
+/**
+ * HASH_MAP !!!
+ *
+ * Description: hash table based on gp_hash_table of pb_ds, faster than std::unordered_map and hard
+ * to be hacked because splitmix64_hash is random by clock
+ *
+ * Usage:
+ *  * hash_map<K, V> mp; hash_set<K> s; (K must be convertible to uint64_t: int, int64_t, char, ...)
+ *  * mp[k], mp.insert({k, v}), mp.erase(k), mp.size(), mp.clear() are the same as std
+ *  * Check whether k exists: mp.find(k) != mp.end() (there are no count and contains)
+ *  * For other types of K (pair, string, ...), pass your own hash:
+ *     struct pair_hash {
+ *         size_t operator () (const std::pair<int, int>& p) const {
+ *             return splitmix64_hash()(uint64_t(p.first) << 32 ^ p.second);
+ *         }
+ *     };
+ *     hash_map<std::pair<int, int>, int, pair_hash> cnt;
+**/
 struct splitmix64_hash {
 	static uint64_t splitmix64(uint64_t x) {
 		// http://xorshift.di.unimi.it/splitmix64.c

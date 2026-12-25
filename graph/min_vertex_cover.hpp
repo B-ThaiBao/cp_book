@@ -1,15 +1,15 @@
 /**
- * Copied from KATCL (Thanks)
+ * Copied from KACTL (Thanks)
  * 
  * Author: Johan Sannemo, Simon Lindholm
  * Date: 2016-12-15
  * License: CC0
  * 
  * Description: Finds a minimum vertex cover in a bipartite graph.
- *  The size is the same as the size of a maximum matching, and
- *  the complement is a maximum independent set.
+ * The size is the same as the size of a maximum matching, and
+ * the complement is a maximum independent set.
  * 
- * Status: stress-tested
+ * Status: stress-tested (for the original version of KACTL)
 **/
 template <typename G, typename Matching>
 std::array<std::vector<int>, 2> min_vertex_cover(const G& g, const Matching& mat) {

@@ -1,3 +1,19 @@
+/**
+ * TENSOR !!!
+ *
+ * Description: array with NDIMS dimensions, size of each dimension can be read from input and all
+ * elements are in 1 block of memory
+ *
+ * Usage:
+ *  * std::tensor<T, 3> t({A, B, C}, val); -> fill with val (default is T())
+ *  * t.assign({A, B, C}, val): change the shape and fill again
+ *  * t[{i, j, k}]: get 1 element
+ *  * t[i]: view of the remaining dimensions, it isn't a copy so changing it also changes t
+ *     * *t[i][j][k] is the same as t[{i, j, k}]
+ *     * t must be alive while using its views
+ *
+ * NOTE: Index is only checked in debug mode (_GLIBCXX_DEBUG)
+**/
 namespace std {
 
 template <typename T, const int NDIMS> struct tensor_view {

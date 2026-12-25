@@ -1,3 +1,19 @@
+/**
+ * INDEXED_SET !!!
+ *
+ * Description: set of integers in [0, N) based on 64-ary tree of bits, much faster than std::set
+ * because each operation is only O(log_64(N))
+ *
+ * Usage:
+ *  * indexed_set s(N); -> empty set
+ *  * indexed_set s(N, f); -> set of all i in [0, N) such that f(i) = true
+ *  * s.insert(i), s.erase(i), s.find(i) (return true if i is in the set)
+ *  * s.find_next(i): return the smallest element >= i, N if not exist
+ *  * s.find_prev(i): return the largest element <= i, - 1 if not exist
+ *  * s.for_each(L, R, f): call f(x) for each element x in [L, R) in increasing order
+ *
+ * NOTE: Just build 1 time for each indexed_set, build doesn't clear the old data
+**/
 struct indexed_set {
 	static constexpr uint32_t BUCKET = 64;
 	static constexpr uint32_t LOG_BUCKET = 6;

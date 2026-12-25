@@ -1,5 +1,16 @@
-// Count derangements [0, N) by recurive formula: dp[i] = (i - 1) * (dp[i - 1] + dp[i - 2])
-// Beware of dp[0], in this case assuming dp[0] = 1
+/**
+ * DERANGEMENT !!!
+ *
+ * Description: count permutations of i elements that no element stays at its old position
+ *
+ * Usage: auto dp = count_derangement<T>(N);
+ *  * Count derangements for all i in [0, N) by recursive formula
+ *     * dp[i] = (i - 1) * (dp[i - 1] + dp[i - 2])
+ *
+ * NOTE: Beware of dp[0], in this case assuming dp[0] = 1 (but N = 1 returns dp[0] = 0 now)
+ *
+ * Time: O(N)
+**/
 template <typename T> static inline std::vector<T> count_derangement(const int& N) {
 #ifdef _GLIBCXX_DEBUG
 	assert(N >= 0);

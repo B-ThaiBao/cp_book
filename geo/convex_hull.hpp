@@ -3,15 +3,15 @@
  *
  * Usage: auto ch = convex_hull(pts, order);
  *  * pts  : vector of pair_point<T>
- *  * order: order of points sorted by indicies (use std::sort or std::stable_sort, etc ...)
+ *  * order: indices of pts in the sorted order of points (use std::sort or std::stable_sort, etc ...)
  *
  * NOTE: Returns 2 vectors:
- *  * ch[0]: the counterclockwise order of polygon (include colinear points and no same points)
- *  * ch[1]: is the type of each point based on their indicies
- *   - ch[1][i] == i: This is vertex of polygon (most important one)
- *   - ch[1][i] < N && ch[1][i] != i: This is point that same with another vertex of polygon
- *   - ch[1][i] == N: This is point that only in edges of polygon (colinear point)
- *   - ch[1][i] == N + 1: This is point that not on the polygon
+ *  * ch[0]: indices of pts in the counterclockwise order of polygon (include colinear points and no same points)
+ *  * ch[1]: is the type of each point based on their indices
+ *     * ch[1][i] == i: This is vertex of polygon (most important one)
+ *     * ch[1][i] < N && ch[1][i] != i: This is point that same with another vertex of polygon
+ *     * ch[1][i] == N: This is point that only in edges of polygon (colinear point)
+ *     * ch[1][i] == N + 1: This is point that not on the polygon
 **/
 template <typename Vector, typename Order>
 static inline std::array<std::vector<int>, 2> convex_hull(const Vector& pts, const Order& order) {

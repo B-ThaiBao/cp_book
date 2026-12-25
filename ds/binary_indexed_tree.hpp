@@ -3,33 +3,36 @@
  *
  * Usage:
  * A binary indexed tree with N nodes of type T purely supports for ranges:
- *   - For prefix_tree of index i: [x, i) with x < i
- *   - For suffix_tree of index i: [i, x) with x > i
+ *  * For prefix_tree of index i: [x, i) with x < i
+ *  * For suffix_tree of index i: [i, x) with x > i
  *
  * For that reason, it provides 2 following functions for virtual array:
- *   - prefix(i):
- *       + For prefix tree: list of prefix ranges which can aggregate for query [0, i)
- *       + For suffix tree: list of prefix ranges which contain index i
- *   - suffix(i):
- *       + For suffix tree: list of suffix ranges which can aggregate for query [i, N)
- *       + For prefix tree: list of suffix ranges which contain index i
- * such that each range is not intersect with each other and the list of ranges at most log_2(N)
+ *  * prefix(i):
+ *     * For prefix tree: list of ranges which can aggregate for query [0, i)
+ *     * For suffix tree: list of ranges which contain index i - 1
+ *  * suffix(i):
+ *     * For suffix tree: list of ranges which can aggregate for query [i, N)
+ *     * For prefix tree: list of ranges which contain index i
+ *       such that the ranges for query don't intersect with each other and each list has at most
+ *       floor(log_2(N)) + 1 ranges
  *
  * Furthermore, this template provides some optimized function like:
- *   - build_prefix(): build prefix tree only in O(N)
- *   - build_suffix(): same but for suffix tree
- *   - lower_bound(): return the first index that sum[0 ... pos) >= x only in O(logN)
- *   - upper_bound(): return the first index that sum[0 ... pos) > x only in O(logN)
+ *  * build_prefix(): build prefix tree only in O(N)
+ *  * build_suffix(): same but for suffix tree
+ *  * lower_bound(x): return the first pos in [1, N] that sum[0 ... pos) >= x only in O(logN)
+ *  * upper_bound(x): return the first pos in [1, N] that sum[0 ... pos) > x only in O(logN)
+ *  * NOTE: lower_bound(x) and upper_bound(x) are just for prefix tree with non-decreasing
+ *    prefix sum, return N + 1 if not exist
  *
  * With 0-indexed data, we can use this tree for following operations:
- *   - For prefix_query + point_update:
- *       + prefix_query [0, i): for_prefix(i)
- *       + point_update [i]: for_suffix(i)
- *   - For suffix_query + point_update:
- *       + suffix_query [i, N): for_suffix(i)
- *       + point_update [i]: for_prefix(i + 1) (1-indexed)
- *   - For point_query + range_update: Apply difference array and prefix_query + point_update (no change)
- *   - For range_query + range_update: Using range_update_sum_query below (using two tree method)
+ *  * For prefix_query + point_update:
+ *     * prefix_query [0, i): prefix(i)
+ *     * point_update [i]: suffix(i)
+ *  * For suffix_query + point_update:
+ *     * suffix_query [i, N): suffix(i)
+ *     * point_update [i]: prefix(i + 1) (1-indexed)
+ *  * For point_query + range_update: Apply difference array and prefix_query + point_update (no change)
+ *  * For range_query + range_update: Using range_update_sum_query below (using two tree method)
 **/
 template <typename T> struct binary_indexed_tree : public std::vector<T> {
 	using std::vector<T>::vector;

@@ -2,8 +2,8 @@
  * LINE MULTISET !!!
  *
  * This container contains some lines for 'convex hull trick' in DP and work based on
- * line formula: ax + b (for max query: unchange, for min query: -a, -b instead):
- *   * Query: c = *lower_bound(x); max = c[0] * x + c[1], min = -c[0] * x - c[1]
+ * line formula: ax + b (for max query: no change, for min query: -a, -b instead):
+ *  * Query: c = *lower_bound(x); max = c[0] * x + c[1], min = -c[0] * x - c[1]
 **/
 template <typename T> struct line : public std::array<T, 2> {
 	mutable T x;

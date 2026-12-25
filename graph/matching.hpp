@@ -5,25 +5,26 @@
  * (can have same id and some node can ignore). Can find max_match from L to R.
  * 
  * Tested:
- *   * https://www.spoj.com/problems/MATCHING/
- *   * https://www.spoj.com/problems/PT07X/
- *   * https://codeforces.com/contest/722/submission/242448054
+ *  * https://www.spoj.com/problems/MATCHING/
+ *  * https://www.spoj.com/problems/PT07X/
+ *  * https://codeforces.com/contest/722/submission/242448054
  * 
  * Related:
- *   * num min_ver_cover = max_match
- *   * max_independent_set = all_nodes - min_ver_cover
- *     (Nodes in this set is the complement with cover vertex)
+ *  * num min_ver_cover = max_match
+ *  * max_independent_set = all_nodes - min_ver_cover
+ *    (Nodes in this set is the complement with cover vertex)
  * 
  * Usage:
- *   * Init N, M partitions: init(N, M);
+ *  * Init N, M partitions: init(N, M);
  * 
- *   * Set node u is ignore in left or right partition:
- *         mate[0][i] = - 2 or mate[1][i] = - 2
+ *  * Set node u is ignore in left or right partition:
+ *     * mate[0][u] = - 2 or mate[1][u] = - 2
  * 
- *   * Find augmenting path using DFS from node u: dfs(u)
+ *  * Find augmenting path using DFS from node u: ++ iter, dfs(g, u)
  * 
- *   * Get max_matching: tot_mat = max_match(g)
- *      g is directed graph from left partition to right 
+ *  * Get max_matching: tot_mat = max_match(g)
+ *     * g is directed graph from left partition to right
+ *     * After that, mate[0][u] or mate[1][u] is the id of matched edge of u (- 1 if not matched)
 **/
 struct dfs_matching {
 	int N, M, iter = 0;

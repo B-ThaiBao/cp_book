@@ -1,15 +1,15 @@
 /**
  * Mostly inspired here: https://codeforces.com/blog/entry/78931
  *
- * Usage: range_min_query<T> rmq_min or range_max_query<T> rmq_max
- *   * Build from array A: build(A) or build(std::move(A))
- *   * Get query: range_query(L, R) --> return pair {idx, value (T)}
+ * Usage: range_min_query<T> rmq_min or range_min_query<T, std::greater<T>> rmq_max
+ *  * Build from array A: build(A) or build(std::move(A))
+ *  * Get query in [L, R) with L < R: range_query(L, R) -> return pair {idx, value (T)}
  *
  * Return min/max query in O(1) with precomputed in O(N) by principles:
- *   * Leftmost min query : std::less<>
- *   * Rightmost min query: std::less_equal<>
- *   * Leftmost max query : std::greater<>
- *   * Rightmost max query: std::greater_equal<>
+ *  * Leftmost min query : std::less<>
+ *  * Rightmost min query: std::less_equal<>
+ *  * Leftmost max query : std::greater<>
+ *  * Rightmost max query: std::greater_equal<>
 **/
 template <typename T, typename Comp = std::less<T>> struct range_min_query {
 	static constexpr int32_t BUCKET_SIZE = 32;

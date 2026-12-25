@@ -1,5 +1,18 @@
-// Copied from: https://probablydance.com/2016/12/27/i-wrote-a-faster-sorting-algorithm/
-// This supports purely for ska_sort and ska_sort_copy (see blog for more details of usage)
+/**
+ * SKA_SORT !!!
+ *
+ * Copied from: https://probablydance.com/2016/12/27/i-wrote-a-faster-sorting-algorithm/
+ * This supports purely for ska_sort and ska_sort_copy (see blog for more details of usage)
+ *
+ * Usage:
+ *  * std::ska_sort(begin, end): same result as std::sort (integers, double, pair, string, ...)
+ *  * std::ska_sort(begin, end, key): sort by key(x), i.e [](const auto& x) { return x.first; }
+ *  * std::ska_sort_copy(begin, end, buffer): use more memory, buffer must have the same size
+ *     * Return true: the result is in buffer
+ *     * Return false: the result is in [begin, end)
+ *
+ * NOTE: This isn't a stable sort
+**/
 namespace std {
 
 namespace detail

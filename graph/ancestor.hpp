@@ -4,13 +4,13 @@
  * Requires: fast rmq only in O(N) / O(1)
  * 
  * Usage:
- *   * Have fast rmq (using range_min_query template)
- *   * Init: init(N)
- *   * Build euler tour: dfs(g, u)
- *   * Build_rmq: build_rmq()
- *   * Find lca (u, v): find_lca(u, v) only in O(1) !!!
+ *  * Have fast rmq (using range_min_query template)
+ *  * Init: init(N)
+ *  * Build euler tour: dfs(g, u)
+ *  * Build_rmq: build_rmq()
+ *  * Find lca (u, v): find_lca(u, v) only in O(1) !!!
  * 
- * TODO: Please build euler tour before build rmq
+ * NOTE: Please build euler tour before build rmq
 **/
 struct rmq_ancestor {
 	std::vector<int> depth;
@@ -85,69 +85,66 @@ struct rmq_ancestor {
 /**
  * HEAVY LIGHT DECOMPOSITION (HLD) !!!! ????
  * 
- * 
  * Source (for understand HLD means ???):
- * 
- * Codechef: https://www.youtube.com/watch?v=LK-0QNShaPM
- * USACO: https://usaco.guide/plat/hld?lang=cpp
- * CP-Algorithm: https://cp-algorithms.com/graph/hld.html
- * USACO: https://usaco.guide/CPH.pdf#page=174
- * CF: https://codeforces.com/blog/entry/12239
- * 
- * 
+ *  * Codechef: https://www.youtube.com/watch?v=LK-0QNShaPM
+ *  * USACO: https://usaco.guide/plat/hld?lang=cpp
+ *  * CP-Algorithm: https://cp-algorithms.com/graph/hld.html
+ *  * USACO: https://usaco.guide/CPH.pdf#page=174
+ *  * CF: https://codeforces.com/blog/entry/12239
  * 
  * Source (for implementation):
- * 
- * https://codeforces.com/blog/entry/22072
- * https://codeforces.com/blog/entry/53170 (Subtree queries)
- * https://github.com/bqi343/cp-notebook/blob/master/Implementations/content/graphs%20(12)/Trees%20(10)/HLD%20(10.3).h
- * https://github.com/nealwu/competitive-programming/blob/master/heavy_light/subtree_heavy_light.cc (Neal)
- * https://github.com/the-tourist/algo/blame/master/graph/hld_forest.cpp (Tourist)
- * https://github.com/ecnerwala/cp-book/blob/master/src/level_ancestor.hpp (Ecnerwala)
- * https://codeforces.com/contest/1844/submission/213393963 (Jiangly)
- * https://github.com/ShahjalalShohag/code-library/blob/master/Data%20Structures/HLD.cpp
- * https://codeforces.com/contest/1843/submission/210740643 (bashsort)
- * https://nyaannyaan.github.io/library/tree/heavy-light-decomposition.hpp
- * https://codeforces.com/contest/1827/submission/205915582 (Snow-flower)
+ *  * https://codeforces.com/blog/entry/22072
+ *  * https://codeforces.com/blog/entry/53170 (Subtree queries)
+ *  * https://github.com/bqi343/cp-notebook/blob/master/Implementations/content/graphs%20(12)/Trees%20(10)/HLD%20(10.3).h
+ *  * https://github.com/nealwu/competitive-programming/blob/master/heavy_light/subtree_heavy_light.cc (Neal)
+ *  * https://github.com/the-tourist/algo/blame/master/graph/hld_forest.cpp (Tourist)
+ *  * https://github.com/ecnerwala/cp-book/blob/master/src/level_ancestor.hpp (Ecnerwala)
+ *  * https://codeforces.com/contest/1844/submission/213393963 (Jiangly)
+ *  * https://github.com/ShahjalalShohag/code-library/blob/master/Data%20Structures/HLD.cpp
+ *  * https://codeforces.com/contest/1843/submission/210740643 (bashsort)
+ *  * https://nyaannyaan.github.io/library/tree/heavy-light-decomposition.hpp
+ *  * https://codeforces.com/contest/1827/submission/205915582 (Snow-flower)
  * 
  * For more details, dfs_ancestor make tree fit into an array for apply data structure
  * on the node or on the path. For this reason, this code provides you some infor in the
  * tree:
- * 
- * depth[v]: depth of node v
- * par[v]: parent of node v
- * sz[v]: size of subtree v
- * root[v]: root or heavy_par of chain that contains v
- * idx[v]: the idx of v in the array after dfs
- * order[v]: the real node at the idx v of the array
- * end[v]: the time end of dfs all subtree v
- * pe[v]: the id of edge up to par[v]
+ *  * depth[v]: depth of node v
+ *  * par[v]: parent of node v
+ *  * sz[v]: size of subtree v
+ *  * root[v]: root or heavy_par of chain that contains v
+ *  * idx[v]: the idx of v in the array after dfs
+ *  * order[v]: the real node at the idx v of the array
+ *  * end[v]: the time end of dfs all subtree v (exclusive) -> subtree v is [idx[v], end[v])
+ *  * pe[v]: the id of edge up to par[v]
+ *  * ch[v]: the heavy child of v (- 1 if v is leaf)
  * 
  * Furthermore, this implementation can also provides some method that help queries and
  * update much more easy (See more details in the code below) ???? !!!!!!!
  * 
  * Usage:
- *   Init with N nodes: dfs_ancestor lca(N);
+ *  * Init with N nodes: dfs_ancestor lca(N);
  * 
- *   Dfs in the components with root node is u: lca.dfs(adj, u);
+ *  * Dfs in the components with root node is u: lca.dfs(g, u);
  * 
- *   Iterate path from u -> v in O(log_2(N)): no need to care about the order
- *     find_lca(u, v, is_with_lca, f) with f(L, R, is_from_u_to_v);
+ *  * NOTE: All functions f below are called with closed range [L, R] of idx. If is_from_u_to_v
+ *    is true, path u -> v goes from L to R, otherwise it goes from R to L.
  * 
- *   Iterate path from u -> v in O(log_2(N)): the order from u -> v is vital
- *     Similar but apply on 2 path: u -> lca(u, v) and lca(u, v) -> v;
+ *  * Iterate path from u -> v in O(log_2(N)): no need to care about the order
+ *     * find_lca(u, v, is_with_lca, f) with f(L, R, is_from_u_to_v);
  * 
- *   Iterate path from subtree with root u in O(1):
- *     for_subtree(u, is_with_root, f) with f(L, R)
+ *  * Iterate path from u -> v in O(log_2(N)): the order from u -> v is vital
+ *     * Similar but apply on 2 path: u -> lca(u, v) and lca(u, v) -> v;
  * 
- *   Iterate u -> kth ancestor of u in O(log_2(K)): direction is always go up
- *     find_ancestor(u, k, is_with_kth_node, f) with f(L, R)
- *   Beware that if k > depth[u] return - 1 but all node will be updated
+ *  * Iterate all nodes from subtree with root u in O(1):
+ *     * subtree(u, is_with_root, f) with f(L, R)
  * 
- *   Iterate kth node from u -> v in in O(log_2(K)):
- *     find_node_path(u, v, k, f) with f(L, R, is_from_u_to_v);
- *   Beware that if k > dist(u, v) return - 1 but all node will be updated
+ *  * Iterate u -> kth ancestor of u in O(log_2(N)): direction is always go up
+ *     * find_ancestor(u, k, is_with_kth_node, f) with f(L, R)
+ *     * Beware that if k > depth[u] return - 1 but all node will be updated
  * 
+ *  * Iterate u -> kth node on the path u -> v in O(log_2(N)):
+ *     * find_node_path(u, v, k, f) with f(L, R, is_from_u_to_v);
+ *     * Beware that if k > dist(u, v) return - 1 but all node will be updated
 **/
 struct dfs_ancestor {
 	std::vector<int> depth;

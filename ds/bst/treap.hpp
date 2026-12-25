@@ -2,33 +2,35 @@
  * TREAP !!!
  * 
  * Mostly inspired here:
- *   * https://codeforces.com/contest/1737/submission/175043607 (Tourist)
- *   * https://codeforces.com/contest/1737/submission/175037024 (Ecnerwala)
- *   * https://codeforces.com/contest/1852/submission/215285692 (Ecnerwala)
- *   * https://usaco.guide/adv/treaps?lang=cpp (Benq)
- *   * https://github.com/OpenGenus/cosmos/pull/2407/files
- *   * https://www.youtube.com/watch?v=6x0UlIBLRsc (Theory and code)
- *   * https://www.youtube.com/watch?v=erKlLEXLKyY&t=3468s (Explain well !!!)
+ *  * https://codeforces.com/contest/1737/submission/175043607 (Tourist)
+ *  * https://codeforces.com/contest/1737/submission/175037024 (Ecnerwala)
+ *  * https://codeforces.com/contest/1852/submission/215285692 (Ecnerwala)
+ *  * https://usaco.guide/adv/treaps?lang=cpp (Benq)
+ *  * https://github.com/OpenGenus/cosmos/pull/2407/files
+ *  * https://www.youtube.com/watch?v=6x0UlIBLRsc (Theory and code)
+ *  * https://www.youtube.com/watch?v=erKlLEXLKyY&t=3468s (Explain well !!!)
  * 
  * Details:
- *   * Before do_operation on node or link to outer node, we must do_downdate_down() to
- *     maintain lazy propagation in exact subtree
- *   * When you update_up() for node, assume that we already do_downdate everything down
- *   * When child nodes receive information when do_downdate_down() from par node, we must
- *     apply_lazy() and can get query from all subtree (with root is child node)
+ *  * Before do_operation on node or link to outer node, we must downdate() that node to
+ *    maintain lazy propagation in exact subtree
+ *  * When you update() for node, assume that we already downdate() that node
+ *  * When child nodes receive lazy information from par node (when par node do_downdate()),
+ *    we must apply() it immediately, so that we can get query from all subtree (with root
+ *    is child node) without downdate() child node
  * 
- *  Usage:
- *   * Make a struct treap_node : public treap_node_base<treap_node> based on CRTP method,
- *     which implements:
- *      * void do_downdate(): do_downdate_down something when lazy propagation.
- *      * void update(): update_up information when go_down and go_up again
+ * Usage:
+ *  * Make a struct treap_node : public treap_node_base<treap_node> based on CRTP method,
+ *    which implements:
+ *     * void apply(...): apply lazy information from par node to this node
+ *     * void do_downdate(): push lazy information (except flip) to child nodes by apply()
+ *     * void update(): update information (sz, sum, ...) from child nodes and set their par
  * 
- *   * Build treap: build_by_stack() or build_by_heap()
- *   * Find: find(), find_first(), find_last(), find_implicit(), find_pos(), find_root()
- *   * Split: split(), split_implicit()
- *   * Merge: merge()
- *   * Combine: combine()
- *   * More and more .... 
+ *  * Build treap: build_by_stack() or build_by_heap()
+ *  * Find: find(), find_first(), find_last(), find_implicit(), find_pos(), find_root()
+ *  * Split: split(), split_implicit()
+ *  * Merge: merge()
+ *  * Combine: combine()
+ *  * More and more ....
 **/
 std::mt19937 treap_random(std::chrono::steady_clock::now().time_since_epoch().count());
 template <typename treap_node> struct treap_node_base {
@@ -88,7 +90,7 @@ template <typename treap_node> struct treap_node_base {
 		return find(v, [&](const auto& v){ return - 1; }).first;
 	}
 	friend treap_node* find_last(treap_node* v) {
-		// TODO: Return the leftmost node in tree (first element in array)
+		// TODO: Return the rightmost node in tree (last element in array)
 		return find(v, [&](const auto& v){ return 1; }).first;
 	}
 	friend treap_node* find_implicit(treap_node* v, int k) {
@@ -147,7 +149,8 @@ template <typename treap_node> struct treap_node_base {
 	}
 	template <typename F>
 	friend std::pair<treap_node*, treap_node*> split_implicit(treap_node* v, const int& k, const F& is_right) {
-		// TODO: Try to split a tree k node in left subtree
+		// TODO: Try to split a tree at least k node in left subtree
+		// (from the k-th node, it is on the right only if is_right is true)
 		if (v == nullptr) return {nullptr, nullptr};
 		v -> downdate();
 		int hold_left = (v -> c[0] != nullptr ? v -> c[0] -> sz : 0) + 1;
@@ -219,7 +222,7 @@ template <typename treap_node> struct treap_node_base {
 	}
 
 	friend treap_node* erase(treap_node* v) {
-		// TODO: Try to erase v out of the tree --> Return new root
+		// TODO: Try to erase v out of the tree -> Return new root
 		v -> downdate();
 		treap_node* x = v -> c[0];
 		treap_node* y = v -> c[1];

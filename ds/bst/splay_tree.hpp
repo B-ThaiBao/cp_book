@@ -2,38 +2,39 @@
  * SPLAY_TREE !!!
  * 
  * Mostly inspired here:
- *   * https://codeforces.com/contest/1495/submission/109606482 (Tourist)
- *   * https://codeforces.com/contest/899/submission/44463457 (Tourist)
+ *  * https://codeforces.com/contest/1495/submission/109606482 (Tourist)
+ *  * https://codeforces.com/contest/899/submission/44463457 (Tourist)
  * 
  * Application: Link-cut-tree !!!
  * 
  * Details:
- *   * Self-adjusting tree: after access node A, A will become root of tree
- *   * Beware: If don't want to change the structure of the tree. Don't use
- *   * function with node input.
+ *  * Self-adjusting tree: after access node A, A will become root of tree
+ *  * Beware: If don't want to change the structure of the tree, don't use
+ *    functions with node input (because they will splay that node)
  * 
- *   * Before do_operation on node or link to outer node, we must do_downdate_down() to
- *     maintain lazy propagation in exact subtree
- *   * When you update_up() for node, assume that we already do_downdate everything down
- *   * When child nodes receive information when do_downdate_down() from par node, we must
- *     apply_lazy() and can get query from all subtree (with root is child node)
+ *  * Before do_operation on node or link to outer node, we must downdate() that node to
+ *    maintain lazy propagation in exact subtree
+ *  * When you update() for node, assume that we already downdate() that node
+ *  * When child nodes receive lazy information from par node (when par node do_downdate()),
+ *    we must apply() it immediately, so that we can get query from all subtree (with root
+ *    is child node) without downdate() child node
  * 
  * Usage:
- *   * Make a struct splay_tree_node : public splay_tree_node_base<splay_tree_node>
- *   * based on CRTP method, which implements:
- *       * void do_downdate(): do_downdate_down something when lazy propagation.
- *       * void update(): update_up information when go_down and go_up again
+ *  * Make a struct splay_tree_node : public splay_tree_node_base<splay_tree_node>
+ *    based on CRTP method, which implements:
+ *     * void apply(...): apply lazy information from par node to this node
+ *     * void do_downdate(): push lazy information (except flip) to child nodes by apply()
+ *     * void update(): update information (sz, sum, ...) from child nodes and set their par
  * 
- *   * Build tree: build()
- *   * Find: find(), find_first(), find_last(), find_implicit(), find_pos(), find_root()
- *   * Split: split(), split_implicit()
- *   * Merge: merge()
- *   * Combine: combine()
- *   * More and more .... 
- *   
- *   * To apply for single node u in the tree:
- *       * splay(u)
- *       * do_operation_on_node(u)
+ *  * Build tree: build()
+ *  * Find: find(), find_first(), find_last(), find_implicit(), find_pos(), find_root()
+ *  * Split: split(), split_implicit()
+ *  * Merge: merge()
+ *  * More and more ....
+ *
+ *  * To apply for single node u in the tree:
+ *     * splay(u)
+ *     * do_operation_on_node(u)
 **/
 template <typename splay_tree_node> struct splay_tree_node_base {
 	std::array<splay_tree_node*, 2> c{nullptr, nullptr};
@@ -176,7 +177,8 @@ template <typename splay_tree_node> struct splay_tree_node_base {
 	}
 	template <typename F>
 	friend std::pair<splay_tree_node*, splay_tree_node*> split_implicit(splay_tree_node* v, int k, const F& is_right) {
-		// TODO: Try to split a tree at most k node in left subtree
+		// TODO: Try to split a tree at least k node in left subtree
+		// (from the k-th node, it is on the right only if is_right is true)
 		return split(v, [&](splay_tree_node* u) {
 			int hold_left = (u -> c[0] != nullptr ? u -> c[0] -> sz : 0) + 1;
 			if (k < hold_left && is_right(u, k)) {

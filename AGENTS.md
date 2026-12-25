@@ -137,11 +137,15 @@ unless there's a real reason not to.
 /**
  * STRUCT_NAME !!!
  *
- * Description: short paragraph.
+ * Description: short paragraph. When it is too long for one line, the next line starts at
+ * the same column as this one.
  *
  * Usage:
- *   * step 1: ...
- *   * step 2: ...
+ *  * step 1: ...
+ *     * detail of step 1 -> what you get
+ *     * another detail that is too long for one line, so that the next line starts
+ *       right under the first letter of its own item
+ *  * step 2: ...
  *
  * NOTE: any sharp edges.
 **/
@@ -151,7 +155,19 @@ The opening is `/**` and the **closing is `**/`** (two stars, not one).
 Title is the struct/function name in ALL CAPS with `!!!` (or `!!!!`).
 Reference URLs go inline as comments. Time complexity goes as
 `// Time: O(...)` either above the struct or above each non-trivial
-method.
+method, or as a `Time: O(...)` line in the doc-block.
+
+Layout rules (also for `//` notes):
+
+- `*` is the only list marker. No `-`, no `+`.
+- A child `*` sits 1 column to the right of the first letter of its
+  parent line.
+- A wrapped line starts right under the first letter of its own item,
+  also when that item is the last one of a nested list. To go back to
+  an outer level with plain text, leave an empty ` *` line first.
+- Arrows are always `->`. No `-->`, `==>` or `=>`.
+- Code samples with many lines have no marker and start 1 column to the
+  right of the first letter of the parent line.
 
 ### 3.7 Operator overloads
 

@@ -2,9 +2,14 @@
  * SPARSE ANCESTOR !!!
  *
  * Usage:
- *   * combine(i, u): merge node {i - 1, u} and {i - 1, sa[i - 1][u]} by nested loops (lg and N)
- *   * Find kth ancestor and path aggregate: sa.find_ancestor(u, k)
- *   * Find lca and path aggregate: sa.find_lca(u, v)
+ *  * Init from vector of parents (- 1 if root): sparse_ancestor sa(par)
+ *  * Find kth ancestor: sa.find_ancestor(u, k)
+ *  * Find lca: sa.find_lca(u, v, depth)
+ *  * Path aggregate: build your own table agg by nested loops (lg and N), agg[i][u] is merged from
+ *    agg[i - 1][u] and agg[i - 1][sa[i - 1][u]]. After that, call the functions above with f(i, u):
+ *     * sa.find_ancestor(u, k, f) or sa.find_lca(u, v, depth, f)
+ *     * f(i, u) means that we need to take agg[i][u] (2 ^ i nodes from u and go up)
+ *     * The kth ancestor (or lca) itself is not included
 **/
 struct sparse_ancestor : public std::vector<std::vector<int>> {
 	using std::vector<std::vector<int>>::size;

@@ -1,3 +1,17 @@
+/**
+ * Z_FUNCTION !!!
+ *
+ * Usage: z_function z(S); with S is string or vector
+ *  * z[i]: longest common prefix of S and S[i ... N - 1], but z[0] = 0
+ *  * z.compress(): return min K such that S is S[0 ... K - 1] repeated N / K times
+ *  * z.count_prefix(): return res, res[i] is number of occurrences of S[0 ... i] in S
+ *  * Find string T in S: z_function z(T + '#' + S); -> S[i ...] starts with T if
+ *    z[|T| + 1 + i] = |T| ('#' must not be in both of them)
+ *
+ * NOTE: compress(M) for the prefix of length M < N is wrong now
+ *
+ * Time: O(N)
+**/
 struct z_function : public std::vector<int> {
 	template <typename String> inline void build(const String &S) {
 		int N = int(S.size());

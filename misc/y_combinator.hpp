@@ -1,3 +1,17 @@
+/**
+ * Y_COMBINATOR !!!
+ *
+ * Description: write recursive lambda without std::function
+ *
+ * Usage:
+ *  auto dfs = std::y_combinator([&](auto&& dfs, int u) -> void {
+ *      for (const int& v : adj[u]) dfs(v);
+ *  });
+ *  dfs(0);
+ *
+ * NOTE: Should write the return type (-> void, -> int, ...) because the compiler can't deduce it if
+ * the lambda calls itself before the first return
+**/
 namespace std {
 
 template <class Fun> struct y_combinator_result {

@@ -1,32 +1,32 @@
 /**
- * KITASAMA !!
+ * KITAMASA !!
  *
- * * Computes the k-th term of a linear recurrence in O(N^2 log k).
+ * Computes the k-th term of a linear recurrence in O(N^2 log k).
  *
- * * Input:
- *   * A: first N terms, A[0..N-1]
- *   * C: recurrence coefficients of length N
- *        A[t] = C[0]*A[t-1] + C[1]*A[t-2] + ... + C[N-1]*A[t-N]
- *   * k: target index (0-based)
- * * Returns: A[k]
+ * Input:
+ *  * A: first N terms, A[0..N-1]
+ *  * C: recurrence coefficients of length N
+ *     * A[t] = C[0]*A[t-1] + C[1]*A[t-2] + ... + C[N-1]*A[t-N]
+ *  * k: target index (0-based)
  *
- * * Usage: auto kth = kitamasa(init, bm, k);
+ * Returns: A[k]
  *
- * * Notes:
- *   * This implementation builds a polynomial `pol` such that:
- *         A[k] = sum_{i=0..N-1} pol[i] * A[i]
- *     using repeated squaring with reduction by the recurrence.
+ * Usage: auto kth = kitamasa(init, bm, k);
  *
- * * Requirements:
- *   * num must support +, -, *, / (field arithmetic, typically mod prime)
- *   * A.size() >= C.size()
+ * Notes:
+ *  * This implementation builds a polynomial `pol` such that: A[k] = sum_{i=0..N-1} pol[i] * A[i]
+ *    using repeated squaring with reduction by the recurrence.
  *
- * * Complexity:
- *   * Time :  O(N^2 log k)
- *   * Space: O(N)
+ * Requirements:
+ *  * num just needs to support +, * (no division, so that mod can be non-prime)
+ *  * A.size() >= C.size() and C must not be empty
  *
- * * TODO: If you need faster multiplication (e.g. O(N log N log k) or similar), use Bostan–Mori (with NTT/FFT) instead.
- */
+ * Complexity:
+ *  * Time : O(N^2 log k)
+ *  * Space: O(N)
+ *
+ * TODO: If you need faster multiplication (e.g. O(N log N log k) or similar), use Bostan–Mori (with NTT/FFT) instead.
+**/
 template <typename Vector, typename T, typename U> static inline auto kitamasa(const Vector& A, const T& C, const U& k) {
 	using num = typename Vector::value_type;
 	int N = int(C.size());

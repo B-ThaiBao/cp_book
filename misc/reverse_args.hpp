@@ -1,3 +1,12 @@
+/**
+ * REVERSE_ARGS !!!
+ *
+ * Description: swap 2 arguments of a function, std::reverse_args(f)(a, b) = f(b, a)
+ *
+ * Usage:
+ *  * auto g = std::reverse_args(f); with f is any function (lambda, functor, ...) of 2 arguments
+ *  * Useful when f isn't commutative but you have to aggregate from right to left (see ds/swag.hpp)
+**/
 namespace std {
 
 template <typename F> struct reverse_args_t {

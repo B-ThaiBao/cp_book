@@ -3,10 +3,11 @@
  *
  * Return {inclusion, idx} of checking whether p in pts by binary search based on root (rt):
  *  * inclusion: -1 (inside), 0 (on 1 of edges), 1 (outside)
- *  * idx:(pts[rt], pts[idx], pts[idx + 1]) is the chosen triangle after binary search and if
- *    point is on the edge of polygon --> it's on the segment [pts[idx], pts[idx + 1])
+ *  * idx: (pts[rt], pts[idx], pts[idx + 1]) is the chosen triangle after binary search and if
+ *    point is on the edge of polygon -> it's on the segment [pts[idx], pts[idx + 1]] (both ends)
  *
- * NOTE: num of points >= 3 and time complexity is log(N)
+ * NOTE: pts must be convex polygon in ccw order without colinear points, num of points >= 3
+ * and time complexity is O(log(N))
 **/
 template <typename Vector, typename Point>
 static inline std::array<int, 2> convex_inclusion(const Point& p, const int& rt, const Vector& pts) {

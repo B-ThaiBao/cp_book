@@ -5,40 +5,44 @@
  * 
  * Tested: https://loj.ac/s/1990723
  * 
- * Details: * Network simplex is a method to solve by simplex method.
- *          * The result is based on min_cost-optimization
- *          * Supports edge lower bounds, negative costs and negative cost cycles
+ * Details:
+ *  * Network simplex is a method to solve min_cost_flow by simplex method.
+ *  * The result is based on min_cost-optimization
+ *  * Supports edge lower bounds, negative costs and negative cost cycles
  * 
  * Runtime:
- *   * Expected runtime: O(VE) for positive costs, O(E²) for negative costs too
- *   * With positive costs, it really fast. Change to positive costs to solve (i.e by increasing)
+ *  * Expected runtime: O(VE) for positive costs, O(E²) for negative costs too
+ *  * With positive costs, it really fast. Change to positive costs to solve (i.e by increasing)
  * 
  * Usage:
- *   * Init: network_simplex<flow_t, cost_t> simplex(num_node, num_edge)
- *       flow_t: should be large enough to hold node supply/excess and sum of all capacities
- *       cost_t: should be large enough to hold costs and potentials (usually >=64 bits)
+ *  * Init: network_simplex<flow_t, cost_t> simplex(num_node, num_edge)
+ *     * flow_t: should be large enough to hold node supply/excess and sum of all capacities
+ *     * cost_t: should be large enough to hold costs and potentials (usually >=64 bits)
  * 
- *   * Set supply for each node: simplex.nodes[u].supply = x;
+ *  * Set supply for each node: simplex.nodes[u].supply = x;
  * 
- *   * Get excess for every vertex: excess(u) = flow(out of u) - flow(into u)
- *        auto excess = simplex.excess(); // std::vector<flow_t>
+ *  * Get excess for every vertex: excess(u) = flow(out of u) - flow(into u)
+ *     * auto excess = simplex.excess(); // std::vector<flow_t>
  * 
- *   * Solve the prob based on min_cost_optimization : simplex.simplex();
+ *  * Solve the prob based on min_cost_optimization : simplex.simplex();
  * 
- *   * Check the prob can be solved: must call simplex() before check
- *        auto solvable = simplex.min_cost();
- *      Besides that, you can check sum_of_all_supply = 0 if you want
+ *  * Check the prob can be solved: must call simplex() before check
+ *     * auto solvable = simplex.min_cost();
+ *     * Besides that, you can check sum_of_all_supply = 0 if you want
  * 
- *   * Get min_cost result: Iterate by yourself
- *        cost_t tot_cost = 0; for (edges : simplex) tot_cost += e_cost * e_flow;
+ *  * Get min_cost result: Iterate by yourself on just the first E edges, because
+ *    simplex.edges also contains V artificial edges after simplex()
+ *     * cost_t tot_cost = 0;
+ *     * simplex.for_each_edge(0, simplex.E, [&](const auto& e) { tot_cost += e.cost * e.flow; });
  * 
- *   * Solve min_cost_max_flow with source s, sink t:
- *        simplex.nodes[s].supply += INF; simplex.nodes[t].supply -= INF;
- *        simplex.simplex(); // Solve it
- *        max_flow = simplex.min_cost_flow();
- *        Get min_cost: no change
- *      NOTE: The excess at a supply/source node u will be in the range [0,supply[u]].
- *            The excess at a demand/sink   node u will be in the range [supply[u],0].
+ *  * Solve min_cost_max_flow with source s, sink t:
+ *     * simplex.nodes[s].supply += INF; simplex.nodes[t].supply -= INF;
+ *     * simplex.simplex(); // Solve it
+ *     * max_flow = simplex.min_cost_flow();
+ *     * Get min_cost: no change
+ *     * NOTE:
+ *        * The excess at a supply/source node u will be in the range [0,supply[u]].
+ *        * The excess at a demand/sink   node u will be in the range [supply[u],0].
 **/
 template <typename flow_t, typename cost_t> struct network_simplex {
 	struct node_t {

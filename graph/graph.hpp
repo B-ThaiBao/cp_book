@@ -1,10 +1,22 @@
 /**
  * GRAPH !!!
  *
- * This graph template store the edge by using indicies so that
- * can apply for multiple edge with same node. For this reason,
- * lots of algorithm on the graph template can be written much
- * more easy and exact based on generic properties.
+ * This graph template stores the edges by using indices so that
+ * it can handle multiple edges between 2 same nodes. For this reason,
+ * lots of algorithms on the graph template can be written much
+ * easier and more exact based on generic properties.
+ *
+ * Usage:
+ *  * Create struct for edges, the first 2 fields must be from and to
+ *     * struct edge { int from, to; int64_t cost; };
+ *  * undigraph<edge> g(N); or g(N, M); to reserve memory for M edges (digraph is the directed one)
+ *  * g.add_edge(u, v, cost): return id of this edge (0, 1, 2, ...)
+ *  * for (const int& id : g.adj[u]): go through all edges of node u
+ *     * g.edges[id]: the edge itself
+ *     * g(u, id): the other end of this edge
+ *  * condi_undigraph, condi_digraph: same but can skip some edges
+ *     * g.set_ignore([&](const int& id) { return ...; }): skip edge id if it returns true
+ *     * g.set_ignore(nullptr): use all edges again
 **/
 template <typename T> struct graph {
 	struct edge_base {

@@ -14,7 +14,7 @@ template <typename T, typename Vector> static inline T area(const Vector& pts) {
 
 /**
  * Return centroid of a (possibly non-convex) polygon
- * Assuming that the coordinates are listed in a clockwise orcounterclockwise fashion
+ * Assuming that the coordinates are listed in a clockwise or counterclockwise fashion
  * NOTE: Centroid often known as the "center of gravity" or "center of mass".
 **/
 template <typename T, typename Vector> static inline pair_point<T> centroid(const Vector& pts) {

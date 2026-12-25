@@ -2,44 +2,47 @@
  * LINK_CUT_TREE (LCT) !!!
  * 
  * Idea is from:
- *   * https://codeforces.com/blog/entry/80383
- *   * https://codeforces.com/blog/entry/67637 (Subtree with LCT but can use ETT)
- *   * https://codeforces.com/blog/entry/80145 (lazy prop with LCT but can use top_tree)
+ *  * https://codeforces.com/blog/entry/80383
+ *  * https://codeforces.com/blog/entry/67637 (Subtree with LCT but can use ETT)
+ *  * https://codeforces.com/blog/entry/80145 (lazy prop with LCT but can use top_tree)
  * 
  * Code was copied from:
- *   * https://codeforces.com/contest/1495/submission/109606482
+ *  * https://codeforces.com/contest/1495/submission/109606482
  * 
  * More details:
- *   * LCT is dynamic HLD with all nodes in same comp connected by heavy/light edges.
- *   * Trivially, LCT is bottom-up tree --> just go up only
+ *  * LCT is dynamic HLD with all nodes in same comp connected by heavy/light edges.
+ *  * Trivially, LCT is bottom-up tree -> just go up only
  * 
  * Usage:
- *   * Link_root u, v: v must be root of comp and attach v to child of u
- *   * Link u, v: u, v are abitrary nodes --> u will be root of comp
- *       * BEWARE: If false, v will be become root of old tree
+ *  * link_root(u, v): v must be root of its comp -> attach v as a child of u
+ *  * link(u, v): u, v are arbitrary nodes -> v will be root of its comp and attach v as
+ *    a child of u (root of comp that contains u is no change)
+ *     * BEWARE: If false (u, v are in the same comp), v will become root of that comp
  * 
- *   * Cut_root u, v: v must be the root of comp and delete edge (u -> v)
- *   * Cut_root u: delete u out of chain to par of u
- *   * Cut u, v: u, v are abitrary nodes --> delete a link if exist
+ *  * cut_root(u, v): v must be a child of u -> delete edge (u -> v)
+ *  * cut_root(u): delete edge from u to par of u, return false if u is root of comp
+ *  * cut(u, v): delete edge between u and v (no matter which node is par)
+ *     * BEWARE: The edge (u, v) must exist in cut_root(u, v) and cut(u, v). If not, they
+ *       can delete another edge on the path from u to v
  * 
- *   * Change u to root of that tree: make_lct_root(u)
+ *  * Change u to root of that tree: make_lct_root(u)
  * 
- *   * lca, is_ancestor is no change
+ *  * find_lca(u, v), is_ancestor(u, v) (u is ancestor of v): root of that tree is no change
  * 
- *   * For rooted tree, apply PATH from node u to root is easy:
- *       * expose(u);
- *       * do_operation_on_node(u);
- *       * u -> downdate();
- *       * u -> update();
+ *  * For rooted tree, apply PATH from node u to root is easy:
+ *     * expose(u);
+ *     * do_operation_on_node(u);
+ *     * u -> downdate();
+ *     * u -> update();
  * 
- *   * To apply for single node u in the tree:
- *       * splay(u)
- *       * do_operation_on_node(u)
+ *  * To apply for single node u in the tree:
+ *     * splay(u)
+ *     * do_operation_on_node(u)
  * 
  * WARNING:
- *   * For easy to use, this tree just apply for operation on PATH, alternative ways:
- *       * For subtree: euler_tour_tree
- *       * For subtree + path: top_tree (https://codeforces.com/blog/entry/103726)
+ *  * For easy to use, this tree just apply for operation on PATH, alternative ways:
+ *     * For subtree: euler_tour_tree
+ *     * For subtree + path: top_tree (https://codeforces.com/blog/entry/103726)
 **/
 template <typename link_cut_node> struct link_cut_node_base{
 	std::array<link_cut_node*, 2> c{nullptr, nullptr};
@@ -182,7 +185,8 @@ template <typename link_cut_node> struct link_cut_node_base{
 	}
 	template <typename F>
 	friend std::pair<link_cut_node*, link_cut_node*> split_implicit(link_cut_node* v, int k, const F& is_right) {
-		// TODO: Try to split a tree at most k node in left subtree
+		// TODO: Try to split a tree at least k node in left subtree
+		// (from the k-th node, it is on the right only if is_right is true)
 		return split(v, [&](link_cut_node* u) {
 			int hold_left = (u -> c[0] != nullptr ? u -> c[0] -> sz : 0) + 1;
 			if (k < hold_left && is_right(u, k)) {
@@ -383,7 +387,7 @@ template <typename link_cut_node> struct link_cut_node_base{
 		expose(u);
 		splay(v);
 		if (v -> par != u) {
-			return false; // v is not root
+			return false; // v is not a child of u
 		}
 		v -> par = nullptr; return true;
 	}
@@ -391,7 +395,7 @@ template <typename link_cut_node> struct link_cut_node_base{
 		expose(v);
 		v -> downdate();
 		if (v -> c[0] == nullptr) {
-			// NOTE: v is root --> no delete anything
+			// NOTE: v is root -> no delete anything
 			return false;
 		}
 		v -> c[0] -> par = nullptr;

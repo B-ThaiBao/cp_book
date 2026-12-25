@@ -1,32 +1,33 @@
 /**
-EULER TOTIENT FUNCTION:
-	- phieuler(n): return the value of phi(n) in O(sqrt(n))
-	- range_phieuler(n): return the value of phi(i) (1 <= i <= n) in O(nloglogn) (this idea based on sieve of Eratosthenes)
-
-	DEFINITION:
-		+ phi(n) count number from 1 to n, which are coprime with n (__gcd(n, x) == 1)
-
-	PROPERTIES:
-		+ phi(p) = p - 1 if p is a prime number
-		+ phi(p ^ k) = p ^ k - p ^ (k - 1) if p is a prime number
-		+ phi(a * b) = phi(a) * phi(b) if a and b is coprime (based on Chinese remainder theorem)
-		+ General: phi(a * b) = phi(a) * phi(b) * d / phi(d) with d = gcd(a, b)
-		==> FORMULA FOR PHI FUNCTION: phi(n) = n * (1 - 1 / p1) * (1 - 1 / p2) * ... * (1 - 1 / pk) with n = p1 ^ a1 * p2 ^ a2 * ... * pk ^ ak
-		(p1, p2, ..., pk is a prime number)
-
-	DIVISOR SUM PROPERTY:
-		+ sum of all phi(d) = n with n % d == 0
-
-	APPLICATIONS:
-		+ a ^ phi(m) % m == 1 (a and m is coprime), this is generic more than Fermat's little theorem
-			===> Can use to find INVERSE MODULO
-		+ k = n % phi(m) ===> a ^ n % m == a ^ k (this just true with m is a prime number)
-		===> Can use to find x ^ n mod m with n is very big value
-		===> GENERALIZATION (if m is not a prime number):
-			- x ^ n % m == x ^ (k + phi(m)) with x and m is not coprime
-			- NOTE: This formula is just true for gcd(x, m) != 1 and n >= log2(m)
-
-	SOURCE FOR THIS ONE: https://cp-algorithms.com/algebra/phi-function.html
+ * EULER TOTIENT FUNCTION:
+ *  * phieuler(n): return the value of phi(n) in O(sqrt(n))
+ *  * range_phieuler(n): return the value of phi(i) (1 <= i <= n) in O(nloglogn)
+ *    (this idea based on sieve of Eratosthenes)
+ *
+ * DEFINITION:
+ *  * phi(n) count number from 1 to n, which are coprime with n (__gcd(n, x) == 1)
+ *
+ * PROPERTIES:
+ *  * phi(p) = p - 1 if p is a prime number
+ *  * phi(p ^ k) = p ^ k - p ^ (k - 1) if p is a prime number
+ *  * phi(a * b) = phi(a) * phi(b) if a and b is coprime (based on Chinese remainder theorem)
+ *  * General: phi(a * b) = phi(a) * phi(b) * d / phi(d) with d = gcd(a, b)
+ *  * FORMULA FOR PHI FUNCTION: phi(n) = n * (1 - 1 / p1) * (1 - 1 / p2) * ... * (1 - 1 / pk)
+ *    with n = p1 ^ a1 * p2 ^ a2 * ... * pk ^ ak (p1, p2, ..., pk is a prime number)
+ *
+ * DIVISOR SUM PROPERTY:
+ *  * sum of all phi(d) = n with n % d == 0
+ *
+ * APPLICATIONS:
+ *  * a ^ phi(m) % m == 1 (a and m is coprime), this is generic more than Fermat's little theorem
+ *     * Can use to find INVERSE MODULO
+ *  * k = n % phi(m) -> a ^ n % m == a ^ k % m (this is just true if a and m are coprime)
+ *     * Can use to find x ^ n mod m with n is very big value
+ *     * GENERALIZATION (x and m don't need to be coprime):
+ *        * x ^ n % m == x ^ (k + phi(m)) % m
+ *        * NOTE: This formula is true for all x and m but just for n >= log2(m)
+ *
+ * SOURCE FOR THIS ONE: https://cp-algorithms.com/algebra/phi-function.html
 **/
 namespace phi_function{
 	template <typename T>
@@ -85,4 +86,4 @@ namespace phi_function{
 		Q res = decomposition(k, 0, - 1);
 		return res;
 	}
-} // namespace euler_totient_function
+} // namespace phi_function

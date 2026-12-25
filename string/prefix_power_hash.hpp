@@ -1,15 +1,15 @@
 /**
  * Mostly inspired here:
- *   * https://codeforces.com/contest/1909/submission/238567745 (Tourist)
- *   * https://codeforces.com/contest/825/submission/209664916 (Propane)
+ *  * https://codeforces.com/contest/1909/submission/238567745 (Tourist)
+ *  * https://codeforces.com/contest/825/submission/209664916 (Propane)
  * 
  * Usage:
- *   * Type T can be hashnum, pairnum<hashnum>, arraynum<hashnum, 3>
- *       -->>> Just set base one time, second must clear it
- *   * Random base: base_power<T>::base = mt();
- *   * Range hash: range_hash(frm, to)
- *   * Find lcp: find_lcp(hs, ss, ht, st)
- *   * Compare: compare(A, B) [- 1, 1]
+ *  * Type T can be hashnum, pairnum<hashnum>
+ *     * Just set base one time, second must call base_power<T>::clear()
+ *  * Random base: base_power<T>::base = mt(); (for pairnum: base = {mt(), mt()})
+ *  * Range hash of [frm, to): range_hash(frm, to)
+ *  * Find lcp of hs[ss ...] and ht[st ...]: find_lcp(hs, ss, ht, st)
+ *  * Compare A[as, ae) with B[bs, be): compare(A, as, ae, B, bs, be) [- 1, 1]
 **/
 struct hashnum {
 	using value_type = uint64_t;
@@ -19,7 +19,7 @@ struct hashnum {
 	static constexpr uint64_t modulo(const __uint128_t& y) {
 		/**
 		 * Copied from:
-		 *  https://nyaannyaan.github.io/library/ntt/arbitrary-ntt-mod18446744069414584321.hpp
+		 *  * https://nyaannyaan.github.io/library/ntt/arbitrary-ntt-mod18446744069414584321.hpp
 		**/
 		uint64_t l = y & uint64_t(- 1);
 		uint64_t m = (y >> 64) & unsigned(-1);
@@ -296,7 +296,7 @@ template <typename T> struct prefix_power_hash {
 	}
 };
 
-// NOTE: Hash(A) = a, Hash(B) = b, size(b) = sz_b ---> Hash(A + B) = ???
+// NOTE: Hash(A) = a, Hash(B) = b (by range_hash) and sz_b = base ^ size(B) -> Hash(A + B) = ???
 template <typename hnum, typename sz_t>
 static inline hnum merge(const hnum& a, const hnum& b, const sz_t& sz_b) {
 	return a * sz_b + b;	

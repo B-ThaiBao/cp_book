@@ -1,5 +1,16 @@
+/**
+ * DIOPHANTINE and CRT !!!
+ *
+ * Usage: (see more details at each function)
+ *  * extended_gcd(a, b, x, y): find x, y such that a * x + b * y = gcd(a, b)
+ *  * diophantine(a, b, c, x, y, g): find x, y such that a * x + b * y = c
+ *  * crt_diophantine(mx, kx, my, ky, m, k): merge 2 equations a = kx (mod mx) and a = ky (mod my)
+ *    into a = k (mod m), mx and my don't need to be coprime
+ *  * crt_garner(p, a, res): find res such that res = a[i] (mod p[i]) for all i
+**/
+
 // NOTE: Solve the linear equation: ax + by = gcd(a, b)
-// Pass x, y are the parameters and return gcd(a, b)
+// Pass x, y are the parameters and return gcd(a, b) (it can be negative if a or b is negative)
 template <typename T> T extended_gcd(const T& a, const T& b, T& ay, T& by) {
 	T x = a, y = b;
 	T ax = 1, bx = 0;
@@ -57,6 +68,7 @@ template <typename T> bool diophantine(T a, T b, T c, T& x, T& y, T& g) {
 
 // NOTE: a mod mx = kx, a mod my = ky
 // The result is that a mod m = k, return true if exist m and k like that
+// Pass 0 <= kx < mx and 0 <= ky < my to make sure that 0 <= k < m
 template <typename T, typename R>
 bool crt_diophantine(const T& mx, R kx, const T& my, R ky, T& m, R& k) {
 	if (kx > mx) kx %= mx;
@@ -74,8 +86,10 @@ bool crt_diophantine(const T& mx, R kx, const T& my, R ky, T& m, R& k) {
 }
 
 // Idea: https://cp-algorithms.com/algebra/garners-algorithm.html
-// NOTE: Just apply for distinct prime modulos
-// Time: O(N ^ 2)
+// NOTE: Just apply for pairwise coprime modulos (i.e distinct primes) and 0 <= a[i] < p[i]
+// T must be big enough to store the product of all p[i]
+// Return the mixed radix digits x: res = x[0] + x[1] * p[0] + x[2] * p[0] * p[1] + ...
+// Time: O(N ^ 2 * log(max p))
 template <typename P, typename Values, typename T>
 P crt_garner(const P& p, const Values& a, T& res) {
 	// assert(p.size() == a.size());

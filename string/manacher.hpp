@@ -1,20 +1,22 @@
 /**
- * Mostly inspired here: https://vnoi.info/wiki/algo/string/manacher.md
- *                       https://cp-algorithms.com/string/manacher.html
+ * Mostly inspired here:
+ *  * https://vnoi.info/wiki/algo/string/manacher.md
+ *  * https://cp-algorithms.com/string/manacher.html
  *
  * Manacher(S): provides great algorithm for palindrome string
  *
  * For more details, we begin with radius of palindrome string (array name res):
- *   * Odd radius: radius centered at i-indexed ==> len of palindrome: 2 * res[i] + 1
- *   * Even radius: radius centered at space between point i and i + 1 ==> len of palindrome: 2 * res[i]
+ *  * Odd radius: radius centered at i-indexed -> len of palindrome: 2 * res[2 * i] + 1
+ *  * Even radius: radius centered at space between point i and i + 1 -> len of palindrome: 2 * res[2 * i + 1]
  *
  * For example, let consider this string s = "abaa" -> res = {0, 0, 1, 0, 0, 1, 0}
  *
  * Supports:
- *   * build(): input a vector or string to apply manacher algorithm (without restricted character)
- *   * [{x, r}]: x is index and r is remainder of type radius when modulo by 2
- *      * r = 0: return even radius between index x and x + 1 (similar to [2 * x + 1])
- *      * r = 1: return odd radius at x-indexed (similar to [2 * x])
+ *  * build(): input a vector or string to apply manacher algorithm (without restricted character)
+ *  * [{x, r}]: x is index and r is remainder of len of palindrome when modulo by 2
+ *     * r = 0: return even radius between index x and x + 1 (similar to at(2 * x + 1))
+ *     * r = 1: return odd radius at x-indexed (similar to at(2 * x))
+ *  * is_palindrome(l, r): check whether substring [l, r) is palindrome
 **/
 struct manacher : public std::vector<int> {
 	template <typename String> inline void build(const String &S) {

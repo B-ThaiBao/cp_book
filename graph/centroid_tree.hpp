@@ -2,33 +2,33 @@
  * CENTROID TREE !!
  *
  * Properties:
- *   * Height of the centroid tree is O(log(N))
- *   * A vertex belongs to the component of all its ancestors.
- *   * Path A -> B: A -> lca(A, B) and lca(A, B) -> B, which lca(A, B)
- *     is the lowest common ancestor of A and B in the centroid tree.
- *   * Each one of the N * N paths of the original tree is the concatenation
- *     of two paths in a set of O(N * log(N)) paths from a node to all its
- *     ancestors in the centroid decomposition.
- *     --> The idea is that instead of choosing all possible endpoints of the
- *         path in the original tree, we’ll choose all the lowest common ancestors
- *         of two nodes in the centroid decomposition.
+ *  * Height of the centroid tree is O(log(N))
+ *  * A vertex belongs to the component of all its ancestors.
+ *  * Path A -> B: A -> lca(A, B) and lca(A, B) -> B, which lca(A, B)
+ *    is the lowest common ancestor of A and B in the centroid tree.
+ *  * Each one of the N * N paths of the original tree is the concatenation
+ *    of two paths in a set of O(N * log(N)) paths from a node to all its
+ *    ancestors in the centroid decomposition.
+ *     * The idea is that instead of choosing all possible endpoints of the
+ *       path in the original tree, we’ll choose all the lowest common ancestors
+ *       of two nodes in the centroid decomposition.
  *
  * Summary: Use this when you must
- *   * consider all possible path in tree --> consider all paths go through centroids
- *   * consider lots of queries with different nodes to all others
- *        --> consider that node with all its ancestors
+ *  * consider all possible path in tree -> consider all paths go through centroids
+ *  * consider lots of queries with different nodes to all others -> consider that node
+ *    with all its ancestors
  *
- * NOTE: The centroids has been erased from the original tree is ct.was[u] == ct.iter
+ * NOTE: The centroid u has been erased from the original tree if ct.was[u] == ct.iter
  * Usage:
- *   * centroid_tree ct(N);
- *   * Dfs to get size after erase some nodes (was[u] == iter): ct.dfs(g, u)
- *   * Build_tree at node that has sz[u] = -1: ct.build_tree(g, u) if ct.sz[u] == -1
- *   * After build_tree() from all componenents, the result is forest with par[u] and pe[u]
- *   * If want to do centroid decomposition again, set ct.iter++ --> Dfs again
- *   * More advanced: centroid_tree is built by D&C algo, so we can avoid consider all
- *     paths (N * N) by consider all paths go through centroids (N * log(N))
- *     --> Can apply on centroid before erase it with O(A) --> Time O(N * log(N) + A * log(N))
- *     --> Call apply(cur, rt) where cur is the centroid and rt is the root of original subtree
+ *  * centroid_tree ct(N);
+ *  * Dfs to get size after erase some nodes (was[u] == iter): ct.dfs(g, u)
+ *  * Build_tree at one node of each component: ct.build_tree(g, u) if ct.was[u] != ct.iter
+ *  * After build_tree() from all components, the result is forest with par[u] and pe[u]
+ *  * If want to do centroid decomposition again, set ct.iter++ -> Build_tree again
+ *  * More advanced: centroid_tree is built by D&C algo, so we can avoid consider all
+ *    paths (N * N) by consider all paths go through centroids (N * log(N))
+ *     * Can apply on centroid before erase it with O(A) -> Time O(N * log(N) + A * log(N))
+ *     * Call apply(cur, rt) where cur is the centroid and rt is the root of original subtree
 **/
 struct centroid_tree {
 	std::vector<int> sz;

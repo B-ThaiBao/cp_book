@@ -1,3 +1,26 @@
+/**
+ * PAIR_POINT !!!
+ *
+ * Description: 2D point, also used as vector or complex number
+ *
+ * Usage: most of functions have both forms: a.dot(b) and dot(a, b)
+ *  * pair_point<T> a(x, y); (be careful: a(x) is (x, x)), points are compared by x first then y
+ *  * a.norm(): x ^ 2 + y ^ 2, a.norm(b): square of distance between a and b
+ *  * a.abs(), a.abs(b): sqrt of norm (double)
+ *  * a.dot(b), a.cross(b), a.cross3(b, c) = cross(b - a, c - a)
+ *     * cross > 0 if turning from a to b is ccw, cross < 0 if it's cw
+ *  * a.perp_ccw(), a.perp_cw(): rotate a by 90 degrees
+ *  * a.rotate(p), a.unrotate(p): rotate a by angle t in ccw (cw) with p = (cos(t), sin(t))
+ *  * a.arg(): angle of a, a.arg(b): angle when turning from a to b, both of them are in [- pi, pi]
+ *  * a.cmul(b), a.cdiv(b): multiply (divide) as complex numbers
+ *  * std::sort(pts.begin(), pts.end(), base.cmp_angle()): sort by angle in ccw order, starting from
+ *    the direction of base (base must be alive while sorting)
+ *
+ * NOTE:
+ *  * norm, dot and cross are calculated in T, so choose T which is big enough
+ *  * int_unit() can return the opposite direction now if x or y is negative
+ *  * absl(), unitl() and cmp_angle_center() don't compile now
+**/
 template <typename T> struct pair_point {
 	T x, y;
 	pair_point() : x(0), y(0) {}
@@ -186,8 +209,8 @@ template <typename T> struct pair_point {
 		return a.cdiv(b);
 	}
 
-	// Must be a unit vector; otherwise multiplies the result by abs(u)
-	// When rotate arg --> rotate by point{cos(arg), sin(arg)}
+	// Must be a unit vector; otherwise multiplies the result by abs(p)
+	// When rotate arg -> rotate by point{cos(arg), sin(arg)}
 	template <typename U>
 	pair_point<typename std::common_type<T, U>::type> rotate(const pair_point<U> &p) const {
 		return p.conj().dot_cross(*this);

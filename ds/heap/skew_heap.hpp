@@ -1,3 +1,22 @@
+/**
+ * SKEW_HEAP !!!
+ *
+ * Description: heap that can be merged with another heap in amortized O(log(N)) and supports lazy
+ * propagation
+ *
+ * Usage:
+ *  * Create your own node like skew_heap_node below (key, lazy tags, apply() and do_downdate())
+ *  * merge(x, y, comp): merge 2 heaps with root x and y (nullptr if empty), return the new root
+ *     * comp(x, y): return true if x must be above y (x and y are pointers of nodes)
+ *     * Push a new node v: root = merge(root, v, comp)
+ *  * pop(root, comp): remove root, return the new root
+ *  * find_root(v): return root of the heap that contains v (go up by par until meeting root)
+ *  * dijkstra_skew_heap<T>(g, s, pe): same as dijkstra_radix_heap but T can also be double
+ *
+ * NOTE: pop only merges 2 children of root, you must do these things by yourself:
+ *  * If using lazy tags: call root -> downdate() before pop
+ *  * If using find_root: set par of the new root to nullptr after pop
+**/
 template <typename skew_heap_node> struct skew_heap_node_base {
 	std::array<skew_heap_node*, 2> c{nullptr, nullptr};
 	// NOTE: Useful to cut from node to it child if only know child

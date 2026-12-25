@@ -1,24 +1,27 @@
 /**
  * HALF PLANE INTERSECT !!!
  *
- * Usage: Return std::vector means that all edge indexs of half plane intersect in ccw order
- * means that unbounded region can also return some edges if neccesary. To check unbounded region:
- *  * sz(hp) < 3 || cross(dir(front), dir(back)) >= 0: unbounded region
- *  * Otherwise, it is a bounded region
+ * Usage: Half plane is the left side of each line. Return std::vector hp: all edge indices of half
+ * plane intersect in ccw order (unbounded region can also return some edges). To check the region:
+ *  * sz(hp) >= 3 && cross(dir(pls[hp[i]]), dir(pls[hp[i + 1]])) > 0 with all i (hp is cyclic):
+ *    bounded region (area can be 0)
+ *  * Otherwise, it is an unbounded region or an empty region. If you want to distinguish them, add
+ *    4 half planes of a very big bounding box first -> it is always an empty region in this case
  *
  * Properties:
- *  * Visibility region of abitary polygon.
+ *  * Visibility region (kernel) of arbitrary polygon.
  *  * Find biggest radius of circle inside convex polygon by binary search and move half plane by r.
- *  * Solve 2D LP: find feasible region --> binary search based on targent vector of LP objective.
+ *  * Solve 2D LP: find feasible region -> binary search based on tangent vector of LP objective.
  *
- * NOTE: Please sort the edge indexs in ccw order before call half_plane_intersect(pls, order)
- *       Type of line must hold up to x ^ 4 of point coordinates
+ * NOTE:
+ *  * Please sort the edge indices by angle in ccw order before call half_plane_intersect(pls, order)
+ *  * Type of line must hold up to x ^ 4 of point coordinates
 **/
 template <typename Vector, typename Order>
 static inline std::vector<int> half_plane_intersect(const Vector& pls, const Order& order) {
 	std::deque<int> q;
 	auto is_not_good = [&](const auto& u, const auto& v, const auto& t) -> bool {
-		// t contains the intersection point of u and v
+		// t doesn't contain the intersection point of u and v
 		auto du = dir(u), dv = dir(v), dt = dir(t);
 		auto s = cross(du, dv);
 		if (s == 0) return false;

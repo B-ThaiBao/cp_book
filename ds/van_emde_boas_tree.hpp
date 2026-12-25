@@ -4,16 +4,17 @@
  * Code from: https://judge.yosupo.jp/submission/76516
  * 
  * Details:
- *   * van_emde_boas_tree<B> try to maintain a set of int in
- *   * range [0, 2 ^ B) by using array indicies (ensure that
- *   * 2 ^ B fixed into array-index)
+ *  * van_emde_boas_tree<B> try to maintain a set of int in
+ *    range [0, 2 ^ B) by using array indices (ensure that
+ *    2 ^ B fits into array-index)
  * 
  * Supports:
- *   * find_next(i): returns minimum j >= i in set, or 2 ^ B if not exist
- *   * find_prev(i): returns maximum j <= i in set, or - 1 if not exist
- *   * insert(i), erase(i): insert / erase i into the set
- *   * empty(): returns TRUE if the set is empty
- *   * clear(): empties the set
+ *  * find(i): returns TRUE if i is in the set
+ *  * find_next(i): returns minimum j >= i in set, or 2 ^ B if not exist
+ *  * find_prev(i): returns maximum j <= i in set, or - 1 if not exist
+ *  * insert(i), erase(i): insert i into / erase i from the set
+ *  * empty(): returns TRUE if the set is empty
+ *  * clear(): empties the set
  * 
  * NOTE: All operations except empty and clear are O(log B) = O(log log 2^B)
 **/

@@ -2,24 +2,25 @@
  * TWOSAT (2 - SAT) !!!
  * 
  * Tutorial: https://codeforces.com/blog/entry/92977 (WELL !!!)
- * Code implementation: KATCL and more ...
+ * Code implementation: KACTL and more ...
  * 
  * Description: Solve sat prob in linear time
  * Negated variables are represented by bit-inversions (~ x).
  * Usage:
- *   * twosat_graph sat(num of var)
- *   * sat.either(a, b): a or b
- *   * sat.implies(a, b): a -> b
- *   * sat.same(a, b): a <-> b
- *   * sat.single(a): a = true
- *   * sat.diff(a, b): a xor b
- *   * sat.at_most_one(vec_num): <= 1 element in vec_num = true
- *  * Main idea of at_most_one: https://discuss.codechef.com/t/oh1dcare-editorial/99787
+ *  * twosat_graph sat(num of var)
+ *  * sat.either(a, b): a or b
+ *  * sat.implies(a, b): a -> b
+ *  * sat.same(a, b): a <-> b
+ *  * sat.single(a): a = true
+ *  * sat.diff(a, b): a xor b
+ *  * sat.at_most_one(vec_num): <= 1 element in vec_num = true
+ *     * Main idea of at_most_one: https://discuss.codechef.com/t/oh1dcare-editorial/99787
+ *  * sat.solve(): return value of each var (empty vector if it can not be satisfied)
  * 
  * Status: stress-tested
- *   * At_most_one: https://www.codechef.com/viewsolution/1040190016
- *   * Normal: See on KATCL
- */
+ *  * At_most_one: https://www.codechef.com/viewsolution/1040190016
+ *  * Normal: See on KACTL
+**/
 struct twosat_graph {
 	int V = 0;
 	std::vector<std::vector<int>> adj;

@@ -1,21 +1,21 @@
 /**
  * BERLEKAMP MASSEY (BM) !!
  *
- * * Finds the shortest linear recurrence for a given sequence A.
+ * Finds the shortest linear recurrence for a given sequence A.
  *
- * * Returns a vector C of length L such that:
- *    A[i] = C[0]*A[i-1] + C[1]*A[i-2] + ... + C[L-1]*A[i-L]
+ * Returns a vector C of length L such that:
+ *  * A[i] = C[0]*A[i-1] + C[1]*A[i-2] + ... + C[L-1]*A[i-L]
  *
- * * Usage: auto C = berlekamp_massey(A);
+ * Usage: auto C = berlekamp_massey(A);
  *
- * * Requirements:
- *   * value_type must support +, -, *, / and equality comparison
- *   * arithmetic must be over a field (e.g. modulo prime)
+ * Requirements:
+ *  * value_type must support +, -, *, / and equality comparison
+ *  * arithmetic must be over a field (e.g. modulo prime)
  *
- * * Complexity:
- *   * Time : O(N^2) in the worst case
- *   * Space: O(N)
- */
+ * Complexity:
+ *  * Time : O(N^2) in the worst case
+ *  * Space: O(N)
+**/
 template <typename Vector> static inline Vector berlekamp_massey(const Vector& A) {
 	using num = typename Vector::value_type;
 	int N = int(A.size()), L = 0;

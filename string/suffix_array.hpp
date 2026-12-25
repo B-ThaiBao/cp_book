@@ -2,33 +2,31 @@
  * SUFFIX_ARRAY using INDUCED_SORT (SAIS) !!!!
  * 
  * Main idea is from:
- *   * https://www.rahmannlab.de/lehre/alsa21/02-3-sais.pdf
- *   * https://web.stanford.edu/class/archive/cs/cs166/cs166.1196/lectures/04/Small04.pdf
- *   * https://zork.net/~st/jottings/sais.html
- *   * https://codeforces.com/blog/entry/91417
- *   * https://codeforces.com/edu/course/2/lesson/2
+ *  * https://www.rahmannlab.de/lehre/alsa21/02-3-sais.pdf
+ *  * https://web.stanford.edu/class/archive/cs/cs166/cs166.1196/lectures/04/Small04.pdf
+ *  * https://zork.net/~st/jottings/sais.html
+ *  * https://codeforces.com/blog/entry/91417
+ *  * https://codeforces.com/edu/course/2/lesson/2
  * 
  * Copied from:
- *   * https://judge.yosupo.jp/problem/suffixarray
- *   * https://github.com/ecnerwala/cp-book/blob/master/src/suffix_array.hpp
+ *  * https://judge.yosupo.jp/problem/suffixarray
+ *  * https://github.com/ecnerwala/cp-book/blob/master/src/suffix_array.hpp
  * 
  * Details:
- *   * Fatest algorithm as opposed to DC3, SAM or Radix_sort and only work in O(N)
+ *  * Fastest algorithm as opposed to DC3, SAM or Radix_sort and only work in O(N)
  * 
  * Usage:
- *   * 1, Compress your array or your string as min as possible non-neg number
- *   * (e.g by using compressor or change the field of them)
- *   * Example:
- *   *              decrease by 'a'
- *   *   "acbade" ------------------> 0 2 1 0 3 4
- *   *
- *   * 2, Build a suffix array on the compressed array
+ *  * 1, Compress your array or your string as min as possible non-neg number
+ *    (e.g by using compressor or change the field of them)
+ *     * Example: "acbade" -> 0 2 1 0 3 4 (decrease by 'a')
+ *
+ *  * 2, Build a suffix array on the compressed array
  * 
  * Supports: prefix_array by reverse string and apply suffix array
  * 
  * Application: LCP array (by RMQ)
  * 
- * How to use it in constest: https://web.stanford.edu/class/cs97si/suffix-array.pdf
+ * How to use it in contest: https://web.stanford.edu/class/cs97si/suffix-array.pdf
 **/
 struct suffix_array : public std::vector<int32_t> {
 	using index_t = int32_t;
@@ -284,8 +282,9 @@ struct suffix_array : public std::vector<int32_t> {
 };
 
 // NOTE: This supports text search based on suffix array, time O(sigma * N)
-// Source: https://codeforces.com/blog/entry/58991?#comment-425858
-//         https://www.youtube.com/watch?v=X4kl3-UK_p0
+// Source:
+//  * https://codeforces.com/blog/entry/58991?#comment-425858
+//  * https://www.youtube.com/watch?v=X4kl3-UK_p0
 struct burrows_wheeler_transform {
 	int N = 0, sigma = 0;
 	int last = 0;
@@ -334,9 +333,24 @@ struct burrows_wheeler_transform {
 	}
 };
 
+/**
+ * SUFFIX_LCP_ARRAY !!!
+ *
+ * Description: longest common prefix (lcp) of suffixes, build in O(N) after having suffix array
+ *
+ * Requires: range_min_query (ds/range_min_query.hpp)
+ *
+ * Usage:
+ *  * suffix_lcp_array la(S, sa); with sa is suffix_array of S
+ *  * la.find_lcp(a): lcp of suffix a and the next one in the order of suffix array (a must not be
+ *    the last one)
+ *  * la.count_diff(): number of different substrings of S
+ *
+ * NOTE: find_lcp(a, b) for any 2 suffixes (build with want_rmq = true) is wrong now
+**/
 struct suffix_lcp_array {
 	int N;
-	// NOTE: lcp[i] = lcp(S[sa[i] ... N - 1], S[sa[i] + 1 ... N - 1]) in the order of suffix array
+	// NOTE: lcp[i] = lcp(S[sa[i] ... N - 1], S[sa[i + 1] ... N - 1]) in the order of suffix array
 	std::vector<int32_t> lcp;
 	// NOTE: rank[i]: suffix [i ... N - 1] is which rank in the order of suffix array
 	std::vector<int32_t> rank;
@@ -368,7 +382,7 @@ struct suffix_lcp_array {
 	}
 
 	inline int32_t find_lcp(const int& a) const {
-		// lcp(a, a + 1) : Near one
+		// lcp of suffix a and the next suffix in the order of suffix array
 		return lcp[rank[a]];
 	}
 	inline int32_t find_lcp(int a, int b) const {

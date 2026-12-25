@@ -3,9 +3,9 @@
  * Provide machine to compress the number fix into the array (number can be smallest as possible)
  *
  * Example: Compress: {1, 3, 6, 3} -> {0, 1, 2, 1}
- * For compress an array, you just use compress (it may be faster than this compressor)
+ * For compress only one array, you just use function compress(A) below (it may be faster than this compressor)
  *
- * NOTE: Please sort before compress() (this function doesn't sort directly)
+ * NOTE: Please sort before call compress() of compressor (this function doesn't sort directly)
 **/
 template <typename T> struct compressor : public std::vector<T> {
 	using std::vector<T>::vector;
